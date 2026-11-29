@@ -1,8 +1,8 @@
 {
   "description": "Fingerprints of the ingested data. No data inside: see scripts/data_manifest.py.",
-  "generated_at": "2026-11-15T19:40:24+00:00",
+  "generated_at": "2026-11-29T13:12:54+00:00",
   "source_commit": {
-    "commit": "340f8527b1dee15fe4e32422df6fce31eac3f90b",
+    "commit": "484a4e249afaed168a97495a849661ea0945ff6a",
     "uncommitted_changes": false
   },
   "embedding_model": {
@@ -15,7 +15,7 @@
   "chunk_counts": {
     "knowledge": 2877,
     "knowledge_90w": 5278,
-    "listings": 10592
+    "listings": 10542
   },
   "raw_files": {
     "wikipedia": {
