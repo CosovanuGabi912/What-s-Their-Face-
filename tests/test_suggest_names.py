@@ -7,14 +7,33 @@ Two layers:
 
 from __future__ import annotations
 
+import csv
+
 import pytest
 from pydantic import ValidationError
 
 import config
 from mcp_server.tools import knowledge, names, stubs
+from shared import names as shared_names
 from shared.breeds import aliases, load_breeds_map
 from shared.names import clean_name, name_suggestions
 from shared.schemas import SuggestNamesOutput
+
+REAL_BREED_LABELS = shared_names.BREED_LABELS_PATH  # before the fixture below points the module elsewhere
+
+
+LABELS = ["Schnauzer", "Persian", "Domestic Short Hair", "Australian Cattle Dog/Blue Heeler",
+          "Sphynx (hairless cat)", "Mixed Breed"]
+
+
+@pytest.fixture(autouse=True)
+def breed_labels(tmp_path_factory, monkeypatch):
+    """A small stand-in for PetFinder's breed_labels.csv, so the tests do not depend on the raw data."""
+    path = tmp_path_factory.mktemp("petfinder") / "breed_labels.csv"
+    path.write_text("BreedID,Type,BreedName\n" + "".join(f'{i},1,"{name}"\n' for i, name in enumerate(LABELS, 1)),
+                    encoding="utf-8")
+    monkeypatch.setattr(shared_names, "BREED_LABELS_PATH", path)
+    return path
 
 
 # --- Name cleaning ----------------------------------------------------------------------------------------
@@ -41,6 +60,12 @@ from shared.schemas import SuggestNamesOutput
     ("Coco Dog", "Coco Dog"),
     ("Kitty", "Kitty"),
     ("Baby Girl", "Baby Girl"),
+    ("BLACK", "Black"),
+    ("grey", "Grey"),
+    ("Gray", "Gray"),
+    ("Golden", "Golden"),
+    ("Black White", "Black White"),
+    ("Friendly Max", "Friendly Max"),
     ("Ginger Boy", "Ginger Boy"),
 ])
 def test_clean_name_uses_normal_capitalisation(raw, shown):
@@ -71,11 +96,25 @@ def test_clean_name_uses_normal_capitalisation(raw, shown):
     "Brownie ãƒ–ãƒ©",
     "æœ",  # wrongly encoded text made of letters only
     "Zo×",
-    "Black",
-    "GREY",
-    "gray",
-    "Golden",
-    "Black White",
+    "Schnauzer",
+    "PERSIAN",
+    "Persian Kitten",
+    "Black Persian",
+    "Domestic Short Hair",
+    "Blue Heeler",
+    "Sphynx",
+    "Calm",
+    "Healthy",
+    "HANDSOME",
+    "Cute",
+    "Friendly",
+    "Mixed Breed",
+    "Mixed Breed Pup",
+    "Handsome Boy",
+    "Cute Puppy",
+    "Calm Friendly",
+    "Cute White Kitten",
+    "Healthy Beagle",
     "Puppy",
     "kittens",
     "Dog",
@@ -101,9 +140,30 @@ def test_clean_name_rejects_lists_notes_descriptions_and_broken_text(raw):
     assert clean_name(raw) is None
 
 
-def test_every_breed_spelling_and_colour_is_rejected():
+def test_every_breeds_map_spelling_is_rejected():
     spellings = [name for display, entry in load_breeds_map().items() for name in (display, *aliases(entry))]
-    assert [name for name in spellings + config.PET_COLOURS if clean_name(name) is not None] == []
+    assert [name for name in spellings if clean_name(name) is not None] == []
+
+
+def test_every_petfinder_colour_is_a_name():
+    assert [colour for colour in [*config.PET_COLOURS, "grey"] if clean_name(colour) is None] == []
+
+
+def test_without_breed_labels_breeds_map_still_applies_and_a_warning_is_logged(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr(shared_names, "BREED_LABELS_PATH", tmp_path / "missing.csv")
+    assert clean_name("Beagle") is None
+    assert clean_name("Persian") == "Persian"
+    assert "missing.csv is missing" in caplog.text
+
+
+def test_every_breed_in_the_real_breed_labels_is_rejected(monkeypatch):
+    if not REAL_BREED_LABELS.exists():
+        pytest.skip(f"{REAL_BREED_LABELS} is missing: run scripts/download_petfinder.py")
+    monkeypatch.setattr(shared_names, "BREED_LABELS_PATH", REAL_BREED_LABELS)
+    with REAL_BREED_LABELS.open(encoding="utf-8", newline="") as file:
+        labels = [row["BreedName"] for row in csv.DictReader(file)]
+    assert len(labels) > 300
+    assert [name for name in [*labels, "Schnauzer", "Persian"] if clean_name(name) is not None] == []
 
 
 # --- Counting ---------------------------------------------------------------------------------------------
@@ -190,7 +250,7 @@ def test_stub_applies_the_same_name_rules(monkeypatch):
 
 @pytest.mark.parametrize("tool", ["real", "stub"])
 def test_stub_and_real_tool_skip_descriptions_and_keep_accented_names(tool, small_db, monkeypatch):
-    listed = ["Black", "Male Puppy", "Beagle", "ZOË", "Baby", "zoë"]
+    listed = ["Black Puppy", "Male Puppy", "Beagle", "ZOË", "Persian", "Baby", "zoë", "Cute", "Grey"]
     rows = [(f"pf:b{i}", name) for i, name in enumerate(listed)]
     if tool == "stub":
         monkeypatch.setitem(stubs._NEIGHBOURS, "dog", [(name, listing_id) for listing_id, name in rows])
@@ -201,7 +261,7 @@ def test_stub_and_real_tool_skip_descriptions_and_keep_accented_names(tool, smal
                         metadatas=[{"listing_id": i, "name": n, "species": "dog", "colour": "brown"} for i, n in rows],
                         embeddings=[[1.0, index / 10] for index in range(len(rows))])
         output = names.suggest_names("dog", None, "x")
-    assert shown(output) == [("Zoë", 2), ("Baby", 1)]
+    assert shown(output) == [("Zoë", 2), ("Baby", 1), ("Grey", 1)]
 
 
 @pytest.mark.parametrize("tool", [names.suggest_names, stubs.suggest_names], ids=["real", "stub"])

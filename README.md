@@ -55,6 +55,10 @@ vectors, and search then quietly gets worse: no error, just worse answers. `vali
    `ingest.py --all`:** `search_knowledge` and `suggest_names` keep the Chroma databases open for the life of the
    process and would keep serving the old data.
 
+`suggest_names` also reads `data/raw/petfinder/breed_labels.csv` (not in git; from `download_petfinder.py` or Part A)
+to keep cat and dog breed words out of its suggestions. Without it the tool still works, logs a warning and only
+skips the dog breeds of `data/breeds_map.json`.
+
 The 50 PetFinder listings in `eval/holdout_listing_ids.txt` (golden Part E) are always left out of the listings
 collection, and deleted from one built earlier. If you built or unzipped your data before this rule, run
 `python scripts/ingest.py --collection listings` (or get the new zip).

@@ -113,7 +113,7 @@ _NEIGHBOURS = {
             ("Rocky", "pf:5842f1ff5"), ("Rocky", "pf:5e6f7a8b9"), ("Luna", "pf:850a43f90"),
             ("Luna", "pf:6f7a8b9c0"), ("Buddy", "pf:d24c30b4b")],
     "cat": [("Kitty", "pf:a9ee5ac1b"), ("Kitty", "pf:7a8b9c0d1"), ("Kitty", "pf:8b9c0d1e2"),
-            ("Tiger", "pf:c5e5f9cc4"), ("Tiger", "pf:9c0d1e2f3"), ("Mimi", "pf:0e5a1b7d2"),
+            ("Simba", "pf:c5e5f9cc4"), ("Simba", "pf:9c0d1e2f3"), ("Mimi", "pf:0e5a1b7d2"),
             ("Mimi", "pf:0d1e2f3a4"), ("Oreo", "pf:4b1e2f6a0"), ("Snowy", "pf:7d3c9e8b1")],
 }
 
