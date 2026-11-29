@@ -43,7 +43,7 @@ def test_out_of_date_data_names_the_zip_and_the_readme(local_data):
     message = data_check.data_mismatch()
     assert message.startswith("MISMATCH")
     assert "listings: 2 chunks, the manifest has 3" in message and "knowledge:" not in message
-    assert "data_abcdef0.zip" in message and "README.md" in message and "Fast path" in message
+    assert "data_abcdef0.zip" in message and "README.md, 'Updating to a new data zip'" in message
     assert data_check.data_mismatch(["knowledge"]) is None  # only the collections a test needs
     with pytest.raises(pytest.skip.Exception, match="data_abcdef0.zip"):
         require_current_data("listings")
@@ -88,6 +88,34 @@ def test_an_unreadable_database_does_not_hide_other_mismatches(local_data, tmp_p
     message = data_check.data_mismatch()
     assert message and f"{other}:" in message and "data_abcdef0.zip" in message
     assert "could not compare the collection" in caplog.text
+
+
+STEPS = ["git pull", "delete", "team chat", "unzip it into data/", "validate_ingestion.py"]
+
+
+def test_the_message_gives_the_update_steps_in_order():
+    message = data_check.mismatch_message(MANIFEST, ["listings: missing"])
+    steps = message[message.index("(1)"):]
+    assert [steps.index(text) for text in STEPS] == sorted(steps.index(text) for text in STEPS)
+    assert "data/chroma_knowledge/" in steps and "data/chroma_listings/" in steps
+    assert "data_abcdef0.zip from Gabi (Part A)" in steps and "must say OK" in steps
+
+
+def test_the_readme_has_the_same_steps():
+    readme = (config.ROOT / "README.md").read_text(encoding="utf-8")
+    section = readme.split("#### Updating to a new data zip", 1)[1].split("### Rebuild path", 1)[0]
+    positions = [section.index(text) for text in ["git pull", "Delete", "team chat", "Unzip it into `data/`",
+                                                  "validate_ingestion.py"]]
+    assert positions == sorted(positions)
+    assert "data/chroma_knowledge/" in section and "data/chroma_listings/" in section
+
+
+def test_no_download_link_in_the_message_or_the_readme():
+    """The data may not be redistributed: its Drive link stays in the team chat."""
+    message = data_check.mismatch_message(MANIFEST, ["listings: missing"])
+    assert "http" not in message
+    readme = (config.ROOT / "README.md").read_text(encoding="utf-8").casefold()
+    assert "drive.google" not in readme and "docs.google" not in readme
 
 
 def test_the_committed_manifest_gives_a_zip_name():

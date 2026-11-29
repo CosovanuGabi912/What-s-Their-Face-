@@ -37,8 +37,15 @@ def expected_zip(manifest: dict) -> str:
 
 def mismatch_message(manifest: dict, differences: Iterable[str]) -> str:
     return (f"MISMATCH the local data does not match data/ingestion_manifest.json ({'; '.join(differences)}). "
-            f"Get {expected_zip(manifest)} from Part A and unzip it into data/: see README.md, 'How to run' > "
-            "'Fast path (recommended)'. Then run `python scripts/validate_ingestion.py`.")
+            "To update it, stop the app and the MCP server, then: "
+            "(1) git pull; "
+            "(2) delete the old data/chroma_knowledge/ and data/chroma_listings/ folders (unzipping on top of them can "
+            "mix old and new files); "
+            f"(3) get the new {expected_zip(manifest)} from Gabi (Part A) via the team chat (after the pull, the name "
+            "in this message may have changed: run the check again); "
+            "(4) unzip it into data/; "
+            "(5) run `python scripts/validate_ingestion.py`, which must say OK. "
+            "See README.md, 'Updating to a new data zip'.")
 
 
 def collection_counts(directory: Path) -> dict[str, int]:
