@@ -43,6 +43,19 @@ vectors, and search then quietly gets worse: no error, just worse answers. `vali
 3. `cp .env.example .env` (Windows: `copy .env.example .env`).
 4. `python scripts/validate_ingestion.py`. It must end with `OK`; any `MISMATCH` line says what differs from the manifest.
 
+#### Updating to a new data zip
+
+When a `MISMATCH` message says the local data is out of date, stop the app and the MCP server, then:
+
+1. `git pull` (the manifest in git says which zip is current).
+2. Delete the old `data/chroma_knowledge/` and `data/chroma_listings/` folders. Unzipping on top of them can mix old
+   and new files.
+3. Get the new `data_<commit>.zip` from Gabi (Part A) via the team chat.
+4. Unzip it into `data/`.
+5. `python scripts/validate_ingestion.py`. It must say `OK`.
+
+Never put the download link in the repository.
+
 ### Rebuild path (only if you cannot get the zip)
 
 1. Get `breeds.json` the same way (ask Part A, Gabi, in the team chat) and save it as `data/raw/thedogapi/breeds.json`.
