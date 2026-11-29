@@ -4,28 +4,19 @@ PetFinder names are free text typed by whoever posted the listing: "BLUE", "Polo
 "Rocky(pomeranian Mix)", "Black Puppy", "Persian". The stored data stays as it is; the names are cleaned
 here, when a tool returns them, so users only see something they could call a pet.
 
-Breeds are recognised from data/breeds_map.json (dogs, in git) and PetFinder's breed_labels.csv (dogs and cats).
-The second file is part of the raw PetFinder data, which may not be redistributed, so it is not in git: without it
-a warning is logged and only the breeds_map spellings are skipped.
+Dog breeds are recognised from data/breeds_map.json; cat breeds and a few bare dog words from the lists below, so
+the tool behaves the same on every machine.
 """
 
 from __future__ import annotations
 
-import csv
-import logging
 import re
 import unicodedata
-from functools import lru_cache
-from pathlib import Path
 from typing import Iterable, Optional
 
 import config
 from shared.breeds import normalise, to_display
 from shared.schemas import NameSuggestion
-
-log = logging.getLogger(__name__)
-
-BREED_LABELS_PATH = config.DATA_DIR / "raw" / "petfinder" / "breed_labels.csv"
 
 MAX_NAMES = 10       # names in one answer (issue #14)
 MAX_NAME_WORDS = 3   # longer "names" are sentences ("Looking For Good Home")
@@ -47,6 +38,22 @@ _PET_WORDS = {"puppy", "puppies", "pup", "pups", "kitten", "kittens", "dog", "do
               "male", "female", "boy", "girl"}
 _DESCRIPTION_WORDS = {"calm", "healthy", "handsome", "cute", "friendly"}
 _MIXED_BREED = re.compile(r"\bmixed breed\b")
+# PetFinder's cat breeds and coat patterns. "Tiger", "Silver" and "Munchkin" are left out: common pet names.
+_CAT_BREEDS = (
+    "Abyssinian", "American Curl", "American Shorthair", "American Wirehair", "Applehead Siamese", "Balinese",
+    "Bengal", "Birman", "Bobtail", "Bombay", "British Shorthair", "Burmese", "Burmilla", "Calico",
+    "Canadian Hairless", "Chartreux", "Chausie", "Chinchilla", "Cornish Rex", "Cymric", "Devon Rex",
+    "Dilute Calico", "Dilute Tortoiseshell", "Domestic Long Hair", "Domestic Medium Hair", "Domestic Short Hair",
+    "Egyptian Mau", "Exotic Shorthair", "Extra-Toes Cat", "Havana", "Hemingway Polydactyl", "Himalayan",
+    "Japanese Bobtail", "Javanese", "Korat", "LaPerm", "Maine Coon", "Manx", "Nebelung", "Norwegian Forest Cat",
+    "Ocicat", "Oriental Long Hair", "Oriental Short Hair", "Oriental Tabby", "Persian", "Pixie-Bob", "Ragamuffin",
+    "Ragdoll", "Russian Blue", "Scottish Fold", "Selkirk Rex", "Siamese", "Siberian", "Singapura", "Snowshoe",
+    "Somali", "Sphynx", "Tabby", "Tonkinese", "Torbie", "Tortoiseshell", "Turkish Angora", "Turkish Van", "Tuxedo",
+)
+# Bare dog breed words that breeds_map only knows with a qualifier ("Miniature Schnauzer") or not at all
+_DOG_BREED_WORDS = ("Cockapoo", "Coonhound", "Corgi", "Foxhound", "Hound", "Retriever", "Schnauzer", "Setter",
+                    "Sheepdog", "Shepherd", "Spaniel", "Spitz", "Terrier")
+_LISTED_BREEDS = frozenset(map(normalise, _CAT_BREEDS + _DOG_BREED_WORDS))
 
 
 def _capitalise(part: str) -> str:
@@ -55,23 +62,8 @@ def _capitalise(part: str) -> str:
     return part.capitalize()  # "BLUE", "blue", "bLUE" -> "Blue"
 
 
-@lru_cache(maxsize=4)
-def _petfinder_breeds(path: Path) -> frozenset[str]:
-    """Normalised breed names of breed_labels.csv, including each half of "Xoloitzcuintle/Mexican Hairless" and
-    of "Sphynx (hairless cat)". Read once per process; empty, with a warning, when the file is missing."""
-    try:
-        with path.open(encoding="utf-8", newline="") as file:
-            labels = [row["BreedName"] for row in csv.DictReader(file)]
-    except FileNotFoundError:
-        log.warning("%s is missing: cat breeds and PetFinder-only breed names are not filtered from name "
-                    "suggestions. Get it from Part A or run scripts/download_petfinder.py.", path)
-        return frozenset()
-    spellings = [part for label in labels for part in (label, *re.split(r"[/()]", label))]
-    return frozenset(filter(None, map(normalise, spellings)))
-
-
 def _is_breed(text: str) -> bool:
-    return bool(to_display(text)) or normalise(text) in _petfinder_breeds(BREED_LABELS_PATH)
+    return bool(to_display(text)) or normalise(text) in _LISTED_BREEDS
 
 
 def _is_description(text: str) -> bool:

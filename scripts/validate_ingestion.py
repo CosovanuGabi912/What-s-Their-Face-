@@ -25,6 +25,7 @@ import config  # noqa: E402
 import scripts.data_manifest as manifest_tools  # noqa: E402
 from scripts.ingest import held_out_ids  # noqa: E402
 from shared.breeds import load_breeds_map  # noqa: E402
+from shared.data_check import mismatch_message  # noqa: E402
 
 VECTOR_MATCH = 0.999  # cosine between a stored vector and a fresh one; the same model file gives ~1.0
 
@@ -36,7 +37,8 @@ def collection_rows(directory: Path, name: str) -> dict:
     try:
         collection = client.get_collection(name)
     except Exception:  # noqa: BLE001 - chromadb raises different errors by version
-        sys.exit(f"Collection {name!r} not found in {directory}. Run: python scripts/ingest.py --all")
+        manifest = manifest_tools.load_manifest(required=False) or {}
+        sys.exit(mismatch_message(manifest, [f"collection {name!r} not found in {directory}"]))
     return collection.get(include=["metadatas"])
 
 
@@ -59,11 +61,12 @@ def lm_studio_model_info() -> dict | None:
     return next((m for m in models if m.get("id") == config.EMBED_MODEL_ID), {})
 
 
-def check_manifest(problems: list[str], warnings: list[str]) -> None:
+def check_manifest(problems: list[str], warnings: list[str], differences: list[str]) -> None:
     """Compare raw files, collection sizes and the embedding model with data/ingestion_manifest.json."""
     manifest = manifest_tools.load_manifest(required=False)
     print("Manifest check (data/ingestion_manifest.json):")
     if manifest is None:
+        problems.extend(f"MISMATCH {difference}" for difference in differences)
         problems.append("MISMATCH data/ingestion_manifest.json is missing: run `git checkout -- data/ingestion_manifest.json`")
         return
     source = manifest["source_commit"].get("commit") or "unknown"
@@ -85,8 +88,9 @@ def check_manifest(problems: list[str], warnings: list[str]) -> None:
         status = "ok" if actual == expected else "MISMATCH"
         print(f"  {name}: {actual} chunks, manifest says {expected} -> {status}")
         if actual != expected:
-            problems.append(f"MISMATCH {name} has {actual} chunks, the manifest has {expected} "
-                            f"(different data, or built with --skip-thedogapi)")
+            differences.append(f"{name}: {actual} chunks, the manifest has {expected}")
+    if differences:  # the same message as the MCP server and the tests (shared/data_check.py)
+        problems.append(mismatch_message(manifest, differences))
 
     wanted = manifest["embedding_model"]
     info = lm_studio_model_info()
@@ -169,14 +173,14 @@ def main() -> None:
     print("  by colour:  " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(m['colour'] for m in metas).items())))
     if set(m["colour"] for m in metas) - set(config.PET_COLOURS):
         problems.append("listing colours outside config.PET_COLOURS")
+    differences: list[str] = []  # between this data and the manifest, reported together
     leaked = sorted(held_out_ids() & set(listings["ids"]))
     print(f"  held-out listings (golden Part E) in the collection: {len(leaked)}")
     if leaked:
-        problems.append(f"{len(leaked)} held-out listings are in the listings collection, e.g. {leaked[:3]}: run "
-                        "`python scripts/ingest.py --collection listings`")
+        differences.append(f"{len(leaked)} held-out listings are in the listings collection, e.g. {leaked[:3]}")
 
     warnings: list[str] = []
-    check_manifest(problems, warnings)
+    check_manifest(problems, warnings, differences)
 
     for warning in warnings:
         print(f"WARNING: {warning}")

@@ -36,6 +36,7 @@ from pydantic import BaseModel, Field  # noqa: E402
 import config  # noqa: E402
 from mcp_server.tools import breed_id, knowledge, names, stubs, traits  # noqa: E402
 from shared.breeds import display_names  # noqa: E402
+from shared.data_check import warn_if_out_of_date  # noqa: E402
 from shared.images import IMAGE_ID_PATTERN  # noqa: E402
 from shared.schemas import (BREEDS_LIST_URI, BreedsList, Colour, DescribePetOutput,  # noqa: E402
                             GetBreedTraitsOutput, IdentifyBreedOutput, RecommendBreedsOutput,
@@ -48,6 +49,8 @@ try:  # load the AKC CSV and the recommend_breeds pool once at startup; a missin
 except Exception:  # noqa: BLE001
     logging.getLogger(__name__).exception("could not warm the AKC table; get_breed_traits and "
                                           "recommend_breeds will fail until it is readable")
+
+warn_if_out_of_date()  # old or missing Chroma data: a warning that names the data zip to get, never a crash
 
 M = TypeVar("M", bound=BaseModel)
 ImageId = Annotated[str, Field(pattern=IMAGE_ID_PATTERN,

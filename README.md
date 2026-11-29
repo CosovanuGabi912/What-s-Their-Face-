@@ -34,7 +34,8 @@ vectors, and search then quietly gets worse: no error, just worse answers. `vali
 
 ### Fast path (recommended)
 
-1. Get `data_<commit>.zip`: the download link is shared privately in the team chat, so ask Part A (Gabi) for it. The link
+1. Get `data_<commit>.zip` (`<commit>`: the first 7 characters of `source_commit` in
+   `data/ingestion_manifest.json`; an out-of-date data warning names the exact file): the download link is shared privately in the team chat, so ask Part A (Gabi) for it. The link
    is never put in the repository. Unzip the file into `data/`.
    It contains `chroma_knowledge/`, `chroma_listings/` and `raw/thedogapi/breeds.json`.
    On Windows, check that `data/chroma_knowledge/` sits directly inside `data/`. "Extract All" can add an extra folder.
@@ -55,9 +56,8 @@ vectors, and search then quietly gets worse: no error, just worse answers. `vali
    `ingest.py --all`:** `search_knowledge` and `suggest_names` keep the Chroma databases open for the life of the
    process and would keep serving the old data.
 
-`suggest_names` also reads `data/raw/petfinder/breed_labels.csv` (not in git; from `download_petfinder.py` or Part A)
-to keep cat and dog breed words out of its suggestions. Without it the tool still works, logs a warning and only
-skips the dog breeds of `data/breeds_map.json`.
+When the local data is missing or its chunk counts differ from the manifest, the MCP server logs a `MISMATCH`
+warning at start (it keeps running) and the tests that need the data are skipped with the same message.
 
 The 50 PetFinder listings in `eval/holdout_listing_ids.txt` (golden Part E) are always left out of the listings
 collection, and deleted from one built earlier. If you built or unzipped your data before this rule, run

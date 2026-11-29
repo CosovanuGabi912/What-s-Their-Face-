@@ -418,11 +418,11 @@
       "description": "medium brown dog, this dog was tied to back of a friend's home in our neighborhood and we decided to temporarily take it",
       "expected_real_name": "Rocket",
       "suggested_names_top5": [
+        "Tiger",
         "Bao Bei",
         "Banshee",
         "Feisty",
-        "Lover Boy",
-        "Ace"
+        "Lover Boy"
       ],
       "top1_hit": false,
       "top5_hit": false,
@@ -632,7 +632,7 @@
         "Milo",
         "Max",
         "Tora",
-        "Ally"
+        "Tiger"
       ],
       "top1_hit": false,
       "top5_hit": false,

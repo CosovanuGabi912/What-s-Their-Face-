@@ -18,22 +18,8 @@ from shared import names as shared_names
 from shared.breeds import aliases, load_breeds_map
 from shared.names import clean_name, name_suggestions
 from shared.schemas import SuggestNamesOutput
+from tests.data_guard import require_current_data
 
-REAL_BREED_LABELS = shared_names.BREED_LABELS_PATH  # before the fixture below points the module elsewhere
-
-
-LABELS = ["Schnauzer", "Persian", "Domestic Short Hair", "Australian Cattle Dog/Blue Heeler",
-          "Sphynx (hairless cat)", "Mixed Breed"]
-
-
-@pytest.fixture(autouse=True)
-def breed_labels(tmp_path_factory, monkeypatch):
-    """A small stand-in for PetFinder's breed_labels.csv, so the tests do not depend on the raw data."""
-    path = tmp_path_factory.mktemp("petfinder") / "breed_labels.csv"
-    path.write_text("BreedID,Type,BreedName\n" + "".join(f'{i},1,"{name}"\n' for i, name in enumerate(LABELS, 1)),
-                    encoding="utf-8")
-    monkeypatch.setattr(shared_names, "BREED_LABELS_PATH", path)
-    return path
 
 
 # --- Name cleaning ----------------------------------------------------------------------------------------
@@ -101,7 +87,10 @@ def test_clean_name_uses_normal_capitalisation(raw, shown):
     "Persian Kitten",
     "Black Persian",
     "Domestic Short Hair",
-    "Blue Heeler",
+    "Maine Coon",
+    "pixie-bob",
+    "Siamese",
+    "Terrier",
     "Sphynx",
     "Calm",
     "Healthy",
@@ -149,21 +138,28 @@ def test_every_petfinder_colour_is_a_name():
     assert [colour for colour in [*config.PET_COLOURS, "grey"] if clean_name(colour) is None] == []
 
 
-def test_without_breed_labels_breeds_map_still_applies_and_a_warning_is_logged(tmp_path, monkeypatch, caplog):
-    monkeypatch.setattr(shared_names, "BREED_LABELS_PATH", tmp_path / "missing.csv")
-    assert clean_name("Beagle") is None
-    assert clean_name("Persian") == "Persian"
-    assert "missing.csv is missing" in caplog.text
+def test_every_listed_cat_breed_and_dog_word_is_rejected():
+    listed = [*shared_names._CAT_BREEDS, *shared_names._DOG_BREED_WORDS]
+    assert [name for name in listed if clean_name(name) is not None] == []
 
 
-def test_every_breed_in_the_real_breed_labels_is_rejected(monkeypatch):
-    if not REAL_BREED_LABELS.exists():
-        pytest.skip(f"{REAL_BREED_LABELS} is missing: run scripts/download_petfinder.py")
-    monkeypatch.setattr(shared_names, "BREED_LABELS_PATH", REAL_BREED_LABELS)
-    with REAL_BREED_LABELS.open(encoding="utf-8", newline="") as file:
-        labels = [row["BreedName"] for row in csv.DictReader(file)]
-    assert len(labels) > 300
-    assert [name for name in [*labels, "Schnauzer", "Persian"] if clean_name(name) is not None] == []
+@pytest.mark.parametrize("name", ["Tiger", "Silver", "Munchkin"])
+def test_cat_breeds_that_are_common_pet_names_are_kept(name):
+    assert clean_name(name.upper()) == name
+
+
+def test_cat_list_covers_petfinder_breed_labels():
+    """Only where the raw data is: the constant list must not miss a PetFinder cat breed."""
+    path = config.DATA_DIR / "raw" / "petfinder" / "breed_labels.csv"
+    if not path.exists():
+        pytest.skip(f"{path} is missing: run scripts/download_petfinder.py")
+    with path.open(encoding="utf-8", newline="") as file:
+        cats = [row["BreedName"] for row in csv.DictReader(file) if row["Type"] == "2"]
+    assert sorted(name for name in cats if clean_name(name) is not None) == ["Munchkin", "Silver", "Tiger"]
+
+
+def test_stub_keeps_the_exempt_names():
+    assert "Tiger" in [item.name for item in stubs.suggest_names("cat", None, "striped cat").names]
 
 
 # --- Counting ---------------------------------------------------------------------------------------------
@@ -250,7 +246,7 @@ def test_stub_applies_the_same_name_rules(monkeypatch):
 
 @pytest.mark.parametrize("tool", ["real", "stub"])
 def test_stub_and_real_tool_skip_descriptions_and_keep_accented_names(tool, small_db, monkeypatch):
-    listed = ["Black Puppy", "Male Puppy", "Beagle", "ZOË", "Persian", "Baby", "zoë", "Cute", "Grey"]
+    listed = ["Black Puppy", "Siamese", "Beagle", "ZOË", "Persian", "Baby", "zoë", "Cute", "Grey", "SILVER"]
     rows = [(f"pf:b{i}", name) for i, name in enumerate(listed)]
     if tool == "stub":
         monkeypatch.setitem(stubs._NEIGHBOURS, "dog", [(name, listing_id) for listing_id, name in rows])
@@ -261,7 +257,7 @@ def test_stub_and_real_tool_skip_descriptions_and_keep_accented_names(tool, smal
                         metadatas=[{"listing_id": i, "name": n, "species": "dog", "colour": "brown"} for i, n in rows],
                         embeddings=[[1.0, index / 10] for index in range(len(rows))])
         output = names.suggest_names("dog", None, "x")
-    assert shown(output) == [("Zoë", 2), ("Baby", 1), ("Grey", 1)]
+    assert shown(output) == [("Zoë", 2), ("Baby", 1), ("Grey", 1), ("Silver", 1)]
 
 
 @pytest.mark.parametrize("tool", [names.suggest_names, stubs.suggest_names], ids=["real", "stub"])
@@ -291,6 +287,7 @@ def test_missing_database_says_what_to_do(tmp_path, monkeypatch):
 @pytest.fixture(scope="module")
 def live():
     pytest.importorskip("chromadb")
+    require_current_data("listings")
     names.reset_caches()
     try:
         names._collection()

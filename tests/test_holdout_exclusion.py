@@ -10,6 +10,7 @@ import pytest
 import config
 from scripts import ingest
 from shared.schemas import LISTING_ID_PATTERN
+from tests.data_guard import require_current_data
 
 
 def holdout() -> list[str]:
@@ -75,8 +76,6 @@ def test_ingestion_skips_held_out_listings_and_deletes_old_ones(tmp_path, monkey
 
 def test_no_held_out_listing_is_in_the_listings_collection():
     chromadb = pytest.importorskip("chromadb")
-    if not (config.CHROMA_LISTINGS_DIR / "chroma.sqlite3").exists():
-        pytest.skip(f"no listings database in {config.CHROMA_LISTINGS_DIR}: run scripts/ingest.py --all")
+    require_current_data("listings")
     collection = chromadb.PersistentClient(path=str(config.CHROMA_LISTINGS_DIR)).get_collection("listings")
-    assert collection.count() > 10_000
     assert collection.get(ids=holdout())["ids"] == []
