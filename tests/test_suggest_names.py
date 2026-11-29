@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 import config
 from mcp_server.tools import knowledge, names, stubs
+from shared.breeds import aliases, load_breeds_map
 from shared.names import clean_name, name_suggestions
 from shared.schemas import SuggestNamesOutput
 
@@ -28,6 +29,19 @@ from shared.schemas import SuggestNamesOutput
     ("o'malley", "O'malley"),
     ("Mr. Bean", "Mr. Bean"),
     ("Andy", "Andy"),  # "and" is only rejected as a whole word
+    ("Zoë", "Zoë"),
+    ("ZOË", "Zoë"),
+    ("zoe\u0308", "Zoë"),  # the accent typed as a separate character
+    ("André", "André"),
+    ("Chloé Bean", "Chloé Bean"),
+    ("Baby", "Baby"),
+    ("Brownie", "Brownie"),
+    ("Goldie", "Goldie"),
+    ("Black Beauty", "Black Beauty"),
+    ("Coco Dog", "Coco Dog"),
+    ("Kitty", "Kitty"),
+    ("Baby Girl", "Baby Girl"),
+    ("Ginger Boy", "Ginger Boy"),
 ])
 def test_clean_name_uses_normal_capitalisation(raw, shown):
     assert clean_name(raw) == shown
@@ -55,12 +69,41 @@ def test_clean_name_uses_normal_capitalisation(raw, shown):
     "$ To Be Named $",
     "♥ Emma ♥",
     "Brownie ãƒ–ãƒ©",
+    "æœ",  # wrongly encoded text made of letters only
+    "Zo×",
+    "Black",
+    "GREY",
+    "gray",
+    "Golden",
+    "Black White",
+    "Puppy",
+    "kittens",
+    "Dog",
+    "CAT",
+    "Male",
+    "Female",
+    "Male Puppy",
+    "Black Puppy",
+    "Grey Cat",
+    "Boy",
+    "Girl Girl",
+    "Brown Boy",
+    "german shepherd",
+    "Golden Retriever",
+    "Löwchen",
+    "Beagle Puppy",
+    "Female Poodle",
     "?",
     "X",
     "",
 ])
-def test_clean_name_rejects_lists_notes_and_broken_text(raw):
+def test_clean_name_rejects_lists_notes_descriptions_and_broken_text(raw):
     assert clean_name(raw) is None
+
+
+def test_every_breed_spelling_and_colour_is_rejected():
+    spellings = [name for display, entry in load_breeds_map().items() for name in (display, *aliases(entry))]
+    assert [name for name in spellings + config.PET_COLOURS if clean_name(name) is not None] == []
 
 
 # --- Counting ---------------------------------------------------------------------------------------------
@@ -143,6 +186,22 @@ def test_stub_applies_the_same_name_rules(monkeypatch):
     monkeypatch.setitem(stubs._NEIGHBOURS, "dog", [(row[1], row[0]) for row in LISTINGS])
     out = stubs.suggest_names("dog", None, "calm dog", exclude_names=["shadow"])
     assert shown(out) == [("Bella", 2), ("Rocky", 1), ("Mimi", 1)]
+
+
+@pytest.mark.parametrize("tool", ["real", "stub"])
+def test_stub_and_real_tool_skip_descriptions_and_keep_accented_names(tool, small_db, monkeypatch):
+    listed = ["Black", "Male Puppy", "Beagle", "ZOË", "Baby", "zoë"]
+    rows = [(f"pf:b{i}", name) for i, name in enumerate(listed)]
+    if tool == "stub":
+        monkeypatch.setitem(stubs._NEIGHBOURS, "dog", [(name, listing_id) for listing_id, name in rows])
+        output = stubs.suggest_names("dog", None, "x")
+    else:
+        small_db.delete(ids=[row[0] for row in LISTINGS])
+        small_db.upsert(ids=[row[0] for row in rows], documents=[row[1] for row in rows],
+                        metadatas=[{"listing_id": i, "name": n, "species": "dog", "colour": "brown"} for i, n in rows],
+                        embeddings=[[1.0, index / 10] for index in range(len(rows))])
+        output = names.suggest_names("dog", None, "x")
+    assert shown(output) == [("Zoë", 2), ("Baby", 1)]
 
 
 @pytest.mark.parametrize("tool", [names.suggest_names, stubs.suggest_names], ids=["real", "stub"])
