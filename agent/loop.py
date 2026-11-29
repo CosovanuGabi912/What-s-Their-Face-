@@ -174,9 +174,23 @@ class AgentLoop:
         self.image_ids: set[str] = set()           # photos the user actually sent in this conversation
         self.trace: list[ToolCallLog] = []         # every tool call of the conversation
         self.turn = 0
+        self.turn_results: list[tuple[str, dict[str, Any]]] = []   # (tool, result) of the current turn, for the UI
         self.session_id = session_id or uuid.uuid4().hex
         self.last_reply_kind: str | None = None
         self._prompt_template = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8")
+
+    def reset(self) -> None:
+        """Start a new conversation on the same MCP connection ("Start over" in the UI).
+        State, history, photos and trace are cleared; the tool-call log continues in a new file."""
+        self.state = ConversationState()
+        self.messages = []
+        self._turn_start = 0
+        self.image_ids = set()
+        self.trace = []
+        self.turn = 0
+        self.turn_results = []
+        self.session_id = uuid.uuid4().hex
+        self.last_reply_kind = None
 
     # --- MCP connection ---------------------------------------------------------------------
     async def connect(self) -> None:
@@ -215,6 +229,7 @@ class AgentLoop:
     async def run_turn(self, user_message: str, image_id: str | None = None) -> str:
         """Single conversation turn. Returns the agent's reply."""
         self.turn += 1
+        self.turn_results = []
         content = user_message if image_id is None else f"{user_message}\n[image_id: {image_id}]"
         if image_id is not None:
             self.image_ids.add(image_id)
@@ -336,6 +351,7 @@ class AgentLoop:
 
         data = result.structuredContent or {}
         self._update_state(name, args, data)
+        self.turn_results.append((name, data))
         ids = _result_ids(name, data)
         if name == "search_knowledge":
             budget.retrieved_ids.update(ids)
