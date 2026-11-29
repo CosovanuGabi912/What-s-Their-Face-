@@ -15,6 +15,7 @@ import pytest
 import config
 from mcp_server.tools import knowledge, stubs
 from shared.schemas import SearchKnowledgeOutput
+from tests.data_guard import require_current_data
 
 
 # --- Offline: filters, unknown values, prefix -------------------------------------------------------------
@@ -244,11 +245,11 @@ def test_lm_studio_down_raises_a_clear_error(small_db, monkeypatch):
 # --- Live: the real collection and LM Studio -----------------------------------------------------------------
 @pytest.fixture(scope="module")
 def live():
+    require_current_data(knowledge.KNOWLEDGE_COLLECTION)
     knowledge._chroma_client.cache_clear()
     knowledge._collection.cache_clear()
     try:
-        if knowledge._collection(knowledge.KNOWLEDGE_COLLECTION).count() == 0:
-            pytest.skip("the knowledge collection is empty: unzip the data from Part A or run scripts/ingest.py --all")
+        knowledge._collection(knowledge.KNOWLEDGE_COLLECTION)
     except RuntimeError as error:
         pytest.skip(str(error))
     try:

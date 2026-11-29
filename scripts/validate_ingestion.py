@@ -5,6 +5,7 @@ that every `breed` metadata value is a display name from breeds_map.json, and th
 It also compares this laptop with data/ingestion_manifest.json: checksums of the raw files, number of chunks
 per collection and the embedding model (the quantisation LM Studio reports, and whether re-embedding stored
 chunks gives the same vectors). Any mismatch is reported as MISMATCH and fails the run.
+It also fails when a held-out listing (eval/holdout_listing_ids.txt) is in the listings collection.
 Exit code 1 when one of these fails, so it can run in CI or before a PR.
 
 Usage:
@@ -22,7 +23,9 @@ sys.path.insert(0, str(ROOT))
 
 import config  # noqa: E402
 import scripts.data_manifest as manifest_tools  # noqa: E402
+from scripts.ingest import HoldoutError, holdout_ids  # noqa: E402
 from shared.breeds import load_breeds_map  # noqa: E402
+from shared.data_check import mismatch_message  # noqa: E402
 
 VECTOR_MATCH = 0.999  # cosine between a stored vector and a fresh one; the same model file gives ~1.0
 
@@ -34,7 +37,8 @@ def collection_rows(directory: Path, name: str) -> dict:
     try:
         collection = client.get_collection(name)
     except Exception:  # noqa: BLE001 - chromadb raises different errors by version
-        sys.exit(f"Collection {name!r} not found in {directory}. Run: python scripts/ingest.py --all")
+        manifest = manifest_tools.load_manifest(required=False) or {}
+        sys.exit(mismatch_message(manifest, [f"collection {name!r} not found in {directory}"]))
     return collection.get(include=["metadatas"])
 
 
@@ -57,11 +61,25 @@ def lm_studio_model_info() -> dict | None:
     return next((m for m in models if m.get("id") == config.EMBED_MODEL_ID), {})
 
 
-def check_manifest(problems: list[str], warnings: list[str]) -> None:
+def check_holdout(listing_ids: list[str], problems: list[str], differences: list[str]) -> None:
+    """No golden Part E listing may be in the collection. An unusable hold-out list is a problem of its own."""
+    try:
+        held_out = holdout_ids()
+    except HoldoutError as error:
+        problems.append(f"cannot check for held-out listings: {error}")
+        return
+    leaked = sorted(held_out & set(listing_ids))
+    print(f"  held-out listings (golden Part E) in the collection: {len(leaked)}")
+    if leaked:
+        differences.append(f"{len(leaked)} held-out listings are in the listings collection, e.g. {leaked[:3]}")
+
+
+def check_manifest(problems: list[str], warnings: list[str], differences: list[str]) -> None:
     """Compare raw files, collection sizes and the embedding model with data/ingestion_manifest.json."""
     manifest = manifest_tools.load_manifest(required=False)
     print("Manifest check (data/ingestion_manifest.json):")
     if manifest is None:
+        problems.extend(f"MISMATCH {difference}" for difference in differences)
         problems.append("MISMATCH data/ingestion_manifest.json is missing: run `git checkout -- data/ingestion_manifest.json`")
         return
     source = manifest["source_commit"].get("commit") or "unknown"
@@ -83,8 +101,9 @@ def check_manifest(problems: list[str], warnings: list[str]) -> None:
         status = "ok" if actual == expected else "MISMATCH"
         print(f"  {name}: {actual} chunks, manifest says {expected} -> {status}")
         if actual != expected:
-            problems.append(f"MISMATCH {name} has {actual} chunks, the manifest has {expected} "
-                            f"(different data, or built with --skip-thedogapi)")
+            differences.append(f"{name}: {actual} chunks, the manifest has {expected}")
+    if differences:  # the same message as the MCP server and the tests (shared/data_check.py)
+        problems.append(mismatch_message(manifest, differences))
 
     wanted = manifest["embedding_model"]
     info = lm_studio_model_info()
@@ -167,9 +186,11 @@ def main() -> None:
     print("  by colour:  " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(m['colour'] for m in metas).items())))
     if set(m["colour"] for m in metas) - set(config.PET_COLOURS):
         problems.append("listing colours outside config.PET_COLOURS")
+    differences: list[str] = []  # between this data and the manifest, reported together
+    check_holdout(listings["ids"], problems, differences)
 
     warnings: list[str] = []
-    check_manifest(problems, warnings)
+    check_manifest(problems, warnings, differences)
 
     for warning in warnings:
         print(f"WARNING: {warning}")
