@@ -5,6 +5,7 @@ that every `breed` metadata value is a display name from breeds_map.json, and th
 It also compares this laptop with data/ingestion_manifest.json: checksums of the raw files, number of chunks
 per collection and the embedding model (the quantisation LM Studio reports, and whether re-embedding stored
 chunks gives the same vectors). Any mismatch is reported as MISMATCH and fails the run.
+It also fails when a held-out listing (eval/holdout_listing_ids.txt) is in the listings collection.
 Exit code 1 when one of these fails, so it can run in CI or before a PR.
 
 Usage:
@@ -22,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 import config  # noqa: E402
 import scripts.data_manifest as manifest_tools  # noqa: E402
+from scripts.ingest import held_out_ids  # noqa: E402
 from shared.breeds import load_breeds_map  # noqa: E402
 
 VECTOR_MATCH = 0.999  # cosine between a stored vector and a fresh one; the same model file gives ~1.0
@@ -167,6 +169,11 @@ def main() -> None:
     print("  by colour:  " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(m['colour'] for m in metas).items())))
     if set(m["colour"] for m in metas) - set(config.PET_COLOURS):
         problems.append("listing colours outside config.PET_COLOURS")
+    leaked = sorted(held_out_ids() & set(listings["ids"]))
+    print(f"  held-out listings (golden Part E) in the collection: {len(leaked)}")
+    if leaked:
+        problems.append(f"{len(leaked)} held-out listings are in the listings collection, e.g. {leaked[:3]}: run "
+                        "`python scripts/ingest.py --collection listings`")
 
     warnings: list[str] = []
     check_manifest(problems, warnings)

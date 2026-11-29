@@ -11,9 +11,12 @@ Collections:
 Chunk IDs: "kb:<breed-slug>:<section-slug>:<idx>" (listings: "pf:<PetID>"). Everything is upserted by ID, so
 running the script twice adds and updates nothing the second time.
 
+Listings in eval/holdout_listing_ids.txt (golden Part E) are never ingested, and are deleted from a collection
+built earlier. --exclude-ids leaves out further IDs on top of that list.
+
 Usage:
     python scripts/ingest.py --collection knowledge
-    python scripts/ingest.py --collection listings [--exclude-ids data/heldout_ids.txt]
+    python scripts/ingest.py --collection listings [--exclude-ids more_ids.txt]
     python scripts/ingest.py --all
 """
 
@@ -40,6 +43,7 @@ RAW_DIR = config.DATA_DIR / "raw"
 WIKIPEDIA_DIR = RAW_DIR / "wikipedia"
 THEDOGAPI_PATH = RAW_DIR / "thedogapi" / "breeds.json"
 PETFINDER_DIR = RAW_DIR / "petfinder"
+HOLDOUT_PATH = config.EVAL_DIR / "holdout_listing_ids.txt"  # golden Part E: must never be in the collection
 
 KNOWLEDGE = "knowledge"
 KNOWLEDGE_90W = "knowledge_90w"
@@ -324,6 +328,15 @@ def load_exclude_ids(path: Path | None) -> set[str]:
             for item in items if item.strip() and not item.strip().startswith("#")}
 
 
+def held_out_ids(extra_path: Path | None = None) -> set[str]:
+    """The golden Part E hold-out list, plus the IDs in `extra_path`. A missing or empty hold-out list is an
+    error: ingesting without it would leak the evaluation answers into the collection."""
+    holdout = load_exclude_ids(HOLDOUT_PATH) if HOLDOUT_PATH.exists() else set()
+    if not holdout:
+        sys.exit(f"{HOLDOUT_PATH} is missing or empty: restore it from git. Nothing was ingested.")
+    return holdout | load_exclude_ids(extra_path)
+
+
 @dataclass(frozen=True)
 class Listing:
     listing_id: str
@@ -482,12 +495,12 @@ def ingest_knowledge(embedder: Embedder | None, skip_thedogapi: bool = False) ->
         print(f"{label} {counts['added']} added, {counts['updated']} updated, {skipped} skipped (duplicates)")
 
 
-def ingest_listings(embedder: Embedder | None, exclude_path: Path | None) -> None:
-    exclude_ids = load_exclude_ids(exclude_path)
+def ingest_listings(embedder: Embedder | None, exclude_path: Path | None = None) -> None:
+    exclude_ids = held_out_ids(exclude_path)
     build = build_listings(exclude_ids)
     collection = _collection_for(config.CHROMA_LISTINGS_DIR, LISTINGS, embedder is None)
     removed = 0
-    if exclude_ids and embedder is not None:  # a held-out listing must not stay in a collection built earlier
+    if embedder is not None:  # a held-out listing must not stay in a collection built earlier
         present = collection.get(ids=sorted(exclude_ids))["ids"]
         if present:
             collection.delete(ids=present)
@@ -501,7 +514,7 @@ def ingest_listings(embedder: Embedder | None, exclude_path: Path | None) -> Non
           f"{placeholder} skipped (placeholder names)")
     detail = ", ".join(f"{count} {reason}" for reason, count in build.skipped.items() if count)
     print(f"  skipped before ingestion: {detail or 'none'}; {counts['skipped']} unchanged; "
-          f"{build.excluded} held out via --exclude-ids ({removed} removed from the collection)", file=sys.stderr)
+          f"{build.excluded} held out ({removed} removed from the collection)", file=sys.stderr)
 
 
 def main() -> None:
@@ -510,7 +523,8 @@ def main() -> None:
     which.add_argument("--collection", choices=["knowledge", "listings"])
     which.add_argument("--all", action="store_true", help="knowledge and listings")
     parser.add_argument("--exclude-ids", type=Path,
-                        help="listings only: file with listing IDs to leave out (held-out set), one per line or a JSON list")
+                        help="listings only: more listing IDs to leave out, one per line or a JSON list "
+                             "(eval/holdout_listing_ids.txt is always left out)")
     parser.add_argument("--skip-thedogapi", action="store_true",
                         help="knowledge only: ingest Wikipedia without data/raw/thedogapi/breeds.json "
                              "(otherwise a missing file is an error)")
@@ -537,6 +551,8 @@ def main() -> None:
             print("NOTE: --skip-thedogapi: the knowledge collection will not match the manifest's chunk counts.",
                   file=sys.stderr)
 
+    if args.all or args.collection == "listings":
+        held_out_ids(args.exclude_ids)  # fail before anything is ingested
     embedder = None if args.dry_run else Embedder()
     if embedder:
         embedder.check()

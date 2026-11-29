@@ -116,7 +116,7 @@ def test_unknown_breed_resolves_to_none():
 def test_every_tool_returns_schema_valid_output(tool):
     _, output_model = TOOL_SCHEMAS[tool]
     result = getattr(server, tool)(**SAMPLE_CALLS[tool])
-    if inspect.isawaitable(result):  # search_knowledge is async
+    if inspect.isawaitable(result):  # search_knowledge and suggest_names are async
         result = anyio.run(lambda: result)
     assert isinstance(result, output_model)
     assert output_model.model_validate(json.loads(result.model_dump_json())) == result
@@ -203,12 +203,17 @@ def test_search_knowledge_resolves_breed_and_section_and_returns_valid_ids():
     assert result.chunks[0].breed == "German Shepherd Dog" and result.chunks[0].section == "Exercise"
 
 
+def suggest_names(*args, **kwargs):
+    """server.suggest_names is async too."""
+    return anyio.run(lambda: server.suggest_names(*args, **kwargs))
+
+
 @pytest.mark.parametrize("call", [
     lambda: server.identify_breed("../secret.jpg"),
     lambda: server.identify_breed("sub/dir.jpg"),
     lambda: server.describe_pet(""),
     lambda: server.recommend_breeds("flat", 30, 30, False, False, "none"),
-    lambda: server.suggest_names("hamster", None, "x"),
+    lambda: suggest_names("hamster", None, "x"),
 ])
 def test_invalid_inputs_raise(call):
     with pytest.raises((ValueError, ValidationError)):
@@ -216,7 +221,7 @@ def test_invalid_inputs_raise(call):
 
 
 def test_suggest_names_respects_exclude_names():
-    names = [n.name for n in server.suggest_names("dog", None, "x", exclude_names=["max", "Bella"]).names]
+    names = [n.name for n in suggest_names("dog", None, "x", exclude_names=["max", "Bella"]).names]
     assert "Max" not in names and "Bella" not in names and names
 
 
