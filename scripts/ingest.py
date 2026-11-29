@@ -322,18 +322,32 @@ def load_exclude_ids(path: Path | None) -> set[str]:
     """Listing IDs to keep out (the Week 9 held-out set): a JSON list or one ID per line, "pf:<PetID>" or bare PetID."""
     if path is None:
         return set()
-    text = path.read_text(encoding="utf-8").strip()
+    text = path.read_text(encoding="utf-8-sig").strip()  # -sig: editors on Windows may add a BOM
     items = json.loads(text) if text.startswith("[") else text.splitlines()
     return {("pf:" + item.strip()) if not item.strip().startswith("pf:") else item.strip()
             for item in items if item.strip() and not item.strip().startswith("#")}
 
 
+class HoldoutError(Exception):
+    """eval/holdout_listing_ids.txt cannot be used."""
+
+
+def holdout_ids() -> set[str]:
+    """The golden Part E hold-out list; HoldoutError when it is missing or empty."""
+    ids = load_exclude_ids(HOLDOUT_PATH) if HOLDOUT_PATH.exists() else set()
+    if not ids:
+        raise HoldoutError(f"the hold-out list {HOLDOUT_PATH} is missing or empty: restore it with "
+                           "`git checkout -- eval/holdout_listing_ids.txt`")
+    return ids
+
+
 def held_out_ids(extra_path: Path | None = None) -> set[str]:
-    """The golden Part E hold-out list, plus the IDs in `extra_path`. A missing or empty hold-out list is an
-    error: ingesting without it would leak the evaluation answers into the collection."""
-    holdout = load_exclude_ids(HOLDOUT_PATH) if HOLDOUT_PATH.exists() else set()
-    if not holdout:
-        sys.exit(f"{HOLDOUT_PATH} is missing or empty: restore it from git. Nothing was ingested.")
+    """Everything to keep out of the listings collection: the hold-out list plus the IDs in `extra_path`. Ingestion
+    stops without a usable list: ingesting anyway would leak the evaluation answers into the collection."""
+    try:
+        holdout = holdout_ids()
+    except HoldoutError as error:
+        sys.exit(f"Nothing was ingested: {error}.")
     return holdout | load_exclude_ids(extra_path)
 
 

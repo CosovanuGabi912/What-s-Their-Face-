@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 import config  # noqa: E402
 import scripts.data_manifest as manifest_tools  # noqa: E402
-from scripts.ingest import held_out_ids  # noqa: E402
+from scripts.ingest import HoldoutError, holdout_ids  # noqa: E402
 from shared.breeds import load_breeds_map  # noqa: E402
 from shared.data_check import mismatch_message  # noqa: E402
 
@@ -59,6 +59,19 @@ def lm_studio_model_info() -> dict | None:
     except Exception:  # noqa: BLE001 - server down, or not LM Studio
         return None
     return next((m for m in models if m.get("id") == config.EMBED_MODEL_ID), {})
+
+
+def check_holdout(listing_ids: list[str], problems: list[str], differences: list[str]) -> None:
+    """No golden Part E listing may be in the collection. An unusable hold-out list is a problem of its own."""
+    try:
+        held_out = holdout_ids()
+    except HoldoutError as error:
+        problems.append(f"cannot check for held-out listings: {error}")
+        return
+    leaked = sorted(held_out & set(listing_ids))
+    print(f"  held-out listings (golden Part E) in the collection: {len(leaked)}")
+    if leaked:
+        differences.append(f"{len(leaked)} held-out listings are in the listings collection, e.g. {leaked[:3]}")
 
 
 def check_manifest(problems: list[str], warnings: list[str], differences: list[str]) -> None:
@@ -174,10 +187,7 @@ def main() -> None:
     if set(m["colour"] for m in metas) - set(config.PET_COLOURS):
         problems.append("listing colours outside config.PET_COLOURS")
     differences: list[str] = []  # between this data and the manifest, reported together
-    leaked = sorted(held_out_ids() & set(listings["ids"]))
-    print(f"  held-out listings (golden Part E) in the collection: {len(leaked)}")
-    if leaked:
-        differences.append(f"{len(leaked)} held-out listings are in the listings collection, e.g. {leaked[:3]}")
+    check_holdout(listings["ids"], problems, differences)
 
     warnings: list[str] = []
     check_manifest(problems, warnings, differences)

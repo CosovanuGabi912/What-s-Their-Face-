@@ -12,13 +12,14 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import Iterable, Optional
+from typing import Callable, Iterable, Optional
 
 import config
 from shared.breeds import normalise, to_display
 from shared.schemas import NameSuggestion
 
 MAX_NAMES = 10       # names in one answer (issue #14)
+MIN_NAMES = 5        # with fewer, more neighbours are fetched (milestone 2: the user gets 5 names)
 MAX_NAME_WORDS = 3   # longer "names" are sentences ("Looking For Good Home")
 MAX_EXAMPLE_IDS = 3  # listing IDs per name: enough to cite, short enough for the SLM's context
 
@@ -36,8 +37,11 @@ _NOTE_WORDS = {"and", "or", "adopt", "adoption", "urgent"}
 _COLOUR_WORDS = {*config.PET_COLOURS, "grey", "gray"}
 _PET_WORDS = {"puppy", "puppies", "pup", "pups", "kitten", "kittens", "dog", "dogs", "doggy", "cat", "cats",
               "male", "female", "boy", "girl"}
-_DESCRIPTION_WORDS = {"calm", "healthy", "handsome", "cute", "friendly"}
-_MIXED_BREED = re.compile(r"\bmixed breed\b")
+_MIX_WORDS = {"mix", "mixed", "cross", "crossbreed"}  # next to a breed they make any name a description
+_DESCRIPTION_WORDS = {"calm", "healthy", "handsome", "cute", "friendly", "mongrel", "stray", "little", *_MIX_WORDS}
+_MIXED_BREED = re.compile(r"\b(?:mix|mixed|cross) breed\b")  # "breed" is only dropped as part of this phrase
+# Breeds that are also common pet names, so alone they count as a name (PetFinder cat breeds: see _CAT_BREEDS)
+_NAME_BREEDS = {"brittany"}
 # PetFinder's cat breeds and coat patterns. "Tiger", "Silver" and "Munchkin" are left out: common pet names.
 _CAT_BREEDS = (
     "Abyssinian", "American Curl", "American Shorthair", "American Wirehair", "Applehead Siamese", "Balinese",
@@ -50,9 +54,13 @@ _CAT_BREEDS = (
     "Ragdoll", "Russian Blue", "Scottish Fold", "Selkirk Rex", "Siamese", "Siberian", "Singapura", "Snowshoe",
     "Somali", "Sphynx", "Tabby", "Tonkinese", "Torbie", "Tortoiseshell", "Turkish Angora", "Turkish Van", "Tuxedo",
 )
-# Bare dog breed words that breeds_map only knows with a qualifier ("Miniature Schnauzer") or not at all
-_DOG_BREED_WORDS = ("Cockapoo", "Coonhound", "Corgi", "Foxhound", "Hound", "Retriever", "Schnauzer", "Setter",
-                    "Sheepdog", "Shepherd", "Spaniel", "Spitz", "Terrier")
+# Common dog breed words and spellings that breeds_map only knows with a qualifier ("Labrador Retriever") or not at all
+_DOG_BREED_WORDS = (
+    "Chowchow", "Cockapoo", "Cocker", "Coonhound", "Corgi", "Deerhound", "Dobermann", "Foxhound", "Heeler", "Hound",
+    "Jack Russell", "Kelpie", "Lab", "Labrador", "Malinois", "Mini Pin", "Minpin", "Pinscher", "Pit Bull", "Pitbull",
+    "Retriever", "Ridgeback", "Rotweiler", "Rottie", "Schnauzer", "Setter", "Sharpei", "Sheepdog", "Sheltie",
+    "Shepherd", "Shiba", "Shihtzu", "Shitzu", "Spaniel", "Spitz", "Terrier", "Westie", "Wolfhound", "Yorkie",
+)
 _LISTED_BREEDS = frozenset(map(normalise, _CAT_BREEDS + _DOG_BREED_WORDS))
 
 
@@ -62,17 +70,30 @@ def _capitalise(part: str) -> str:
     return part.capitalize()  # "BLUE", "blue", "bLUE" -> "Blue"
 
 
-def _is_breed(text: str) -> bool:
+def _is_known_breed(text: str) -> bool:
     return bool(to_display(text)) or normalise(text) in _LISTED_BREEDS
 
 
+def _is_breed(text: str) -> bool:
+    """A breed that cannot pass as a pet name."""
+    return normalise(text) not in _NAME_BREEDS and _is_known_breed(text)
+
+
+def _mentions_breed(words: list[str]) -> bool:
+    """True when any run of consecutive words is a breed ("faye malinois mixed")."""
+    return any(_is_known_breed(" ".join(words[start:end]))
+               for start in range(len(words)) for end in range(start + 1, len(words) + 1))
+
+
 def _is_description(text: str) -> bool:
-    """True when the text describes a pet instead of naming it: a breed, or only words such as "puppy", "male" or
-    "cute", possibly with a colour or a breed ("Black Puppy", "Cute Persian"). "Black", "Black Beauty" and
-    "Coco Dog" can name a pet."""
+    """True when the text describes a pet instead of naming it: a breed; a breed with "mix" or "cross", whatever
+    else it says ("Faye Malinois Mixed"); or only words such as "puppy", "stray" or "little", possibly with a colour
+    or a breed ("Black Puppy", "Cute Persian"). "Black", "Black Beauty" and "Little Coco" can name a pet."""
     if _is_breed(text):
         return True
     words = [word for word in re.split(r"[ .\-]+", text.casefold()) if word]
+    if _MIX_WORDS.intersection(words) and _mentions_breed(words):
+        return True
     rest = [word for word in _MIXED_BREED.sub(" ", " ".join(words)).split()
             if word not in _PET_WORDS | _DESCRIPTION_WORDS]
     other = [word for word in rest if word not in _COLOUR_WORDS]
@@ -116,3 +137,21 @@ def name_suggestions(neighbours: Iterable[tuple[str, str]],
     ranked = sorted(found.values(), key=lambda item: -len(item[1]))  # stable: ties stay in similarity order
     return [NameSuggestion(name=name, count=len(ids), example_listing_ids=ids[:MAX_EXAMPLE_IDS])
             for name, ids in ranked[:MAX_NAMES]]
+
+
+def widening_suggestions(closest: Callable[[int], list[tuple[str, str]]],
+                         exclude_names: Optional[list[str]] = None) -> list[NameSuggestion]:
+    """name_suggestions over the closest listings, widening the search until there are MIN_NAMES names.
+
+    `closest(n)` returns up to n (name, listing_id) pairs, most similar first. It is asked for
+    config.NAME_NEIGHBOURS_K listings, then twice as many, and so on, until enough usable names that the user has
+    not rejected are found or it returns fewer than asked (no more listings). So "other names, please" keeps
+    getting an answer while any are left.
+    """
+    size = config.NAME_NEIGHBOURS_K
+    while True:
+        neighbours = closest(size)
+        names = name_suggestions(neighbours, exclude_names)
+        if len(names) >= MIN_NAMES or len(neighbours) < size:
+            return names
+        size *= 2

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from shared.breeds import load_breeds_map, slugify
 from shared.images import is_valid_image_id
-from shared.names import name_suggestions
+from shared.names import widening_suggestions
 from shared.schemas import (BreedCandidate, DescribePetOutput, IdentifyBreedOutput, KnowledgeChunk,
                             RecommendBreedsInput, RecommendBreedsOutput,
                             RecommendedBreed, SearchKnowledgeInput, SearchKnowledgeOutput,
@@ -111,10 +111,17 @@ _NEIGHBOURS = {
     "dog": [("Max", "pf:86e1089a3"), ("Max", "pf:3422e4906"), ("Max", "pf:1a2b3c4d5"), ("Max", "pf:2b3c4d5e6"),
             ("Bella", "pf:6296e909a"), ("Bella", "pf:3c4d5e6f7"), ("Bella", "pf:4d5e6f7a8"),
             ("Rocky", "pf:5842f1ff5"), ("Rocky", "pf:5e6f7a8b9"), ("Luna", "pf:850a43f90"),
-            ("Luna", "pf:6f7a8b9c0"), ("Buddy", "pf:d24c30b4b")],
+            ("Luna", "pf:6f7a8b9c0"), ("Buddy", "pf:d24c30b4b"),
+            # farther listings, so "other names, please" keeps getting an answer
+            *((name, f"pf:d09{index:06x}") for index, name in enumerate(
+                ["Coco", "Charlie", "Milo", "Daisy", "Teddy", "Ruby", "Oscar", "Molly", "Toby", "Rosie", "Bruno",
+                 "Nala", "Jack", "Lola", "Leo", "Zoe", "Duke", "Maya", "Simba", "Penny"]))],
     "cat": [("Kitty", "pf:a9ee5ac1b"), ("Kitty", "pf:7a8b9c0d1"), ("Kitty", "pf:8b9c0d1e2"),
             ("Tiger", "pf:c5e5f9cc4"), ("Tiger", "pf:9c0d1e2f3"), ("Mimi", "pf:0e5a1b7d2"),
-            ("Mimi", "pf:0d1e2f3a4"), ("Oreo", "pf:4b1e2f6a0"), ("Snowy", "pf:7d3c9e8b1")],
+            ("Mimi", "pf:0d1e2f3a4"), ("Oreo", "pf:4b1e2f6a0"), ("Snowy", "pf:7d3c9e8b1"),
+            *((name, f"pf:ca7{index:06x}") for index, name in enumerate(
+                ["Smokey", "Cleo", "Felix", "Nemo", "Pepper", "Misty", "Ginger", "Socks", "Boots", "Willow", "Loki",
+                 "Pumpkin", "Shadow", "Peaches", "Whiskers", "Mocha", "Salem", "Luna", "Simba", "Biscuit"]))],
 }
 
 
@@ -123,5 +130,6 @@ def suggest_names(species: str, colour: str | None, description: str,
     args = SuggestNamesInput(species=species, colour=colour, description=description, exclude_names=exclude_names)
     if not args.description.strip():  # same as the real tool: nothing to compare the listings with
         return SuggestNamesOutput(names=[])
-    # same name cleaning, counting and exclusion rules as the real tool
-    return SuggestNamesOutput(names=name_suggestions(_NEIGHBOURS[args.species], args.exclude_names))
+    # same name cleaning, counting, exclusion and widening rules as the real tool
+    neighbours = _NEIGHBOURS[args.species]
+    return SuggestNamesOutput(names=widening_suggestions(lambda count: neighbours[:count], args.exclude_names))

@@ -77,6 +77,19 @@ def test_a_check_that_cannot_run_never_raises(local_data, tmp_path, monkeypatch,
     assert "could not compare" in caplog.text
 
 
+@pytest.mark.parametrize("unreadable", ["CHROMA_KNOWLEDGE_DIR", "CHROMA_LISTINGS_DIR"])
+def test_an_unreadable_database_does_not_hide_other_mismatches(local_data, tmp_path, monkeypatch, caplog, unreadable):
+    directory = tmp_path / "broken"
+    directory.mkdir()
+    (directory / "chroma.sqlite3").write_text("not a database", encoding="utf-8")
+    monkeypatch.setattr(config, unreadable, directory)
+    other = "listings" if unreadable == "CHROMA_KNOWLEDGE_DIR" else "knowledge"
+    local_data[other].delete(ids=[f"{other}-0"])
+    message = data_check.data_mismatch()
+    assert message and f"{other}:" in message and "data_abcdef0.zip" in message
+    assert "could not compare the collection" in caplog.text
+
+
 def test_the_committed_manifest_gives_a_zip_name():
     manifest = data_check.load_manifest()
     assert data_check.expected_zip(manifest) == f"data_{manifest['source_commit']['commit'][:7]}.zip"

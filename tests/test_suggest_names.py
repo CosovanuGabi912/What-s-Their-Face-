@@ -53,6 +53,9 @@ from tests.data_guard import require_current_data
     ("Black White", "Black White"),
     ("Friendly Max", "Friendly Max"),
     ("Ginger Boy", "Ginger Boy"),
+    ("BRITTANY", "Brittany"),
+    ("Brittany Girl", "Brittany Girl"),
+    ("Little Coco", "Little Coco"),
 ])
 def test_clean_name_uses_normal_capitalisation(raw, shown):
     assert clean_name(raw) == shown
@@ -104,6 +107,32 @@ def test_clean_name_uses_normal_capitalisation(raw, shown):
     "Calm Friendly",
     "Cute White Kitten",
     "Healthy Beagle",
+    "Poodle Mix",
+    "Mongrel",
+    "Little Puppy",
+    "Faye Malinois Mixed",
+    "Mix",
+    "MIXED",
+    "Cross",
+    "Stray",
+    "Little",
+    "Stray Kitten",
+    "Little White",
+    "White Cross",
+    "Mix Breed",
+    "Mixed Puppy",
+    "Labrador",
+    "Labrador Mix",
+    "Lab Cross",
+    "Pitbull",
+    "Pit Bull",
+    "Malinois",
+    "Shihtzu",
+    "Found Shihtzu Mix",
+    "Jimmie Mixed Persian",
+    "Brittany Mix",
+    "Beagle Mixed Dog",
+    "Brittany Spaniel",
     "Puppy",
     "kittens",
     "Dog",
@@ -131,7 +160,7 @@ def test_clean_name_rejects_lists_notes_descriptions_and_broken_text(raw):
 
 def test_every_breeds_map_spelling_is_rejected():
     spellings = [name for display, entry in load_breeds_map().items() for name in (display, *aliases(entry))]
-    assert [name for name in spellings if clean_name(name) is not None] == []
+    assert {name.casefold() for name in spellings if clean_name(name) is not None} == {"brittany"}  # exempt
 
 
 def test_every_petfinder_colour_is_a_name():
@@ -225,9 +254,46 @@ def test_no_colour_means_every_colour_of_the_species(small_db):
     assert shown(names.suggest_names("cat", None, "calm cat")) == [("Mimi", 1)]
 
 
-def test_only_the_closest_listings_are_counted(small_db, monkeypatch):
+def test_only_the_closest_listings_are_counted_when_they_give_enough_names(small_db, monkeypatch):
     monkeypatch.setattr(config, "NAME_NEIGHBOURS_K", 1)
+    monkeypatch.setattr(shared_names, "MIN_NAMES", 1)
     assert shown(names.suggest_names("dog", None, "calm dog")) == [("Rocky", 1)]
+
+
+def test_more_listings_are_fetched_until_there_are_enough_names(small_db, monkeypatch):
+    monkeypatch.setattr(config, "NAME_NEIGHBOURS_K", 1)
+    monkeypatch.setattr(shared_names, "MIN_NAMES", 2)
+    assert shown(names.suggest_names("dog", None, "x")) == [("Rocky", 1), ("Bella", 1)]  # 1 listing, then 2
+    # the closest ones are rejected or not names: widen until the collection has no more dogs
+    assert shown(names.suggest_names("dog", None, "x", exclude_names=["Rocky", "Bella"])) == [("Shadow", 1)]
+    assert names.suggest_names("dog", None, "x", exclude_names=["Rocky", "Bella", "Shadow"]).names == []
+
+
+def test_widening_stops_at_enough_names_or_at_the_last_listing(monkeypatch):
+    monkeypatch.setattr(config, "NAME_NEIGHBOURS_K", 2)
+    listings = [(name, f"pf:{index}") for index, name in enumerate(
+        ["Puppy", "Max", "Max", "Beagle", "Ada", "Bo", "Cy", "Di", "Ed", "Flo", "Gus", "Hal"])]
+    asked: list[int] = []
+
+    def closest(count):
+        asked.append(count)
+        return listings[:count]
+
+    assert [n.name for n in shared_names.widening_suggestions(closest)] == ["Max", "Ada", "Bo", "Cy", "Di"]
+    assert asked == [2, 4, 8]
+    asked.clear()
+    rejected = ["max", "Ada", "Bo", "Cy", "Di", "Ed", "Flo", "Gus"]
+    assert [n.name for n in shared_names.widening_suggestions(closest, rejected)] == ["Hal"]
+    assert asked == [2, 4, 8, 16]  # 16 returns only 12: nothing more to fetch
+
+
+@pytest.mark.parametrize("species", ["dog", "cat"])
+def test_stub_keeps_answering_requests_for_other_names(species):
+    rejected: list[str] = []
+    for _ in range(4):
+        offered = [n.name for n in stubs.suggest_names(species, None, "x", exclude_names=rejected).names]
+        assert len(offered) >= 5 and not set(offered) & set(rejected)
+        rejected += offered[:5]
 
 
 def test_real_tool_excludes_names(small_db):
@@ -301,6 +367,26 @@ def test_live_brown_dog_gets_names(live):
     assert 1 <= len(out.names) <= 10
     assert all(item.count >= 1 for item in out.names)
     assert all(clean_name(item.name) == item.name for item in out.names)
+
+
+def test_live_other_names_keep_coming(live):
+    """Reject every suggestion, again and again: each request still returns new names."""
+    rejected: list[str] = []
+    for _ in range(8):
+        offered = [n.name for n in names.suggest_names("dog", "brown", "friendly dog", rejected).names]
+        assert len(offered) >= 5 and not set(offered) & set(rejected)
+        rejected += offered
+
+
+def test_live_names_run_out_only_with_the_collection(live):
+    """Few grey dogs: rejecting every suggestion goes through all their usable names before an answer is empty."""
+    listings = names._collection().get(where={"$and": [{"species": "dog"}, {"colour": "gray"}]}, include=["metadatas"])
+    usable = {name.casefold() for meta in listings["metadatas"] if (name := clean_name(meta["name"]))}
+    rejected: list[str] = []
+    while offered := [n.name for n in names.suggest_names("dog", "gray", "friendly dog", rejected).names]:
+        assert not set(offered) & set(rejected)
+        rejected += offered
+    assert {name.casefold() for name in rejected} == usable and len(usable) > 20
 
 
 def test_live_excluded_names_do_not_come_back(live):

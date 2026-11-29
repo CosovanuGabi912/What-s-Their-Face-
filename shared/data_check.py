@@ -54,20 +54,26 @@ def collection_counts(directory: Path) -> dict[str, int]:
 
 
 def data_mismatch(collections: Iterable[str] = tuple(COLLECTIONS)) -> Optional[str]:
-    """The mismatch message for these collections, or None when their sizes match the manifest. Never raises: when
-    the check itself cannot run (no manifest, an unreadable database) it logs why and returns None."""
+    """The mismatch message for these collections, or None when no difference from the manifest was found. Never
+    raises: a collection that cannot be checked (an unreadable database) is logged and the others are still compared;
+    without a readable manifest nothing can be compared."""
     try:
         manifest = load_manifest()
-        differences = []
-        for name in collections:
-            expected = manifest["chunk_counts"][name]
-            actual = collection_counts(getattr(config, COLLECTIONS[name])).get(name)
-            if actual != expected:
-                found = "missing" if actual is None else f"{actual} chunks"
-                differences.append(f"{name}: {found}, the manifest has {expected}")
+        expected_counts = manifest["chunk_counts"]
     except Exception as error:  # noqa: BLE001 - a check must never stop the server
         log.warning("could not compare the local data with %s: %s", MANIFEST_PATH, error)
         return None
+    differences = []
+    for name in collections:
+        try:
+            expected = expected_counts[name]
+            actual = collection_counts(getattr(config, COLLECTIONS[name])).get(name)
+        except Exception as error:  # noqa: BLE001
+            log.warning("could not compare the collection %s with %s: %s", name, MANIFEST_PATH, error)
+            continue
+        if actual != expected:
+            found = "missing" if actual is None else f"{actual} chunks"
+            differences.append(f"{name}: {found}, the manifest has {expected}")
     return mismatch_message(manifest, differences) if differences else None
 
 
