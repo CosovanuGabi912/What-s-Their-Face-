@@ -24,8 +24,40 @@ bge-small-en-v1.5 runs locally with transformers. Its collection "knowledge_bge"
 config.CHROMA_EXPERIMENTS_DIR, outside the team data (not in the manifest or the data zip), and is rebuilt when the
 section chunks or the model change.
 
-Adding experiment 3: write a runner `run(items) -> dict` that returns the metrics of METRICS it measures (plus any
-extra fields), and register it in EXPERIMENTS with @variant(3, "<name>"). Metrics a runner does not return are null.
+How to add Experiment 3
+-----------------------
+Basic, corrective and agentic RAG on Part B and Part C. It needs LM Studio running with the language model named by
+config.AGENT_MODEL_ID (AGENT_MODEL in .env), besides the embedding model.
+
+1. Register the variants "basic", "corrective" and "agentic" here with @variant(3, "<name>"), in that order (the
+   first one is the default). A runner is `run(items) -> dict`: it returns the metrics it measures under the names in
+   METRICS, plus any extra fields such as per_item. result_file() adds experiment, variant and golden_sha256, and
+   sets the metrics that were not returned to null.
+2. Extend the loading in main() to Part C as well as Part B: today it passes load_golden(args.golden, "B") to every
+   runner. Each item has a "part" field. Experiments 1 and 2 must keep receiving Part B only.
+3. Implement agent/corrective_rag.py (the model checks the retrieved chunks and rewrites the query once if needed)
+   and agent/agentic_rag.py (the model picks the collection and filters, at most config.MAX_SEARCHES_PER_QUESTION
+   searches).
+4. Fill correct_facts, valid_citations, correct_idontknow and avg_slm_calls (also hit_at_1, hit_at_3, avg_seconds).
+5. Run the three variants, which write eval/results/exp_3_<variant>.json, and write
+   eval/results/rag_experiment_summary.md: every variant of Experiments 1-3 with its metrics, and the best variant of
+   each experiment with the reasoning.
+6. In tests/test_exp_rag.py, update the test that expects Experiment 3 to be "not implemented" and add the new
+   result files to test_committed_result_files.
+
+Minimal example of a registered variant (answer_with_basic_rag stands for your own code):
+
+    @variant(3, "basic")
+    def run_basic(items: list[dict]) -> dict:
+        started = time.perf_counter()
+        answers = [answer_with_basic_rag(item) for item in items]  # Part B and Part C items
+        return {"correct_facts": ...,       # a rate from 0 to 1, as are the next two
+                "valid_citations": ...,
+                "correct_idontknow": ...,
+                "avg_slm_calls": 1.0,       # language model calls per question
+                "avg_seconds": round((time.perf_counter() - started) / len(items), 4),
+                "num_items": len(items),
+                "per_item": answers}
 """
 
 from __future__ import annotations
