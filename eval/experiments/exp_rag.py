@@ -26,8 +26,9 @@ section chunks or the model change.
 
 How to add Experiment 3
 -----------------------
-Basic, corrective and agentic RAG on Part B and Part C. It needs LM Studio running with the language model named by
-config.AGENT_MODEL_ID (AGENT_MODEL in .env), besides the embedding model.
+Basic, corrective and agentic RAG on Part B and Part C. Use the project's agent model, config.AGENT_MODEL_ID
+(AGENT_MODEL in .env, default qwen3-4b), loaded in LM Studio besides the embedding model. A different model can change
+the results, so name the model used in eval/results/rag_experiment_summary.md.
 
 1. Register the variants "basic", "corrective" and "agentic" here with @variant(3, "<name>"), in that order (the
    first one is the default). A runner is `run(items) -> dict`: it returns the metrics it measures under the names in
@@ -40,8 +41,8 @@ config.AGENT_MODEL_ID (AGENT_MODEL in .env), besides the embedding model.
    searches).
 4. Fill correct_facts, valid_citations, correct_idontknow and avg_slm_calls (also hit_at_1, hit_at_3, avg_seconds).
 5. Run the three variants, which write eval/results/exp_3_<variant>.json, and write
-   eval/results/rag_experiment_summary.md: every variant of Experiments 1-3 with its metrics, and the best variant of
-   each experiment with the reasoning.
+   eval/results/rag_experiment_summary.md: the language model used, every variant of Experiments 1-3 with its
+   metrics, and the best variant of each experiment with the reasoning.
 6. In tests/test_exp_rag.py, update the test that expects Experiment 3 to be "not implemented" and add the new
    result files to test_committed_result_files.
 
