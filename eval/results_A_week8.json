@@ -1,6 +1,6 @@
 {
   "part": "A",
-  "golden_sha256": "c462c8c5f786a74f2254715257bc63ea9a14cecca63cfea38852a9dc1d98d09b",
+  "golden_sha256": "150ce9b11fe515d34d61e577b781204f366d1e94a3b08dd6fbb4c49d762fe160",
   "aggregates": {
     "num_items": 100,
     "top1_accuracy": 0.88,

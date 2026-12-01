@@ -34,13 +34,27 @@ vectors, and search then quietly gets worse: no error, just worse answers. `vali
 
 ### Fast path (recommended)
 
-1. Get `data_<commit>.zip`: the download link is shared privately in the team chat, so ask Part A (Gabi) for it. The link
+1. Get `data_<commit>.zip` (`<commit>`: the first 7 characters of `source_commit` in
+   `data/ingestion_manifest.json`; an out-of-date data warning names the exact file): the download link is shared privately in the team chat, so ask Part A (Gabi) for it. The link
    is never put in the repository. Unzip the file into `data/`.
    It contains `chroma_knowledge/`, `chroma_listings/` and `raw/thedogapi/breeds.json`.
    On Windows, check that `data/chroma_knowledge/` sits directly inside `data/`. "Extract All" can add an extra folder.
 2. In LM Studio load `nomic-embed-text-v1.5` **Q4_K_M** and start the server (default `http://localhost:1234`).
 3. `cp .env.example .env` (Windows: `copy .env.example .env`).
 4. `python scripts/validate_ingestion.py`. It must end with `OK`; any `MISMATCH` line says what differs from the manifest.
+
+#### Updating to a new data zip
+
+When a `MISMATCH` message says the local data is out of date, stop the app and the MCP server, then:
+
+1. `git pull` (the manifest in git says which zip is current).
+2. Delete the old `data/chroma_knowledge/` and `data/chroma_listings/` folders. Unzipping on top of them can mix old
+   and new files.
+3. Get the new `data_<commit>.zip` from Gabi (Part A) via the team chat.
+4. Unzip it into `data/`.
+5. `python scripts/validate_ingestion.py`. It must say `OK`.
+
+Never put the download link in the repository.
 
 ### Rebuild path (only if you cannot get the zip)
 
@@ -51,6 +65,16 @@ vectors, and search then quietly gets worse: no error, just worse answers. `vali
 4. `python scripts/ingest.py --all` (stops with an error if a raw file is missing or its checksum differs from the
    manifest; `--skip-thedogapi` ingests Wikipedia only, and the result will not match the manifest), then
    `python scripts/validate_ingestion.py`. Running `ingest.py --all` twice is safe: the second run adds nothing.
+   **Restart the MCP server (and the Chainlit app that starts it) after unzipping new data or re-running
+   `ingest.py --all`:** `search_knowledge` and `suggest_names` keep the Chroma databases open for the life of the
+   process and would keep serving the old data.
+
+When the local data is missing or its chunk counts differ from the manifest, the MCP server logs a `MISMATCH`
+warning at start (it keeps running) and the tests that need the data are skipped with the same message.
+
+The 50 PetFinder listings in `eval/holdout_listing_ids.txt` (golden Part E) are always left out of the listings
+collection, and deleted from one built earlier. If you built or unzipped your data before this rule, run
+`python scripts/ingest.py --collection listings` (or get the new zip).
 
 Part A only: after changing raw data on purpose, `python scripts/ingest.py --all --update-manifest` rewrites the manifest;
 commit it and share a new `data_<commit>.zip`.
