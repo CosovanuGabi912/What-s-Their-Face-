@@ -34,6 +34,10 @@ curl http://localhost:1234/v1/models
 
 If the identifier is wrong or the server is off, `describe_pet` does not crash: it logs a warning to stderr and returns the unknown answer. So if every photo comes back as "Unable to describe pet from photo.", check this step first.
 
+## SmolVLM for Experiment 5 (issue #20)
+
+Experiment 5 also compares SmolVLM-500M, the smaller model. It needs `ggml-org/SmolVLM-500M-Instruct-GGUF`: `SmolVLM-500M-Instruct-Q8_0.gguf` and `mmproj-SmolVLM-500M-Instruct-Q8_0.gguf` (about 0.55 GB together). Load it with its default identifier `smolvlm-500m-instruct`, or set `SMOLVLM_MODEL`.
+
 ## Tests
 
 The tests use a mocked LM Studio, so they need neither the model nor the server:

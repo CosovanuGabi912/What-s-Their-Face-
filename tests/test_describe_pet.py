@@ -92,6 +92,7 @@ def test_json_is_found_inside_extra_text(monkeypatch, reply):
     '{"species": "dog", "main_colour": "white", "size": "huge", "description": "A huge dog."}',
     '{"species": "dog", "main_colour": "white", "size": "large", "description": ""}',
     '{"species": "dog", "main_colour": "white", "size": "large"}',
+    '{"species": "dog", "main_colour": "black", "size": "medium", "description": "One sentence max 20 words."}',  # prompt copied
 ])
 def test_unusable_reply_returns_the_fallback(monkeypatch, reply):
     use(monkeypatch, reply=reply)

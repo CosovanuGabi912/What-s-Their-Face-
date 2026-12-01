@@ -79,6 +79,15 @@ collection, and deleted from one built earlier. If you built or unzipped your da
 Part A only: after changing raw data on purpose, `python scripts/ingest.py --all --update-manifest` rewrites the manifest;
 commit it and share a new `data_<commit>.zip`.
 
+## Vision experiments (issue #20)
+
+`python eval/experiments/exp_vision.py --experiment 4 --model convnext_tiny` scores one breed classifier on golden
+Part A and on the external photos; `--experiment 5 --model qwen25_vl_3b` scores one pet-description variant on golden
+Part E and writes the names for the rating of #22. Experiment 4 needs the checkpoints of the trained models (see
+`models/breed_classifier/README_TRAINING.md`) and `data/raw/stanford_dogs` for the leakage check; Experiment 5 needs
+the team data, LM Studio with the embedding model and, for the VLM variants, the vision model (`docs/setup.md`).
+Results and conclusions: `eval/results/vision_experiment_summary.md`.
+
 ## Shared contracts (issue #3)
 
 - `config.py`: every path (absolute, from the repo root), model IDs, confidence thresholds, agent limits.

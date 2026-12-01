@@ -1,0 +1,29 @@
+{
+ "experiment": 5,
+ "variant": "qwen25_vl_3b",
+ "avg_name_rating": null,
+ "avg_seconds": 0.75,
+ "median_seconds": 0.69,
+ "golden_sha256": "68c235219449322c070749c6726e1c743fa09f950c5603cfae83002a743cf8bd",
+ "model_id": "qwen2.5-vl-3b",
+ "num_items": 50,
+ "fallback_rate": 0.0,
+ "species_dog_rate": 0.98,
+ "items_with_names_rate": 1.0,
+ "distinct_names": 129,
+ "colours": {
+  "brown": 27,
+  "white": 6,
+  "cream": 6,
+  "None": 5,
+  "black": 5,
+  "gray": 1
+ },
+ "sizes": {
+  "small": 49,
+  "medium": 1
+ },
+ "real_name_in_top_5": 0.02,
+ "real_name_top_1": 0.0,
+ "names_file": "name_outputs_qwen25_vl_3b.jsonl"
+}

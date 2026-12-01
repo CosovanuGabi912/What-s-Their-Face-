@@ -1,4 +1,4 @@
-"""Temperature scaling and confidence thresholds for the breed classifier (issue #10).
+"""Temperature scaling and confidence thresholds for a breed classifier (issue #10; --model for #20).
 
 Everything runs on the validation split from issue #6 (data/splits/stanford_dogs_val.json):
 2,400 train images the model never trained on. Golden Part A is never used here.
@@ -14,6 +14,9 @@ Everything runs on the validation split from issue #6 (data/splits/stanford_dogs
 3. --confidence-threshold X --top2-threshold Y --reason "...": write the chosen values to
    threshold.json (read by config.py as CONFIDENCE_HIGH / CONFIDENCE_LOW).
 
+--model picks the classifier (utils/backbones.py). The default, convnext_tiny, is the one identify_breed uses; the
+others belong to Experiment 4 and write temperature_<model>.json and threshold_<model>.json.
+
 Usage:
     python scripts/calibrate_classifier.py --fit-temperature
     python scripts/calibrate_classifier.py --sweep
@@ -28,36 +31,28 @@ import sys
 from pathlib import Path
 
 import torch
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from mcp_server.tools.breed_id import (  # noqa: E402
-    CHECKPOINT_PATH, MODEL_DIR, PREPROCESS, TEMPERATURE_PATH, THRESHOLD_PATH, get_device, load_classifier,
-    read_temperature,
-)
+from shared.breeds import to_display  # noqa: E402
+from utils import backbones  # noqa: E402
+from utils.device import get_device  # noqa: E402
 
 SPLIT_FILE = ROOT / "data" / "splits" / "stanford_dogs_val.json"
 
 
-@torch.no_grad()
-def validation_logits(data_dir: Path, batch_size: int = 64) -> tuple[torch.Tensor, torch.Tensor]:
-    device = get_device()
-    model, _ = load_classifier(device)
-    stanford_labels = torch.load(CHECKPOINT_PATH, map_location="cpu", weights_only=True)["stanford_labels"]
-    label_index = {label: i for i, label in enumerate(stanford_labels)}
+def validation_logits(model: str, data_dir: Path, batch_size: int = 64) -> tuple[torch.Tensor, torch.Tensor]:
+    backbone = backbones.load_backbone(model, get_device())
+    class_index = {name: i for i, name in enumerate(backbone.class_names)}
     files = json.loads(SPLIT_FILE.read_text(encoding="utf-8"))["val_files"]
 
     logits, labels = [], []
     for start in range(0, len(files), batch_size):
         batch_files = files[start:start + batch_size]
-        batch = []
-        for name in batch_files:
-            with Image.open(data_dir / "train" / name) as image:
-                batch.append(PREPROCESS(image.convert("RGB")))
-        logits.append(model(torch.stack(batch).to(device)).float().cpu())
-        labels.extend(label_index[name.split("/")[0]] for name in batch_files)
+        batch = [backbone.load_image(data_dir / "train" / name) for name in batch_files]
+        logits.append(backbone.logits(torch.stack(batch)))
+        labels.extend(class_index[to_display(name.split("/")[0])] for name in batch_files)
     return torch.cat(logits), torch.tensor(labels)
 
 
@@ -118,12 +113,12 @@ def print_sweep(probs: torch.Tensor, labels: torch.Tensor, confidence_threshold:
                   f"{share(retry):5.1%} | {share(in_top2[retry]):32.1%}")
 
 
-def save_temperature(logits: torch.Tensor, labels: torch.Tensor, temperature: float) -> None:
+def save_temperature(path: Path, logits: torch.Tensor, labels: torch.Tensor, temperature: float) -> None:
     before = torch.softmax(logits, dim=1)
     after = torch.softmax(logits / temperature, dim=1)
     correct = before.argmax(dim=1) == labels
     nll = torch.nn.functional.cross_entropy
-    TEMPERATURE_PATH.write_text(json.dumps({
+    path.write_text(json.dumps({
         "temperature": round(temperature, 4),
         "fitted_on": f"validation split ({len(labels)} images, {SPLIT_FILE.name})",
         "nll_before": round(nll(logits, labels).item(), 4),
@@ -132,11 +127,12 @@ def save_temperature(logits: torch.Tensor, labels: torch.Tensor, temperature: fl
         "ece_after": round(calibration_error(after.max(dim=1).values, correct), 4),
         "top1_accuracy": round(correct.float().mean().item(), 4),
     }, indent=1), encoding="utf-8")
-    print(json.loads(TEMPERATURE_PATH.read_text(encoding="utf-8")))
+    print(json.loads(path.read_text(encoding="utf-8")))
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--model", default="convnext_tiny", choices=backbones.ALL_BACKBONES)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data" / "raw" / "stanford_dogs")
     parser.add_argument("--fit-temperature", action="store_true", help="refit T and overwrite temperature.json")
     parser.add_argument("--sweep", action="store_true", help="print the tables used to choose the thresholds")
@@ -145,21 +141,22 @@ def main() -> None:
     parser.add_argument("--reason", help="one line: why these values")
     args = parser.parse_args()
 
-    logits, labels = validation_logits(args.data_dir)
-    if args.fit_temperature or not TEMPERATURE_PATH.exists():
-        save_temperature(logits, labels, fit_temperature(logits, labels))
-    temperature = read_temperature()
-    print(f"Temperature T = {temperature} ({TEMPERATURE_PATH.name})")
+    temperature_path, threshold_path = backbones.temperature_path(args.model), backbones.threshold_path(args.model)
+    logits, labels = validation_logits(args.model, args.data_dir)
+    if args.fit_temperature or not temperature_path.exists():
+        save_temperature(temperature_path, logits, labels, fit_temperature(logits, labels))
+    temperature = float(json.loads(temperature_path.read_text(encoding="utf-8"))["temperature"])
+    print(f"Temperature T = {temperature} ({temperature_path.name})")
     after = torch.softmax(logits / temperature, dim=1)
 
     if args.sweep:
-        current = json.loads(THRESHOLD_PATH.read_text(encoding="utf-8")) if THRESHOLD_PATH.exists() else {}
+        current = json.loads(threshold_path.read_text(encoding="utf-8")) if threshold_path.exists() else {}
         print_sweep(after, labels, args.confidence_threshold or current.get("confidence_threshold", 0.82))
 
     if args.confidence_threshold is not None or args.top2_threshold is not None:
         if args.confidence_threshold is None or args.top2_threshold is None or not args.reason:
             sys.exit("To save thresholds pass --confidence-threshold, --top2-threshold and --reason together")
-        THRESHOLD_PATH.write_text(json.dumps({
+        threshold_path.write_text(json.dumps({
             "confidence_threshold": args.confidence_threshold,
             "top2_threshold": args.top2_threshold,
             "top2_rule": "top-1 >= top2_threshold (shared.schemas.breed_decision)",
@@ -167,8 +164,7 @@ def main() -> None:
             "method": "trial and error",
             "reason": args.reason,
         }, indent=1), encoding="utf-8")
-        print(f"Saved {THRESHOLD_PATH.relative_to(ROOT)}")
-    print(f"Files in {MODEL_DIR}")
+        print(f"Saved {threshold_path}")
 
 
 if __name__ == "__main__":

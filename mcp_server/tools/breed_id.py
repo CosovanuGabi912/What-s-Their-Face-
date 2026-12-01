@@ -84,14 +84,8 @@ def image_path(image_id: str) -> Path:
 
 
 @torch.no_grad()
-def identify_breed(image_id: str) -> IdentifyBreedOutput:
-    """Identify the dog breed in an uploaded photo.
-
-    Returns the 3 most likely breeds with calibrated confidence, the decision
-    (confident / top2 / retry) and whether the top breed is a real breed or a wild canid.
-    Example: identify_breed(image_id="abc123.jpg")
-    """
-    path = image_path(image_id)  # reject a bad image_id before the slow model load
+def identify_file(path: Path) -> IdentifyBreedOutput:
+    """identify_breed for a photo file (also used by Experiment 5, #20)."""
     model, class_names, device, temperature = _classifier()
     with Image.open(path) as image:
         # Phone photos store their rotation as an EXIF tag; without this they reach the model sideways
@@ -110,6 +104,16 @@ def identify_breed(image_id: str) -> IdentifyBreedOutput:
     })
 
 
+def identify_breed(image_id: str) -> IdentifyBreedOutput:
+    """Identify the dog breed in an uploaded photo.
+
+    Returns the 3 most likely breeds with calibrated confidence, the decision
+    (confident / top2 / retry) and whether the top breed is a real breed or a wild canid.
+    Example: identify_breed(image_id="abc123.jpg")
+    """
+    return identify_file(image_path(image_id))  # a bad image_id is rejected before the slow model load
+
+
 # --- describe_pet (issue #15) --------------------------------------------------------------
 _COLOUR_CHOICES = ", ".join(f'"{colour}"' for colour in config.PET_COLOURS)
 VISION_PROMPT = (
@@ -126,6 +130,7 @@ VISION_MAX_TOKENS = 120
 VISION_TIMEOUT_SECONDS = 120      # LM Studio may have to load the model on the first call
 MAX_DESCRIPTION_WORDS = 20
 _COLOUR_SPELLINGS = {"grey": "gray", "gold": "golden"}
+_PROMPT_PLACEHOLDER = "one sentence max 20 words"   # copied by weak models instead of a description (SmolVLM, #20)
 _THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
 _SENTENCE_END = re.compile(r"(?<=[.!?])(?<!St\.)\s")   # "St. Bernard" is not a sentence end
 
@@ -173,6 +178,9 @@ def parse_description(reply: str | None) -> DescribePetOutput | None:
     data = _first_json_object(_THINK_BLOCK.sub("", reply or ""))
     if data is None:
         return None
+    description = _one_short_sentence(data.get("description"))
+    if description.strip(" .\"'").casefold() == _PROMPT_PLACEHOLDER:
+        return None
     colour = str(data.get("main_colour") or data.get("main_color") or "").strip().casefold()
     colour = _COLOUR_SPELLINGS.get(colour, colour)
     try:
@@ -180,22 +188,18 @@ def parse_description(reply: str | None) -> DescribePetOutput | None:
             species=str(data.get("species", "")).strip().casefold(),
             main_colour=colour if colour in config.PET_COLOURS else None,
             size=str(data.get("size", "")).strip().casefold(),
-            description=_one_short_sentence(data.get("description")),
+            description=description,
         )
     except ValidationError:
         return None
 
 
-def describe_pet(image_id: str) -> DescribePetOutput:
-    """Describe the pet in an uploaded photo: species, main colour, size and one short sentence.
-
-    Example: describe_pet(image_id="abc123.jpg")
-    """
-    path = image_path(image_id)
+def describe_photo(path: Path, model_id: str = config.VISION_MODEL_ID) -> DescribePetOutput:
+    """Describe the pet in a photo file with one LM Studio vision model. Experiment 5 (#20) swaps model_id."""
     try:
         photo = _photo_as_base64(path)
         response = _vision_client().chat.completions.create(
-            model=config.VISION_MODEL_ID,
+            model=model_id,
             messages=[{"role": "user", "content": [
                 {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{photo}"}},
                 {"type": "text", "text": VISION_PROMPT},
@@ -207,10 +211,18 @@ def describe_pet(image_id: str) -> DescribePetOutput:
         reply = choices[0].message.content if choices else None
     except (OpenAIError, OSError, ValueError, TypeError, IndexError, AttributeError,
             Image.DecompressionBombError) as error:   # a decompression bomb is not an OSError
-        logger.warning("describe_pet: vision model failed for %s: %s", image_id, error)
+        logger.warning("describe_pet: vision model failed for %s: %s", path.name, error)
         return FALLBACK_DESCRIPTION
     described = parse_description(reply)
     if described is None:
-        logger.warning("describe_pet: unusable vision reply for %s: %r", image_id, (reply or "")[:200])
+        logger.warning("describe_pet: unusable vision reply for %s: %r", path.name, (reply or "")[:200])
         return FALLBACK_DESCRIPTION
     return described
+
+
+def describe_pet(image_id: str) -> DescribePetOutput:
+    """Describe the pet in an uploaded photo: species, main colour, size and one short sentence.
+
+    Example: describe_pet(image_id="abc123.jpg")
+    """
+    return describe_photo(image_path(image_id))
