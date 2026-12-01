@@ -20,6 +20,7 @@ import config
 from scripts import ingest
 from shared.breeds import load_breeds_map
 from shared.schemas import CHUNK_ID_PATTERN, LISTING_ID_PATTERN
+from tests.data_guard import require_current_data
 
 
 # --- Pure functions ----------------------------------------------------------------------------------
@@ -176,12 +177,8 @@ def test_exclude_ids_keeps_held_out_listings_out(listings_build):
 # --- The collections on disk ---------------------------------------------------------------------------
 def _collection(directory, name):
     chromadb = pytest.importorskip("chromadb")
-    if not directory.exists():
-        pytest.skip(f"{directory} does not exist: run scripts/ingest.py --all")
-    try:
-        return chromadb.PersistentClient(path=str(directory)).get_collection(name)
-    except Exception:  # noqa: BLE001
-        pytest.skip(f"collection {name!r} not ingested yet")
+    require_current_data(name)
+    return chromadb.PersistentClient(path=str(directory)).get_collection(name)
 
 
 def test_knowledge_collection_is_canonical():
