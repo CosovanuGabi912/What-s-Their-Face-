@@ -8,7 +8,7 @@ Selection is scripted:
 - files of the breed's Commons category, JPEG, freely licensed (CC0, public domain, CC BY, CC BY-SA);
 - date taken >= MIN_YEAR; titles that suggest art, mixes or several dogs are skipped;
 - at most MAX_PER_AUTHOR photos per author, in an order fixed by a hash of the title;
-- every photo is then looked at by a person; the titles in eval/external_photos/rejected.json (several dogs, no
+- the photos are then reviewed by eye on contact sheets; the titles in eval/external_photos/rejected.json (several dogs, no
   clear dog, wrong breed) are skipped and the next candidate takes the place.
 
 Output: eval/external_photos/<breed-slug>/<breed-slug>_01.jpg (longest side 640 px, metadata removed) and
