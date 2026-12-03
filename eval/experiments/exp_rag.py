@@ -24,6 +24,10 @@ bge-small-en-v1.5 runs locally with transformers. Its collection "knowledge_bge"
 config.CHROMA_EXPERIMENTS_DIR, outside the team data (not in the manifest or the data zip), and is rebuilt when the
 section chunks or the model change.
 
+Which golden data a result is based on: golden_sha256 is the hash of the whole golden.jsonl (issue #19), which
+changes whenever any part grows. golden_items_sha256 covers only the items of the experiment's golden_parts (PARTS),
+whatever else is in the file, so it is the one to compare: it changes only when those items change.
+
 How to add Experiment 3
 -----------------------
 Basic, corrective and agentic RAG on Part B and Part C. Use the project's agent model, config.AGENT_MODEL_ID
@@ -32,10 +36,10 @@ the results, so name the model used in eval/results/rag_experiment_summary.md.
 
 1. Register the variants "basic", "corrective" and "agentic" here with @variant(3, "<name>"), in that order (the
    first one is the default). A runner is `run(items) -> dict`: it returns the metrics it measures under the names in
-   METRICS, plus any extra fields such as per_item. result_file() adds experiment, variant and golden_sha256, and
-   sets the metrics that were not returned to null.
-2. Extend the loading in main() to Part C as well as Part B: today it passes load_golden(args.golden, "B") to every
-   runner. Each item has a "part" field. Experiments 1 and 2 must keep receiving Part B only.
+   METRICS, plus any extra fields such as per_item. result_file() adds experiment, variant, golden_sha256,
+   golden_items_sha256 and golden_parts, and sets the metrics that were not returned to null.
+2. Nothing to do for loading or hashing: PARTS[3] is ("B", "C"), so an Experiment 3 runner receives both parts (each
+   item has a "part" field) and its fingerprint covers both.
 3. Implement agent/corrective_rag.py (the model checks the retrieved chunks and rewrites the query once if needed)
    and agent/agentic_rag.py (the model picks the collection and filters, at most config.MAX_SEARCHES_PER_QUESTION
    searches).
@@ -94,6 +98,9 @@ BGE_MAX_TOKENS = 512
 BGE_BATCH = 32
 BGE_COLLECTION = "knowledge_bge"
 
+# The golden parts each experiment uses: its runners get these items, and golden_items_sha256 covers exactly them
+PARTS: dict[int, tuple[str, ...]] = {1: ("B",), 2: ("B",), 3: ("B", "C")}
+
 # experiment -> variant -> runner. The first variant of an experiment is its default.
 EXPERIMENTS: dict[int, dict[str, Callable[[list[dict]], dict]]] = {}
 
@@ -111,12 +118,22 @@ def golden_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def load_golden(path: Path, part: str) -> list[dict]:
-    items = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    selected = [item for item in items if item.get("part") == part]
+def load_golden(path: Path, *parts: str) -> list[dict]:
+    """The items of these parts, in file order."""
+    lines = path.read_text(encoding="utf-8-sig").split("\n")  # not splitlines(): U+2028 may be inside a string
+    items = [json.loads(line) for line in lines if line.strip()]
+    selected = [item for item in items if item.get("part") in parts]
     for item in selected:
         GoldenItem.model_validate(item)
     return selected
+
+
+def items_sha256(items: list[dict]) -> str:
+    """Fingerprint of golden items by content alone, the same on every OS: sorted by ID and written as canonical
+    JSON, so line endings, item order, key order and spacing in golden.jsonl do not matter."""
+    canonical = json.dumps(sorted(items, key=lambda item: item["id"]), sort_keys=True, ensure_ascii=False,
+                           separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def normalise(text: str) -> str:
@@ -332,8 +349,10 @@ def run_bm25(items: list[dict]) -> dict:
 # --- Result files -------------------------------------------------------------------------------------------
 def result_file(experiment: int, name: str, measured: dict, golden: Path) -> dict:
     """The issue's output format first (unmeasured metrics are null), then everything else the runner returned."""
+    parts = PARTS[experiment]
     head = {"experiment": experiment, "variant": name, **{metric: measured.get(metric) for metric in METRICS},
-            "golden_sha256": golden_sha256(golden)}
+            "golden_sha256": golden_sha256(golden),
+            "golden_items_sha256": items_sha256(load_golden(golden, *parts)), "golden_parts": list(parts)}
     return {**head, **{key: value for key, value in measured.items() if key not in head}}
 
 
@@ -354,9 +373,10 @@ def main(argv: Optional[list[str]] = None) -> None:
     mismatch = data_mismatch(["knowledge", "knowledge_90w"])
     if mismatch:  # numbers from other data could not be compared with anyone else's
         sys.exit(mismatch)
-    items = load_golden(args.golden, "B")
-    if not items:
-        sys.exit(f"No Part B items in {args.golden}")
+    items = load_golden(args.golden, *PARTS[args.experiment])
+    missing = sorted(set(PARTS[args.experiment]) - {item["part"] for item in items})
+    if missing:
+        sys.exit(f"No Part {', '.join(missing)} items in {args.golden}")
 
     result = result_file(args.experiment, name, variants[name](items), args.golden)
     output = args.output or RESULTS_DIR / f"exp_{args.experiment}_{name}.json"

@@ -9,6 +9,10 @@
   "avg_slm_calls": null,
   "avg_seconds": 0.0348,
   "golden_sha256": "68c235219449322c070749c6726e1c743fa09f950c5603cfae83002a743cf8bd",
+  "golden_items_sha256": "f0419fb9ba21b1e881710444d564ffb4b482e999e43f8d22d040affe5a021f3a",
+  "golden_parts": [
+    "B"
+  ],
   "part": "B",
   "num_items": 60,
   "top_k": 3,

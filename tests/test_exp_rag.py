@@ -5,8 +5,10 @@ Offline: small made-up data, no LM Studio, no model download. The last test chec
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -81,16 +83,70 @@ def test_unknown_hit_rule_raises():
 
 
 # --- Result files and the command line ----------------------------------------------------------------------
+def golden_item(item_id, part, text="x"):
+    return {"id": item_id, "part": part, "input": {"query": text}, "expected": {}, "source_ids": []}
+
+
+def write_golden(path, items, newline="\n", **dumps):
+    path.write_bytes("".join(json.dumps(item, **dumps) + newline for item in items).encode("utf-8"))
+    return path
+
+
+USED = [golden_item("B_001", "B", "Löwchen coat?"), golden_item("B_002", "B"), golden_item("C_001", "C")]
+
+
+def fingerprint(path, experiment):
+    return exp_rag.items_sha256(exp_rag.load_golden(path, *exp_rag.PARTS[experiment]))
+
+
+def test_experiments_use_these_parts():
+    assert exp_rag.PARTS == {1: ("B",), 2: ("B",), 3: ("B", "C")}
+
+
+@pytest.mark.parametrize("experiment", [1, 2, 3])
+def test_the_fingerprint_ignores_everything_but_the_used_items(tmp_path, experiment):
+    plain = write_golden(tmp_path / "plain.jsonl", USED, ensure_ascii=False)
+    expected = fingerprint(plain, experiment)
+    grown = [golden_item("D_001", "D"), *USED, golden_item("E_001", "E")]  # other parts added, as in #30
+    reordered = [{key: item[key] for key in reversed(list(item))} for item in reversed(USED)]
+    variants = [write_golden(tmp_path / "grown.jsonl", grown, ensure_ascii=False),
+                write_golden(tmp_path / "windows.jsonl", USED, newline="\r\n", ensure_ascii=False),
+                write_golden(tmp_path / "escaped.jsonl", USED, separators=(",", ":")),
+                write_golden(tmp_path / "reordered.jsonl", reordered)]
+    bom = tmp_path / "bom.jsonl"
+    bom.write_bytes(b"\xef\xbb\xbf" + plain.read_bytes())
+    assert [fingerprint(path, experiment) for path in [*variants, bom]] == [expected] * 5
+
+
+def test_the_fingerprint_changes_with_the_used_items_only(tmp_path):
+    plain = write_golden(tmp_path / "plain.jsonl", USED)
+    edited_b = write_golden(tmp_path / "b.jsonl", [golden_item("B_001", "B", "new question"), *USED[1:]])
+    edited_c = write_golden(tmp_path / "c.jsonl", [*USED[:2], golden_item("C_001", "C", "new message")])
+    more_b = write_golden(tmp_path / "more.jsonl", [*USED, golden_item("B_003", "B")])
+    for experiment in (1, 2, 3):
+        assert fingerprint(edited_b, experiment) != fingerprint(plain, experiment) != fingerprint(more_b, experiment)
+    assert fingerprint(edited_c, 2) == fingerprint(plain, 2)  # Part C is not used by experiments 1 and 2
+    assert fingerprint(edited_c, 3) != fingerprint(plain, 3)
+
+
+def test_the_fingerprint_is_a_fixed_value():
+    """The same on every machine: a literal, so a change of the canonical form cannot go unnoticed."""
+    canonical = '[{"a":"Löwchen","id":"B_1"},{"a":1,"id":"B_2"}]'
+    assert exp_rag.items_sha256([{"id": "B_2", "a": 1}, {"a": "Löwchen", "id": "B_1"}]) == \
+        hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
 def test_result_has_the_issue_format_with_experiment_3_fields_null(tmp_path):
-    golden = tmp_path / "golden.jsonl"
-    golden.write_bytes(b'{"a": 1}\r\n')
+    golden = write_golden(tmp_path / "golden.jsonl", USED, newline="\r\n")
     result = exp_rag.result_file(1, "section_chunks", {"hit_at_1": 0.5, "hit_at_3": 1.0, "avg_seconds": 0.1,
                                                        "num_items": 2}, golden)
     assert list(result)[:9] == ["experiment", "variant", *exp_rag.METRICS]
     assert [result[key] for key in ("correct_facts", "valid_citations", "correct_idontknow", "avg_slm_calls")] == [None] * 4
     assert result["num_items"] == 2
-    golden.write_bytes(b'{"a": 1}\n')
-    assert result["golden_sha256"] == exp_rag.golden_sha256(golden)  # same with LF and CRLF
+    assert (result["golden_parts"], result["golden_items_sha256"]) == (["B"], fingerprint(golden, 1))
+    assert exp_rag.result_file(3, "basic", {}, golden)["golden_parts"] == ["B", "C"]
+    write_golden(golden, USED)  # the same file with LF
+    assert result["golden_sha256"] == exp_rag.golden_sha256(golden)
 
 
 def test_variants_of_experiments_1_and_2_and_their_defaults():
@@ -105,7 +161,11 @@ def test_main_writes_one_result_file_and_a_new_experiment_only_needs_a_runner(tm
     output = tmp_path / "out" / "exp_3_basic.json"
     exp_rag.main(["--experiment", "3", "--output", str(output)])
     result = json.loads(output.read_text(encoding="utf-8"))
-    assert (result["experiment"], result["variant"], result["correct_facts"], result["num_items"]) == (3, "basic", 0.5, 60)
+    items = exp_rag.load_golden(config.GOLDEN_PATH, "B", "C")
+    assert {item["part"] for item in items} == {"B", "C"}
+    assert (result["experiment"], result["variant"], result["correct_facts"], result["num_items"]) == \
+        (3, "basic", 0.5, len(items))
+    assert result["golden_items_sha256"] == exp_rag.items_sha256(items)
 
 
 @pytest.mark.parametrize("arguments, message", [(["--experiment", "3"], "not implemented"),
@@ -187,10 +247,14 @@ def test_the_experiment_data_stays_out_of_the_team_data():
 @pytest.mark.parametrize("experiment, name", [(e, n) for e in (1, 2) for n in exp_rag.EXPERIMENTS[e]])
 def test_committed_result_files(experiment, name):
     result = json.loads((exp_rag.RESULTS_DIR / f"exp_{experiment}_{name}.json").read_text(encoding="utf-8"))
-    assert (result["experiment"], result["variant"], result["num_items"]) == (experiment, name, 60)
-    assert result["golden_sha256"] == exp_rag.golden_sha256(config.GOLDEN_PATH)
+    items = exp_rag.load_golden(config.GOLDEN_PATH, *exp_rag.PARTS[experiment])
+    assert (result["experiment"], result["variant"], result["num_items"]) == (experiment, name, len(items))
+    # golden_sha256 (the whole file, issue #19) is recorded but not compared: it changes when other parts are added
+    assert re.fullmatch(r"[0-9a-f]{64}", result["golden_sha256"])
+    assert result["golden_parts"] == list(exp_rag.PARTS[experiment])
+    assert result["golden_items_sha256"] == exp_rag.items_sha256(items)
     assert all(result[key] is None for key in ("correct_facts", "valid_citations", "correct_idontknow", "avg_slm_calls"))
     assert 0 <= result["hit_at_1"] <= result["hit_at_3"] <= 1
     for key, per_item in (("hit_at_1", "hit@1"), ("hit_at_3", "hit@3")):
-        assert result[key] == round(sum(row[per_item] for row in result["per_item"]) / 60, 4)
+        assert result[key] == round(sum(row[per_item] for row in result["per_item"]) / len(items), 4)
     assert ("span_hit_at_3" in result) == (experiment == 2)
