@@ -10,8 +10,9 @@ Calibrated probabilities are softmax(logits / T). shared.schemas.breed_decision(
 "confident" (name the breed), "top2" (show the two most likely) or "retry" (ask for a new photo).
 
 describe_pet sends the photo to Qwen2.5-VL-3B in LM Studio (docs/setup.md) and expects one JSON object.
-If the model is unavailable or its reply is unusable it returns FALLBACK_DESCRIPTION and never raises:
-species, main_colour and size are None there (and only there), so the agent knows to ask the user.
+If the model is unavailable or its reply is unusable it returns FALLBACK_DESCRIPTION and never raises.
+species is None there and only there, so the agent can recognise it and ask the user. A colour or size
+the model words differently is mapped ("grey", "extra large", "puppy"); one we cannot map becomes None.
 A bad image_id or a missing file still raises, as in identify_breed.
 """
 
@@ -126,6 +127,12 @@ VISION_MAX_TOKENS = 120
 VISION_TIMEOUT_SECONDS = 120      # LM Studio may have to load the model on the first call
 MAX_DESCRIPTION_WORDS = 20
 _COLOUR_SPELLINGS = {"grey": "gray", "gold": "golden"}
+# Words the model may use for a species or a size; other words ("extra", "sized") are ignored
+_SPECIES_WORDS = {**dict.fromkeys(("dog", "dogs", "puppy", "puppies", "pup", "doggy", "canine"), "dog"),
+                  **dict.fromkeys(("cat", "cats", "kitten", "kittens", "kitty", "feline"), "cat")}
+_SIZE_WORDS = {**dict.fromkeys(("small", "tiny", "little", "toy", "mini", "miniature"), "small"),
+               **dict.fromkeys(("medium", "mid", "average", "moderate"), "medium"),
+               **dict.fromkeys(("large", "big", "huge", "giant", "xl"), "large")}
 _THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL)
 _SENTENCE_END = re.compile(r"(?<=[.!?])(?<!St\.)\s")   # "St. Bernard" is not a sentence end
 
@@ -151,6 +158,22 @@ def _one_short_sentence(text: object) -> str:
     return " ".join(_SENTENCE_END.split(words, maxsplit=1)[0].split()[:MAX_DESCRIPTION_WORDS])
 
 
+def _one_word(value: object, words: dict[str, str]) -> str | None:
+    """'Medium-sized' -> 'medium', 'extra large' -> 'large'; None when no word or two different ones match."""
+    found = {words[word] for word in re.findall(r"[a-z]+", str(value or "").casefold()) if word in words}
+    return found.pop() if len(found) == 1 else None
+
+
+def _reply_text(content: object) -> str | None:
+    """The reply as text: a string, or the text parts some OpenAI-compatible servers send as a list."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = [part.get("text") if isinstance(part, dict) else getattr(part, "text", None) for part in content]
+        return "\n".join(part for part in parts if isinstance(part, str)) or None
+    return None
+
+
 def _first_json_object(text: str) -> dict | None:
     """The first JSON object in the text, even with more text or braces after it."""
     decoder = json.JSONDecoder()
@@ -167,19 +190,25 @@ def _first_json_object(text: str) -> dict | None:
 def parse_description(reply: str | None) -> DescribePetOutput | None:
     """The VLM's reply as DescribePetOutput, or None when it is not usable.
 
-    Tolerates code fences and text around the JSON. A colour outside config.PET_COLOURS becomes None,
-    so the agent asks the user; a wrong species or size makes the whole reply unusable.
+    Tolerates code fences and text around the JSON. Species and size words are mapped (puppy -> dog,
+    extra large -> large). An unknown colour or size becomes None and the rest is kept; without a clear
+    species the reply is unusable, because a missing species is what marks the fallback.
     """
-    data = _first_json_object(_THINK_BLOCK.sub("", reply or ""))
+    if not isinstance(reply, str):
+        return None
+    data = _first_json_object(_THINK_BLOCK.sub("", reply))
     if data is None:
+        return None
+    species = _one_word(data.get("species"), _SPECIES_WORDS)
+    if species is None:
         return None
     colour = str(data.get("main_colour") or data.get("main_color") or "").strip().casefold()
     colour = _COLOUR_SPELLINGS.get(colour, colour)
     try:
         return DescribePetOutput(
-            species=str(data.get("species", "")).strip().casefold(),
+            species=species,
             main_colour=colour if colour in config.PET_COLOURS else None,
-            size=str(data.get("size", "")).strip().casefold(),
+            size=_one_word(data.get("size"), _SIZE_WORDS),
             description=_one_short_sentence(data.get("description")),
         )
     except ValidationError:
@@ -204,7 +233,7 @@ def describe_pet(image_id: str) -> DescribePetOutput:
             max_tokens=VISION_MAX_TOKENS,
         )
         choices = getattr(response, "choices", None)   # null while LM Studio is still loading the model
-        reply = choices[0].message.content if choices else None
+        reply = _reply_text(choices[0].message.content) if choices else None
     except (OpenAIError, OSError, ValueError, TypeError, IndexError, AttributeError,
             Image.DecompressionBombError) as error:   # a decompression bomb is not an OSError
         logger.warning("describe_pet: vision model failed for %s: %s", image_id, error)

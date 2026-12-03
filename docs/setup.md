@@ -1,6 +1,6 @@
 # Setup: vision model for `describe_pet` (issue #15)
 
-`describe_pet` sends the photo to **Qwen2.5-VL-3B** in LM Studio and reads back the species, main colour, size and one short sentence. Without the model the tool still works: it returns `species`, `main_colour` and `size` as `null` (unknown) with the description "Unable to describe pet from photo.", and the agent asks the user instead of guessing.
+`describe_pet` sends the photo to **Qwen2.5-VL-3B** in LM Studio and reads back the species, main colour, size and one short sentence. Without the model the tool still works: it returns `species`, `main_colour` and `size` as `null` (unknown) with the description "Unable to describe pet from photo.", and the agent asks the user instead of guessing. `species` is `null` only in that case; when the model names a colour or size the project does not know, only that field is `null`.
 
 ## 1. Download the model
 

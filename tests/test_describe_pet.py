@@ -89,7 +89,8 @@ def test_json_is_found_inside_extra_text(monkeypatch, reply):
 @pytest.mark.parametrize("reply", [
     "", None, "A nice dog.", "{not json}", "[1, 2, 3]",
     '{"species": "hamster", "main_colour": "white", "size": "small", "description": "A hamster."}',
-    '{"species": "dog", "main_colour": "white", "size": "huge", "description": "A huge dog."}',
+    '{"species": "dog or cat", "main_colour": "white", "size": "large", "description": "A pet."}',
+    '{"species": null, "main_colour": "white", "size": "large", "description": "A dog."}',
     '{"species": "dog", "main_colour": "white", "size": "large", "description": ""}',
     '{"species": "dog", "main_colour": "white", "size": "large"}',
 ])
@@ -120,9 +121,37 @@ def test_fallback_marks_everything_unknown():
     fallback = breed_id.FALLBACK_DESCRIPTION
     assert (fallback.species, fallback.main_colour, fallback.size) == (None, None, None)
     assert DescribePetOutput.model_validate(fallback.model_dump()) == fallback
-    for reply in ('{"species": null, "main_colour": "white", "size": "large", "description": "A dog."}',
-                  '{"species": "dog", "main_colour": "white", "size": null, "description": "A dog."}'):
-        assert breed_id.parse_description(reply) is None   # only the fallback has unknown values
+    # species is None only in the fallback: that is what the agent checks (#47)
+    assert breed_id.parse_description('{"species": null, "size": "large", "description": "A dog."}') is None
+
+
+@pytest.mark.parametrize("said, species", [("puppy", "dog"), ("Dog breed", "dog"), ("Dogs", "dog"),
+                                           ("kitten", "cat"), ("Cat", "cat")])
+def test_species_words_are_mapped(said, species):
+    reply = json.dumps({"species": said, "main_colour": "golden", "size": "large", "description": "A pet."})
+    assert breed_id.parse_description(reply).species == species
+
+
+@pytest.mark.parametrize("said, size", [("extra large", "large"), ("Medium-sized", "medium"), ("tiny", "small"),
+                                        ("huge", "large"), ("small to medium", None), ("unknown", None), (None, None)])
+def test_an_unknown_size_keeps_the_rest_of_the_reply(said, size):
+    """Review on #41: one odd word must not throw away the colour and the description."""
+    reply = json.dumps({"species": "dog", "main_colour": "golden", "size": said, "description": "A big golden retriever."})
+    described = breed_id.parse_description(reply)
+    assert (described.species, described.main_colour, described.size) == ("dog", "golden", size)
+    assert described.description == "A big golden retriever."
+
+
+def test_reply_as_a_list_of_text_parts_is_read(monkeypatch):
+    use(monkeypatch, reply=[{"type": "text", "text": GOOD_REPLY}])
+    assert breed_id.describe_pet("test_husky.jpg").model_dump() == json.loads(GOOD_REPLY)
+
+
+@pytest.mark.parametrize("reply", [42, [{"type": "image"}], {"text": "x"}, [None]])
+def test_a_reply_that_is_not_text_never_raises(monkeypatch, reply):
+    use(monkeypatch, reply=reply)
+    assert breed_id.describe_pet("test_husky.jpg") == breed_id.FALLBACK_DESCRIPTION
+    assert breed_id.parse_description(reply) is None
 
 
 def test_decompression_bomb_returns_the_fallback(monkeypatch, tmp_path):
