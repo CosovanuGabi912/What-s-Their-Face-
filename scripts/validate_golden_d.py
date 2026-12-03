@@ -115,11 +115,14 @@ def expected_breeds(answers: dict, akc: dict[str, dict]) -> dict:
 
 
 def score_top3(top3: list[str], expected: dict) -> dict:
-    """Milestone2 metric for Part D: no forbidden breed in the top 3, at least one acceptable breed."""
+    """Part D passes when every breed of the top 3 is acceptable (milestone2: no forbidden breed, at least one
+    acceptable). A breed in neither list fails too: it misses a value an active hard filter needs, and such a
+    breed is never recommended (e.g. Cane Corso, whose max weight is 0.0, i.e. unknown, in the AKC table)."""
     forbidden = sorted(set(top3) & set(expected["forbidden_breeds"]))
     acceptable = sorted(set(top3) & set(expected["acceptable_breeds"]))
-    return {"forbidden_in_top3": forbidden, "acceptable_in_top3": acceptable,
-            "pass": not forbidden and bool(acceptable)}
+    unlisted = sorted(set(top3) - set(expected["forbidden_breeds"]) - set(expected["acceptable_breeds"]))
+    return {"forbidden_in_top3": forbidden, "unlisted_in_top3": unlisted, "acceptable_in_top3": acceptable,
+            "pass": bool(top3) and not forbidden and not unlisted}
 
 
 def read_golden(path: Path) -> list[dict]:
@@ -196,7 +199,8 @@ def write_expected(path: Path, akc: dict[str, dict]) -> int:
             item["expected"] = expected_breeds(item["input"], akc)
             lines[index] = json.dumps(item, ensure_ascii=False)
             updated += 1
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # LF on every system: write_text would turn "\n" into CRLF on Windows and rewrite every line of the file
+    path.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     return updated
 
 
@@ -209,13 +213,14 @@ def main() -> int:
     akc = load_akc()
     if args.write:
         print(f"Recomputed {write_expected(args.golden, akc)} Part D items in {args.golden}")
-    errors = validate(read_golden(args.golden), akc)
+    items = read_golden(args.golden)
+    errors = validate(items, akc)
     for error in errors:
         print("ERROR:", error)
     if errors:
         print(f"{len(errors)} problem(s) in Part D")
         return 1
-    part_d = [item for item in read_golden(args.golden) if item["part"] == "D"]
+    part_d = [item for item in items if item.get("part") == "D"]
     print(f"OK: {len(part_d)} Part D items, rules checked against {len(akc)} AKC breeds")
     return 0
 

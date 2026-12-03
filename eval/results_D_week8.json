@@ -5,7 +5,13 @@
     "num_items": 20,
     "pass_rate": 1.0,
     "no_forbidden_rate": 1.0,
+    "no_unlisted_rate": 1.0,
     "acceptable_in_top3_rate": 1.0
+  },
+  "candidate_pool": {
+    "breeds": 255,
+    "knowledge_coverage": "applied: 281 breeds with chunks",
+    "data_manifest_commit": "484a4e2"
   },
   "per_item": [
     {
@@ -29,6 +35,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Water Spaniel",
         "Boston Terrier",
@@ -56,6 +63,7 @@
         "8+ hours alone: energy 5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Water Spaniel",
         "Boston Terrier",
@@ -82,6 +90,7 @@
         "flat: max weight > 25 kg"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Affenpinscher",
         "Basset Fauve de Bretagne",
@@ -109,6 +118,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Eskimo Dog",
         "Australian Stumpy Tail Cattle Dog",
@@ -135,6 +145,7 @@
         "flat: max weight > 25 kg"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Water Spaniel",
         "Boston Terrier",
@@ -161,6 +172,7 @@
         "8+ hours alone: energy 5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Affenpinscher",
         "Basset Fauve de Bretagne",
@@ -188,6 +200,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Afghan Hound",
         "Akita",
@@ -212,6 +225,7 @@
       ],
       "hard_filters": [],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Eskimo Dog",
         "Irish Setter",
@@ -238,6 +252,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Boston Terrier",
         "Cocker Spaniel",
@@ -262,6 +277,7 @@
       ],
       "hard_filters": [],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Eskimo Dog",
         "Irish Setter",
@@ -288,6 +304,7 @@
         "8+ hours alone: energy 5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Eskimo Dog",
         "Boxer",
@@ -314,6 +331,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Airedale Terrier",
         "American Water Spaniel",
@@ -338,6 +356,7 @@
       ],
       "hard_filters": [],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Appenzeller Sennenhund",
         "Australian Cattle Dog",
@@ -365,6 +384,7 @@
         "8+ hours alone: energy 5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "American Water Spaniel",
         "Boston Terrier",
@@ -392,6 +412,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Border Collie",
         "Braque Francais Pyrenean",
@@ -418,6 +439,7 @@
         "8+ hours alone: energy 5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Airedale Terrier",
         "American Water Spaniel",
@@ -445,6 +467,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Affenpinscher",
         "Basset Fauve de Bretagne",
@@ -472,6 +495,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Affenpinscher",
         "American Eskimo Dog",
@@ -496,6 +520,7 @@
       ],
       "hard_filters": [],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Afghan Hound",
         "Akita",
@@ -524,6 +549,7 @@
         "allergies: shedding 4-5/5"
       ],
       "forbidden_in_top3": [],
+      "unlisted_in_top3": [],
       "acceptable_in_top3": [
         "Affenpinscher",
         "American Eskimo Dog",

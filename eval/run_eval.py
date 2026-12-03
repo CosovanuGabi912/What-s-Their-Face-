@@ -35,6 +35,7 @@ config.IMAGE_UPLOAD_DIR = config.EVAL_IMAGES_DIR
 from mcp_server.tools.breed_id import identify_breed
 from mcp_server.tools.knowledge import search_knowledge
 from mcp_server.tools.names import suggest_names
+from mcp_server.tools import traits
 from mcp_server.tools.traits import recommend_breeds
 from scripts.validate_golden_d import score_top3
 from shared.schemas import GoldenItem
@@ -258,9 +259,21 @@ def eval_part_d(items: List[dict]) -> Dict[str, Any]:
         "num_items": n,
         "pass_rate": rate(sum(entry["pass"] for entry in per_item)),
         "no_forbidden_rate": rate(sum(not entry["forbidden_in_top3"] for entry in per_item)),
+        "no_unlisted_rate": rate(sum(not entry["unlisted_in_top3"] for entry in per_item)),
         "acceptable_in_top3_rate": rate(sum(bool(entry["acceptable_in_top3"]) for entry in per_item)),
     }
-    return {"aggregates": aggregates, "per_item": per_item}
+    return {"aggregates": aggregates, "candidate_pool": part_d_pool(), "per_item": per_item}
+
+
+def part_d_pool() -> Dict[str, Any]:
+    """recommend_breeds only picks breeds with knowledge chunks once the local Chroma collection exists, so
+    Part D depends on the local data: record which pool this run used."""
+    covered = traits._breeds_with_knowledge()
+    return {"breeds": len(traits.candidate_pool()),
+            "knowledge_coverage": ("skipped: no knowledge collection" if covered is None
+                                   else f"applied: {len(covered)} breeds with chunks"),
+            "data_manifest_commit": json.loads((config.DATA_DIR / "ingestion_manifest.json")
+                                               .read_text(encoding="utf-8"))["source_commit"]["commit"][:7]}
 
 
 def eval_part_e(items: List[dict]) -> Dict[str, Any]:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -68,13 +69,32 @@ def test_validator_catches_a_wrong_item(items, akc):
     assert any("does not pass every hard filter" in error for error in gd.validate(broken, akc))
 
 
-def test_score_top3_follows_the_milestone_metric():
+def test_score_top3_needs_every_breed_acceptable():
     expected = {"forbidden_breeds": ["Bad"], "acceptable_breeds": ["Good", "Fine"]}
-    assert gd.score_top3(["Good", "Fine", "Unknown"], expected)["pass"] is True
+    assert gd.score_top3(["Good", "Fine"], expected)["pass"] is True
     assert gd.score_top3(["Good", "Bad", "Fine"], expected) == {
-        "forbidden_in_top3": ["Bad"], "acceptable_in_top3": ["Fine", "Good"], "pass": False}
-    assert gd.score_top3(["Unknown"], expected)["pass"] is False     # no acceptable breed
+        "forbidden_in_top3": ["Bad"], "unlisted_in_top3": [], "acceptable_in_top3": ["Fine", "Good"], "pass": False}
+    # Neither list: a value a hard filter needs is missing (review on #30: Cane Corso for a flat)
+    assert gd.score_top3(["Good", "Fine", "Unknown"], expected) == {
+        "forbidden_in_top3": [], "unlisted_in_top3": ["Unknown"], "acceptable_in_top3": ["Fine", "Good"], "pass": False}
     assert gd.score_top3([], expected)["pass"] is False
+
+
+def test_breeds_with_an_unknown_weight_are_never_acceptable_for_a_flat(akc):
+    flat = {**FLAT_9H_ALLERGIES, "hours_alone": 2, "has_allergies": False}
+    expected = gd.expected_breeds(flat, akc)
+    for breed in ("Cane Corso", "Australian Kelpie", "Spinone Italiano"):   # max_weight 0.0 in the CSV
+        assert akc[breed]["max_weight_kg"] is None
+        assert breed not in expected["acceptable_breeds"] and breed not in expected["forbidden_breeds"]
+        assert gd.score_top3([breed], expected)["pass"] is False
+
+
+def test_write_keeps_lf_line_endings(tmp_path, akc):
+    golden = tmp_path / "golden.jsonl"
+    item = {"id": "D_001", "part": "D", "input": FLAT_9H_ALLERGIES, "expected": {}, "source_ids": ["akc_data"]}
+    golden.write_bytes((json.dumps({"id": "A_001", "part": "A"}) + "\r\n" + json.dumps(item) + "\r\n").encode("utf-8"))
+    assert gd.write_expected(golden, akc) == 1
+    assert b"\r\n" not in golden.read_bytes()
 
 
 def test_recommend_breeds_passes_every_part_d_item(items):
