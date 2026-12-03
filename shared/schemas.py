@@ -232,11 +232,12 @@ class DescribePetInput(Contract):
 
 
 class DescribePetOutput(Contract):
-    # species and size are None only when the photo could not be described (VLM off or its reply
-    # unusable): the agent must then ask the user instead of assuming a dog (#15)
+    # species is None only when the photo could not be described (VLM off or its reply unusable): the
+    # agent must then ask the user instead of assuming a dog (#15). That fallback also has main_colour and
+    # size None; outside it they are None only when the model named no colour or size we know.
     species: Optional[Species]
-    main_colour: Optional[Colour]   # None when the VLM fails or names another colour; the agent then asks the user
-    size: Optional[Literal["small", "medium", "large"]]
+    main_colour: Optional[Colour]   # None when unknown: the agent then asks the user
+    size: Optional[Literal["small", "medium", "large"]]   # None when unknown
     description: str                # one sentence, <= 20 words
 
     @field_validator("description")
