@@ -1,11 +1,15 @@
-"""Evaluation harness for Parts A, B, C, E, and F of the Golden Dataset (issues #8, #16, #17).
+"""Evaluation harness for Parts A to F of the Golden Dataset (issues #8, #12, #16, #17).
 
 Usage:
     python eval/run_eval.py --part A --golden eval/golden.jsonl --output eval/results_A.json
     python eval/run_eval.py --part B --golden eval/golden.jsonl --output eval/results_B.json
     python eval/run_eval.py --part C --golden eval/golden.jsonl --output eval/results_C.json
+    python eval/run_eval.py --part D --golden eval/golden.jsonl --output eval/results_D_week8.json
     python eval/run_eval.py --part E --golden eval/golden.jsonl --output eval/results_E.json
     python eval/run_eval.py --part F --golden eval/golden.jsonl --output eval/results_F.json
+
+Part D calls recommend_breeds directly (no SLM, no LM Studio) and scores its top 3 against the
+expected breeds from scripts/validate_golden_d.py.
 """
 
 from __future__ import annotations
@@ -31,15 +35,15 @@ config.IMAGE_UPLOAD_DIR = config.EVAL_IMAGES_DIR
 from mcp_server.tools.breed_id import identify_breed
 from mcp_server.tools.knowledge import search_knowledge
 from mcp_server.tools.names import suggest_names
+from mcp_server.tools import traits
+from mcp_server.tools.traits import recommend_breeds
+from scripts.validate_golden_d import score_top3
 from shared.schemas import GoldenItem
 
 
 def compute_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    """Hash with LF line endings, so Windows and macOS checkouts of the same file agree."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def load_golden(golden_path: Path, part: str) -> List[dict]:
@@ -238,6 +242,40 @@ def eval_part_c(items: List[dict], mode: str = "agent", model: str = config.AGEN
     return {"aggregates": aggregates, "per_item": per_item}
 
 
+def eval_part_d(items: List[dict]) -> Dict[str, Any]:
+    per_item = []
+    for item in items:
+        top3 = [candidate.breed for candidate in recommend_breeds(**item["input"]).top3]
+        per_item.append({"id": item["id"], "input": item["input"], "top3": top3,
+                         "hard_filters": item["expected"].get("hard_filters", []),
+                         **score_top3(top3, item["expected"])})
+
+    n = len(per_item)
+
+    def rate(count: int) -> float:
+        return round(count / n, 4) if n else 0.0
+
+    aggregates = {
+        "num_items": n,
+        "pass_rate": rate(sum(entry["pass"] for entry in per_item)),
+        "no_forbidden_rate": rate(sum(not entry["forbidden_in_top3"] for entry in per_item)),
+        "no_unlisted_rate": rate(sum(not entry["unlisted_in_top3"] for entry in per_item)),
+        "acceptable_in_top3_rate": rate(sum(bool(entry["acceptable_in_top3"]) for entry in per_item)),
+    }
+    return {"aggregates": aggregates, "candidate_pool": part_d_pool(), "per_item": per_item}
+
+
+def part_d_pool() -> Dict[str, Any]:
+    """recommend_breeds only picks breeds with knowledge chunks once the local Chroma collection exists, so
+    Part D depends on the local data: record which pool this run used."""
+    covered = traits._breeds_with_knowledge()
+    return {"breeds": len(traits.candidate_pool()),
+            "knowledge_coverage": ("skipped: no knowledge collection" if covered is None
+                                   else f"applied: {len(covered)} breeds with chunks"),
+            "data_manifest_commit": json.loads((config.DATA_DIR / "ingestion_manifest.json")
+                                               .read_text(encoding="utf-8"))["source_commit"]["commit"][:7]}
+
+
 def eval_part_e(items: List[dict]) -> Dict[str, Any]:
     per_item = []
     top1_hit_count = 0
@@ -391,7 +429,7 @@ def eval_part_f(items: List[dict], mode: str = "agent", model: str = config.AGEN
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--part", required=True, choices=["A", "B", "C", "E", "F", "all"], help="Golden part to evaluate")
+    parser.add_argument("--part", required=True, choices=["A", "B", "C", "D", "E", "F", "all"], help="Golden part to evaluate")
     parser.add_argument("--golden", type=Path, default=config.GOLDEN_PATH, help="Path to eval/golden.jsonl")
     parser.add_argument("--output", type=Path, default=None, help="Path to write evaluation results JSON")
     parser.add_argument("--mode", choices=["agent", "router", "simulated"], default="agent",
@@ -413,6 +451,8 @@ def main() -> None:
         results = eval_part_b(items)
     elif args.part == "C":
         results = eval_part_c(items, args.mode, args.model)
+    elif args.part == "D":
+        results = eval_part_d(items)
     elif args.part == "E":
         results = eval_part_e(items)
     elif args.part == "F":
@@ -422,6 +462,7 @@ def main() -> None:
             "part_A": eval_part_a([i for i in items if i["part"] == "A"]),
             "part_B": eval_part_b([i for i in items if i["part"] == "B"]),
             "part_C": eval_part_c([i for i in items if i["part"] == "C"], args.mode, args.model),
+            "part_D": eval_part_d([i for i in items if i["part"] == "D"]),
             "part_E": eval_part_e([i for i in items if i["part"] == "E"]),
             "part_F": eval_part_f([i for i in items if i["part"] == "F"], args.mode, args.model),
         }
