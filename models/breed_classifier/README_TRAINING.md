@@ -68,6 +68,21 @@ py -3.11 -m venv .venv
 
 - Without a GPU the script still runs (CPU or Apple `mps`), but it is much slower.
 
+## Other backbones (Experiment 4, issue #20)
+
+`--model efficientnet_b0` and `--model vit_b_16` fine-tune the other two models with the same recipe, data and validation split. The checkpoints stay local (`.pt` is not in git, like ConvNeXt-Tiny's); the JSON files are in git:
+
+```bash
+python scripts/train_classifier.py --model efficientnet_b0     # 16 minutes on an RTX 5050 Laptop GPU
+python scripts/train_classifier.py --model vit_b_16            # 33 minutes
+python scripts/calibrate_classifier.py --model vit_b_16 --sweep
+```
+
+- Files per model: `<model>_stanford120.pt` (local), `metrics_<model>.json`, `temperature_<model>.json`, `threshold_<model>.json`. CLIP zero-shot needs no training; `clip_zero_shot` has only the two calibration files.
+- Test split: EfficientNet-B0 84.1% top-1 / 96.7% top-3, ViT-B/16 88.3% / 97.2%, ConvNeXt-Tiny 90.6% / 98.5%.
+- The thresholds of every model are chosen on the validation split by trial and error, at 95% correct when confident (as for ConvNeXt-Tiny, no F1): EfficientNet-B0 0.84, ViT-B/16 0.92, CLIP 0.95.
+- Comparison, external photos and leakage check: `eval/results/vision_experiment_summary.md`.
+
 ## Training settings
 
 - Head replaced by `Linear(768, 120)`; all layers are fine-tuned.
@@ -77,6 +92,6 @@ py -3.11 -m venv .venv
 
 ## Known limits
 
-- Stanford Dogs was built from ImageNet, and the model was pre-trained on ImageNet, so it may have seen some test images. The test accuracy can look better than it is; issue #20 adds photos from other sources.
+- Stanford Dogs was built from ImageNet, and the model was pre-trained on ImageNet, so it may have seen some test images. The test accuracy can look better than it is; issue #20 checks this with 120 photos from Wikimedia Commons: on the same six breeds, ConvNeXt-Tiny drops from 82% (Stanford test) to 69% (external), see `eval/results/vision_experiment_summary.md`.
 - The class names were renamed to the `breeds_map.json` display names after #3 merged (46 of 120 changed, e.g. `Japanese Spaniel` -> `Japanese Chin`). Only the stored names changed, not the weights; a copy of the `.pt` from before the rename needs replacing.
 - Three of the 120 classes are not dog breeds (Dingo, Dhole, African Wild Dog): `identify_breed` returns `kind: "wild_canid"` for them.

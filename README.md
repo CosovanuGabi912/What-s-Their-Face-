@@ -112,3 +112,12 @@ chainlit run app/app.py          # opens http://localhost:8000
   schemas alone are about 2.2k tokens, and one turn with two searches adds about 2k more, plus Qwen3's thinking.
 - `agent/loop.py` keeps only the user messages and the final replies between turns. Tool calls and results stay
   in the turn that made them; what later turns need (breed, questionnaire, rejected names) is in the conversation state.
+
+## Vision experiments (issue #20)
+
+`python eval/experiments/exp_vision.py --experiment 4 --model convnext_tiny` scores one breed classifier on golden
+Part A and on the external photos; `--experiment 5 --model qwen25_vl_3b` scores one pet-description variant on golden
+Part E and writes the names for the rating of #22. Experiment 4 needs the checkpoints of the trained models (see
+`models/breed_classifier/README_TRAINING.md`) and `data/raw/stanford_dogs` for the leakage check; Experiment 5 needs
+the team data, LM Studio with the embedding model and, for the VLM variants, the vision model (`docs/setup.md`).
+Results and conclusions: `eval/results/vision_experiment_summary.md`.
