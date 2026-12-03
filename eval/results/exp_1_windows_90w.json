@@ -1,0 +1,993 @@
+{
+  "experiment": 1,
+  "variant": "windows_90w",
+  "hit_at_1": 0.1667,
+  "hit_at_3": 0.3667,
+  "correct_facts": null,
+  "valid_citations": null,
+  "correct_idontknow": null,
+  "avg_slm_calls": null,
+  "avg_seconds": 0.0348,
+  "golden_sha256": "68c235219449322c070749c6726e1c743fa09f950c5603cfae83002a743cf8bd",
+  "golden_items_sha256": "f0419fb9ba21b1e881710444d564ffb4b482e999e43f8d22d040affe5a021f3a",
+  "golden_parts": [
+    "B"
+  ],
+  "part": "B",
+  "num_items": 60,
+  "top_k": 3,
+  "hit_rule": "gold_span",
+  "avg_retrieved_words": 266.6,
+  "per_item": [
+    {
+      "id": "B_001",
+      "query": "How much exercise and mental stimulation does an Australian Shepherd need?",
+      "expected_chunk_ids": [
+        "kb:australian-shepherd:exercise:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:australian-shepherd:window:17",
+        "kb:australian-shepherd:window:15",
+        "kb:australian-cattle-dog:window:16"
+      ],
+      "retrieved_words": 277,
+      "seconds": 0.0489,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_002",
+      "query": "What kind of exercise is recommended for Australian Cattle Dogs?",
+      "expected_chunk_ids": [
+        "kb:australian-cattle-dog:exercise:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:australian-cattle-dog:window:25",
+        "kb:australian-cattle-dog:window:27",
+        "kb:australian-cattle-dog:window:22"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0437,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_003",
+      "query": "Does an American Foxhound require a lot of daily exercise?",
+      "expected_chunk_ids": [
+        "kb:american-foxhound:exercise:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:american-foxhound:window:9",
+        "kb:american-foxhound:window:10",
+        "kb:american-foxhound:window:17"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0549,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_004",
+      "query": "What are the exercise requirements for a Dalmatian?",
+      "expected_chunk_ids": [
+        "kb:dalmatian:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:dalmatian:window:1",
+        "kb:dalmatian:window:29",
+        "kb:dalmatian:window:30"
+      ],
+      "retrieved_words": 265,
+      "seconds": 0.0554,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_005",
+      "query": "What happens if a Border Collie does not receive enough exercise?",
+      "expected_chunk_ids": [
+        "kb:border-collie:exercise:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:border-collie:window:21",
+        "kb:border-collie:window:20",
+        "kb:border-collie:window:22"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0527,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_006",
+      "query": "How active are Irish Setters and what are their exercise needs?",
+      "expected_chunk_ids": [
+        "kb:irish-setter:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:irish-setter:window:22",
+        "kb:irish-setter:window:1",
+        "kb:irish-setter:window:2"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.047,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_007",
+      "query": "How often does a Black Russian Terrier need grooming and coat maintenance?",
+      "expected_chunk_ids": [
+        "kb:black-russian-terrier:grooming:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:black-russian-terrier:window:10",
+        "kb:black-russian-terrier:window:2",
+        "kb:black-russian-terrier:window:11"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0431,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_008",
+      "query": "How should the coat of a Cesky Terrier be clipped?",
+      "expected_chunk_ids": [
+        "kb:cesky-terrier:grooming:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:cesky-terrier:window:10",
+        "kb:cesky-terrier:window:11",
+        "kb:cesky-terrier:window:18"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0434,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_009",
+      "query": "What grooming is necessary to maintain a Boykin Spaniel's coat?",
+      "expected_chunk_ids": [
+        "kb:boykin-spaniel:grooming:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:boykin-spaniel:window:4",
+        "kb:boykin-spaniel:window:2",
+        "kb:boykin-spaniel:window:3"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0418,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_010",
+      "query": "How should a Gordon Setter's coat be groomed?",
+      "expected_chunk_ids": [
+        "kb:gordon-setter:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:gordon-setter:window:2",
+        "kb:gordon-setter:window:3",
+        "kb:gordon-setter:window:1"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0298,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_011",
+      "query": "Does the Irish Water Spaniel require regular coat trimming?",
+      "expected_chunk_ids": [
+        "kb:irish-water-spaniel:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:irish-water-spaniel:window:13",
+        "kb:irish-water-spaniel:window:12",
+        "kb:irish-water-spaniel:window:11"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0284,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_012",
+      "query": "Does a Kerry Blue Terrier shed hair?",
+      "expected_chunk_ids": [
+        "kb:kerry-blue-terrier:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:kerry-blue-terrier:window:1",
+        "kb:kerry-blue-terrier:window:5",
+        "kb:kerry-blue-terrier:window:0"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0298,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_013",
+      "query": "Can American Foxhounds be stubborn during training?",
+      "expected_chunk_ids": [
+        "kb:american-foxhound:training:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:american-foxhound:window:9",
+        "kb:american-foxhound:window:10",
+        "kb:american-foxhound:window:8"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0291,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_014",
+      "query": "How responsive are Australian Cattle Dogs to obedience training?",
+      "expected_chunk_ids": [
+        "kb:australian-cattle-dog:training:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:australian-cattle-dog:window:26",
+        "kb:australian-cattle-dog:window:27",
+        "kb:australian-cattle-dog:window:25"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0307,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_015",
+      "query": "Why can Bloodhounds be challenging to train in basic obedience?",
+      "expected_chunk_ids": [
+        "kb:bloodhound:training:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:bloodhound:window:11",
+        "kb:bloodhound:window:12",
+        "kb:bloodhound:window:60"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0292,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_016",
+      "query": "What training style works best for a Chesapeake Bay Retriever?",
+      "expected_chunk_ids": [
+        "kb:chesapeake-bay-retriever:training:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:chesapeake-bay-retriever:window:12",
+        "kb:chesapeake-bay-retriever:window:3",
+        "kb:chesapeake-bay-retriever:window:26"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.029,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_017",
+      "query": "What makes German Shepherds suitable for police and military service?",
+      "expected_chunk_ids": [
+        "kb:german-shepherd-dog:training:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:german-shepherd-dog:window:40",
+        "kb:german-shepherd-dog:window:41",
+        "kb:german-shepherd-dog:window:50"
+      ],
+      "retrieved_words": 243,
+      "seconds": 0.028,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_018",
+      "query": "What is essential when training a young Doberman Pinscher?",
+      "expected_chunk_ids": [
+        "kb:doberman-pinscher:training:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:doberman-pinscher:window:15",
+        "kb:doberman-pinscher:window:29",
+        "kb:doberman-pinscher:window:22"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0296,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_019",
+      "query": "Does a Bearded Collie need outdoor space or a garden?",
+      "expected_chunk_ids": [
+        "kb:bearded-collie:living-environment:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:bearded-collie:window:9",
+        "kb:collie:window:16",
+        "kb:bearded-collie:window:0"
+      ],
+      "retrieved_words": 275,
+      "seconds": 0.0281,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_020",
+      "query": "Why do French Bulldogs adapt well to apartment life?",
+      "expected_chunk_ids": [
+        "kb:french-bulldog:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:french-bulldog:window:23",
+        "kb:french-bulldog:window:0",
+        "kb:bulldog:window:2"
+      ],
+      "retrieved_words": 229,
+      "seconds": 0.0315,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_021",
+      "query": "Can Pugs live comfortably in smaller homes without large yards?",
+      "expected_chunk_ids": [
+        "kb:pug:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:pug:window:23",
+        "kb:pug:window:27",
+        "kb:pug:window:33"
+      ],
+      "retrieved_words": 245,
+      "seconds": 0.0287,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_022",
+      "query": "Are Greyhounds quiet and calm indoors?",
+      "expected_chunk_ids": [
+        "kb:greyhound:living-environment:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:greyhound:window:4",
+        "kb:greyhound:window:5",
+        "kb:greyhound:window:3"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0283,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_023",
+      "query": "Is the Chihuahua suitable for city apartment dwellers?",
+      "expected_chunk_ids": [
+        "kb:chihuahua:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:chihuahua:window:0",
+        "kb:chihuahua:window:7",
+        "kb:chihuahua:window:5"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0286,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_024",
+      "query": "What do African Wild Dogs primarily feed on in the wild?",
+      "expected_chunk_ids": [
+        "kb:african-wild-dog:feeding:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:african-wild-dog:window:55",
+        "kb:african-wild-dog:window:54",
+        "kb:african-wild-dog:window:50"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0296,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_025",
+      "query": "How do Dholes hunt and feed in their natural habitat?",
+      "expected_chunk_ids": [
+        "kb:dhole:feeding:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:dhole:window:51",
+        "kb:dhole:window:53",
+        "kb:dhole:window:54"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0279,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_026",
+      "query": "What constitutes the primary diet of Australian Dingos?",
+      "expected_chunk_ids": [
+        "kb:dingo:feeding:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:dingo:window:46",
+        "kb:dingo:window:45",
+        "kb:dingo:window:43"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0272,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_027",
+      "query": "Why is it important to monitor feeding habits in Boxers?",
+      "expected_chunk_ids": [
+        "kb:boxer:feeding:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:boxer:window:40",
+        "kb:boxer:window:16",
+        "kb:boxer:window:38"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0278,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_028",
+      "query": "What joint disorders are common in German Shepherd Dogs?",
+      "expected_chunk_ids": [
+        "kb:german-shepherd-dog:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:german-shepherd-dog:window:35",
+        "kb:german-shepherd-dog:window:30",
+        "kb:german-shepherd-dog:window:31"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0276,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_029",
+      "query": "What eye problems are Siberian Huskies predisposed to?",
+      "expected_chunk_ids": [
+        "kb:siberian-husky:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:siberian-husky:window:35",
+        "kb:siberian-husky:window:34",
+        "kb:siberian-husky:window:6"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0275,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_030",
+      "query": "What is the leading cause of mortality in Golden Retrievers?",
+      "expected_chunk_ids": [
+        "kb:golden-retriever:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:golden-retriever:window:21",
+        "kb:golden-retriever:window:22",
+        "kb:golden-retriever:window:23"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0307,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_031",
+      "query": "What cardiac disease is known to specifically affect Boxers?",
+      "expected_chunk_ids": [
+        "kb:boxer:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:boxer:window:33",
+        "kb:boxer:window:37",
+        "kb:boxer:window:35"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0266,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_032",
+      "query": "Why are Dachshunds at high risk for back problems?",
+      "expected_chunk_ids": [
+        "kb:dachshund:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:dachshund:window:32",
+        "kb:dachshund:window:29",
+        "kb:dachshund:window:28"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0291,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_033",
+      "query": "What bleeding disorder is genetically inherited in Dobermans?",
+      "expected_chunk_ids": [
+        "kb:doberman-pinscher:health:1"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:doberman-pinscher:window:26",
+        "kb:doberman-pinscher:window:5",
+        "kb:doberman-pinscher:window:4"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.03,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_034",
+      "query": "What acute gastrointestinal emergency is common in Great Danes?",
+      "expected_chunk_ids": [
+        "kb:great-dane:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:great-dane:window:18",
+        "kb:great-dane:window:19",
+        "kb:great-dane:window:22"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0227,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_035",
+      "query": "What joint condition frequently affects Rottweilers?",
+      "expected_chunk_ids": [
+        "kb:rottweiler:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:rottweiler:window:34",
+        "kb:rottweiler:window:35",
+        "kb:rottweiler:window:33"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0223,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_036",
+      "query": "What neurological condition can occur in Beagles?",
+      "expected_chunk_ids": [
+        "kb:beagle:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:beagle:window:58",
+        "kb:beagle:window:61",
+        "kb:beagle:window:60"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0217,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_037",
+      "query": "What heart condition is prevalent in older Cavalier King Charles Spaniels?",
+      "expected_chunk_ids": [
+        "kb:cavalier-king-charles-spaniel:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:cavalier-king-charles-spaniel:window:30",
+        "kb:cavalier-king-charles-spaniel:window:29",
+        "kb:cavalier-king-charles-spaniel:window:25"
+      ],
+      "retrieved_words": 282,
+      "seconds": 0.0238,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_038",
+      "query": "What cancer has an unusually high incidence in Bernese Mountain Dogs?",
+      "expected_chunk_ids": [
+        "kb:bernese-mountain-dog:health:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:bernese-mountain-dog:window:8",
+        "kb:bernese-mountain-dog:window:9",
+        "kb:bernese-mountain-dog:window:11"
+      ],
+      "retrieved_words": 279,
+      "seconds": 0.0239,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_039",
+      "query": "How is the energy level and intelligence of a Border Collie characterized?",
+      "expected_chunk_ids": [
+        "kb:border-collie:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:collie:window:6",
+        "kb:border-collie:window:43",
+        "kb:collie:window:37"
+      ],
+      "retrieved_words": 274,
+      "seconds": 0.0242,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_040",
+      "query": "Is the Golden Retriever considered a friendly family companion?",
+      "expected_chunk_ids": [
+        "kb:golden-retriever:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:golden-retriever:window:18",
+        "kb:golden-retriever:window:0",
+        "kb:golden-retriever:window:24"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0226,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_041",
+      "query": "How do Labrador Retrievers interact with children and families?",
+      "expected_chunk_ids": [
+        "kb:labrador-retriever:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:labrador-retriever:window:33",
+        "kb:labrador-retriever:window:32",
+        "kb:welsh-terrier:window:9"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0234,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_042",
+      "query": "What kind of disposition does the Beagle have?",
+      "expected_chunk_ids": [
+        "kb:beagle:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:beagle:window:4",
+        "kb:beagle:window:53",
+        "kb:beagle:window:56"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0469,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_043",
+      "query": "What is the natural protective instinct of a Rottweiler?",
+      "expected_chunk_ids": [
+        "kb:rottweiler:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:rottweiler:window:25",
+        "kb:rottweiler:window:26",
+        "kb:rottweiler:window:27"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0614,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_044",
+      "query": "Does the Australian Shepherd have strong herding instincts?",
+      "expected_chunk_ids": [
+        "kb:australian-shepherd:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:australian-shepherd:window:15",
+        "kb:australian-shepherd:window:8",
+        "kb:australian-shepherd:window:0"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0578,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_045",
+      "query": "How does a Shiba Inu typically behave around strangers?",
+      "expected_chunk_ids": [
+        "kb:shiba-inu:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:shiba-inu:window:6",
+        "kb:shiba-inu:window:19",
+        "kb:shiba-inu:window:5"
+      ],
+      "retrieved_words": 259,
+      "seconds": 0.0565,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_046",
+      "query": "What is the general personality of a Pembroke Welsh Corgi?",
+      "expected_chunk_ids": [
+        "kb:pembroke-welsh-corgi:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:pembroke-welsh-corgi:window:22",
+        "kb:pembroke-welsh-corgi:window:23",
+        "kb:pembroke-welsh-corgi:window:9"
+      ],
+      "retrieved_words": 262,
+      "seconds": 0.0691,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_047",
+      "query": "Does the French Bulldog bark frequently?",
+      "expected_chunk_ids": [
+        "kb:french-bulldog:overview:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:french-bulldog:window:21",
+        "kb:french-bulldog:window:22",
+        "kb:french-bulldog:window:0"
+      ],
+      "retrieved_words": 276,
+      "seconds": 0.0717,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_048",
+      "query": "How do Boxers behave with their human families?",
+      "expected_chunk_ids": [
+        "kb:boxer:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:boxer:window:13",
+        "kb:boxer:window:40",
+        "kb:boxer:window:14"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0503,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_049",
+      "query": "How is the temperament of the Shetland Sheepdog described?",
+      "expected_chunk_ids": [
+        "kb:shetland-sheepdog:temperament:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:shetland-sheepdog:window:20",
+        "kb:shetland-sheepdog:window:21",
+        "kb:shetland-sheepdog:window:1"
+      ],
+      "retrieved_words": 253,
+      "seconds": 0.0511,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_050",
+      "query": "Which indigenous people originally bred the Siberian Husky?",
+      "expected_chunk_ids": [
+        "kb:siberian-husky:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:siberian-husky:window:43",
+        "kb:siberian-husky:window:0",
+        "kb:siberian-husky:window:1"
+      ],
+      "retrieved_words": 233,
+      "seconds": 0.0353,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_051",
+      "query": "Who was the founder of the German Shepherd Dog breed?",
+      "expected_chunk_ids": [
+        "kb:german-shepherd-dog:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:german-shepherd-dog:window:50",
+        "kb:german-shepherd-dog:window:0",
+        "kb:german-shepherd-dog:window:9"
+      ],
+      "retrieved_words": 243,
+      "seconds": 0.0292,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_052",
+      "query": "What was the ancestral role of the Rottweiler in ancient Rome?",
+      "expected_chunk_ids": [
+        "kb:rottweiler:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:rottweiler:window:19",
+        "kb:rottweiler:window:20",
+        "kb:rottweiler:window:38"
+      ],
+      "retrieved_words": 218,
+      "seconds": 0.0293,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_053",
+      "query": "Who first bred the Doberman Pinscher and why?",
+      "expected_chunk_ids": [
+        "kb:doberman-pinscher:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:doberman-pinscher:window:8",
+        "kb:doberman-pinscher:window:0",
+        "kb:doberman-pinscher:window:30"
+      ],
+      "retrieved_words": 244,
+      "seconds": 0.0296,
+      "hit@1": true,
+      "hit@3": true
+    },
+    {
+      "id": "B_054",
+      "query": "What large wild animal was the Great Dane originally bred to hunt?",
+      "expected_chunk_ids": [
+        "kb:great-dane:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:great-dane:window:0",
+        "kb:great-dane:window:23",
+        "kb:great-dane:window:24"
+      ],
+      "retrieved_words": 232,
+      "seconds": 0.0305,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_055",
+      "query": "What underground burrow animal were Dachshunds bred to hunt?",
+      "expected_chunk_ids": [
+        "kb:dachshund:history:1"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:dachshund:window:0",
+        "kb:dachshund:window:12",
+        "kb:dachshund:window:10"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0284,
+      "hit@1": false,
+      "hit@3": true
+    },
+    {
+      "id": "B_056",
+      "query": "What quarry were Beagles traditionally developed to hunt in England?",
+      "expected_chunk_ids": [
+        "kb:beagle:history:1"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:beagle:window:0",
+        "kb:beagle:window:35",
+        "kb:beagle:window:38"
+      ],
+      "retrieved_words": 273,
+      "seconds": 0.0258,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_057",
+      "query": "In which historical setting were Shih Tzu dogs treasured as palace pets?",
+      "expected_chunk_ids": [
+        "kb:shih-tzu:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:shih-tzu:window:8",
+        "kb:shih-tzu:window:7",
+        "kb:pekingese:window:22"
+      ],
+      "retrieved_words": 232,
+      "seconds": 0.0288,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_058",
+      "query": "Where did the Akita dog breed originate in Japan?",
+      "expected_chunk_ids": [
+        "kb:akita:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:akita:window:0",
+        "kb:akita:window:41",
+        "kb:akita:window:13"
+      ],
+      "retrieved_words": 216,
+      "seconds": 0.0279,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_059",
+      "query": "What was the rescue mission of Saint Bernard dogs in the Alps?",
+      "expected_chunk_ids": [
+        "kb:saint-bernard:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:saint-bernard:window:0",
+        "kb:saint-bernard:window:3",
+        "kb:saint-bernard:window:34"
+      ],
+      "retrieved_words": 230,
+      "seconds": 0.0279,
+      "hit@1": false,
+      "hit@3": false
+    },
+    {
+      "id": "B_060",
+      "query": "Where does the name Dalmatian originate geographically?",
+      "expected_chunk_ids": [
+        "kb:dalmatian:history:0"
+      ],
+      "retrieved_chunk_ids": [
+        "kb:dalmatian:window:21",
+        "kb:dalmatian:window:22",
+        "kb:dalmatian:window:30"
+      ],
+      "retrieved_words": 265,
+      "seconds": 0.0225,
+      "hit@1": false,
+      "hit@3": false
+    }
+  ],
+  "items_without_a_chunk_holding_the_span": [
+    "B_014",
+    "B_029",
+    "B_057"
+  ],
+  "settings": {
+    "collection": "knowledge_90w",
+    "retriever": "nomic-embed-text-v1.5 through LM Studio",
+    "query_prefix": "search_query: "
+  }
+}

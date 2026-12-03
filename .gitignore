@@ -19,6 +19,7 @@ uploads/
 # Persisted Chroma collections (rebuilt by the ingestion script, #5)
 data/chroma_knowledge/
 data/chroma_listings/
+data/chroma_experiments/
 chroma_db/
 *.sqlite3
 
