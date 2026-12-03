@@ -66,8 +66,8 @@ Variants: Qwen2.5-VL-3B (Q4_K_M), SmolVLM-500M (Q8_0), and classifier + colour h
 
 | Variant | Average name rating (#22) | Median seconds | Average seconds | Fallback | Says dog | Items with names | Different names | Real name in top 5 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| qwen25_vl_3b | - | 0.69 | 0.75 | 0.0% | 98.0% | 100.0% | 129 | 2.0% |
-| smolvlm | - | 0.60 | 0.57 | 100.0% | 0.0% | 0.0% | 0 | 0.0% |
+| qwen25_vl_3b | - | 0.73 | 0.80 | 0.0% | 98.0% | 100.0% | 128 | 2.0% |
+| smolvlm | - | 0.52 | 0.51 | 100.0% | 0.0% | 0.0% | 0 | 0.0% |
 | classifier_heuristic | - | 0.06 | 0.06 | 0.0% | 100.0% | 100.0% | 54 | 0.0% |
 
 - **Qwen2.5-VL-3B** always gave valid JSON and is the only one that describes the dog in words. 0.7 s per photo on an RTX 5050 Laptop GPU. It called 1 of the 50 dogs a cat.
