@@ -41,7 +41,7 @@ from openai import AsyncOpenAI
 import config
 from agent.guards import (OUT_OF_SCOPE_REPLY, VET_REPLY, citation_check, mentions_dogs, out_of_scope_check,
                           safety_claim_check, unbacked_safety_claims, unretrieved_ids, vet_check)
-from agent.state import QUESTIONNAIRE_FIELDS, ConversationState, extract_answers
+from agent.state import QUESTIONNAIRE_FIELDS, ConversationState, extract_answers, extract_chosen_breed
 from shared.mcp_client import project_env, server_params
 from shared.schemas import ToolCallLog
 
@@ -249,6 +249,9 @@ class AgentLoop:
         answers = extract_answers(user_message)       # "I live in a flat" -> the home question is skipped
         if answers:
             self.state.questionnaire.update(answers)
+        chosen = extract_chosen_breed(user_message, self.state.offered_breeds())
+        if chosen:                                    # "I'll take the Cavalier" -> names and facts use it
+            self.state.chosen_breed = chosen
 
         await self.connect()
         budget = TurnBudget()
@@ -402,9 +405,10 @@ class AgentLoop:
             self.state.pet_description = data["description"]
         elif name == "recommend_breeds":
             self.state.questionnaire = dict(args)        # the arguments are the questionnaire answers
+            self.state.recommended_breeds = [item["breed"] for item in data.get("top3", [])]
         elif name == "suggest_names" and args.get("exclude_names"):
             self.state.rejected_names = _merge(self.state.rejected_names, args["exclude_names"])
-        # chosen_breed comes from the user, not from a tool: set it from the UI / a later issue.
+        # chosen_breed is set in run_turn from the user's words (extract_chosen_breed), not by a tool.
 
 
 def low_confidence_reply(data: dict[str, Any]) -> tuple[str, str] | None:

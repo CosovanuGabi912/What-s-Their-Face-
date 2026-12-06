@@ -132,3 +132,64 @@ async def test_no_card_without_an_identification():
     agent, _ = make_agent(FakeLLM(reply("Hello!")))
     await agent.run_turn("Hi")
     assert await _breed_card(agent) is None
+
+
+# --- Chosen breed ---------------------------------------------------------------------------------
+from agent.state import extract_chosen_breed  # noqa: E402
+
+OFFERED = ["Cavalier King Charles Spaniel", "Golden Retriever", "Labrador Retriever", "German Shepherd Dog"]
+
+
+@pytest.mark.parametrize("message, expected", [
+    ("I'll take the Cavalier", "Cavalier King Charles Spaniel"),
+    ("Going with the Golden Retriever, name ideas?", "Golden Retriever"),
+    ("I choose the German Shepherd.", "German Shepherd Dog"),
+    ("I love the cavalier king charles spaniel!", "Cavalier King Charles Spaniel"),
+])
+def test_user_picks_an_offered_breed(message, expected):
+    assert extract_chosen_breed(message, OFFERED) == expected
+
+
+@pytest.mark.parametrize("message", [
+    "Tell me about the Cavalier",                 # a question, not a choice
+    "Is a Cavalier OK in a flat?",
+    "I'll take the Retriever",                    # ambiguous: two offered retrievers
+    "I'll take the Husky",                        # not offered
+    "I'll take it",                               # no breed named
+    "I'll take the Golden Retriever or the Cavalier",   # two breeds: no single choice
+])
+def test_no_choice_is_recorded(message):
+    assert extract_chosen_breed(message, OFFERED) is None
+
+
+def test_nothing_offered_means_no_choice():
+    assert extract_chosen_breed("I'll take the Cavalier", []) is None
+
+
+@pytest.mark.asyncio
+async def test_choice_after_a_recommendation_drives_state_and_search():
+    llm = FakeLLM(
+        reply(calls=[tool_call("recommend_breeds", QUESTIONNAIRE)]),
+        reply("These three breeds fit."),
+        reply(calls=[tool_call("search_knowledge", {"query": "exercise"})]),
+        reply("I don't know."),
+    )
+    agent, session = make_agent(llm)
+
+    await agent.run_turn("I live in a flat, work 6 hours away, walk 45 minutes, no kids, no allergies, "
+                         "first dog. Which breeds suit me?")
+    offered = agent.state.recommended_breeds
+    assert offered and agent.state.chosen_breed is None
+
+    await agent.run_turn(f"I'll take the {offered[0]}. How much exercise?")
+
+    assert agent.state.chosen_breed == offered[0]
+    assert "chosen_breed: " + offered[0] in llm.requests[-1]["messages"][0]["content"]
+    assert session.calls[-1][1]["breed"] == offered[0]   # search_knowledge got the chosen breed from state
+
+
+def test_reset_clears_the_chosen_breed_and_recommendations():
+    agent, _ = make_agent(FakeLLM())
+    agent.state.chosen_breed, agent.state.recommended_breeds = "Beagle", ["Beagle"]
+    agent.reset()
+    assert agent.state.chosen_breed is None and agent.state.recommended_breeds == []

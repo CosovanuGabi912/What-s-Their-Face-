@@ -13,6 +13,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from shared.breeds import normalise
+
 QUESTIONNAIRE_FIELDS = ("home", "hours_alone", "daily_walks_min", "kids_at_home", "has_allergies", "experience")
 
 
@@ -25,6 +27,14 @@ class ConversationState:
     pet_description: str | None = None
     rejected_names: list[str] = field(default_factory=list)
     talked_about_dogs: bool = False   # an earlier user message named a dog or breed (out_of_scope_check)
+    recommended_breeds: list[str] = field(default_factory=list)   # top 3 of the last recommend_breeds call
+
+    def offered_breeds(self) -> list[str]:
+        """Breeds the user can pick from: the last recommendation, plus the identified breed."""
+        offered = list(self.recommended_breeds)
+        if self.current_breed and self.current_breed not in offered:
+            offered.append(self.current_breed)
+        return offered
 
     def about_a_dog(self) -> bool:
         """The conversation is already about a dog: follow-ups about other animals are about that dog."""
@@ -138,6 +148,44 @@ def _experience(text: str) -> str | None:
     if re.search(r"\b(had a dog before|had dogs before|some experience|owned a dog before)\b", text):
         return "some"
     return None
+
+
+_CHOICE_CUE = re.compile(r"\b(i'll|i will|i'd|i would|let's|lets|we'll|we will)\s+(take|go|pick|choose|have|get|adopt)\b"
+                         r"|\b(i|we)\s+(choose|chose|pick|picked|want|prefer|like|love|decided|will take|am taking)\b"
+                         r"|\b(going|go)\s+with\b|\bmy choice\b|\bthe winner\b|\bsounds? (perfect|great|good)\b")
+_QUESTION_START = re.compile(r"^\s*(what|which|how|why|does|do|is|are|can|could|tell me|compare)\b")
+
+
+def extract_chosen_breed(message: str, offered: list[str]) -> str | None:
+    """The offered breed the user says they pick ("I'll take the Cavalier"), as its display name.
+
+    Only breeds the agent offered count (the last recommendation and the identified breed), and only
+    when the sentence says a choice ("I'll take", "going with", "I love"), so "tell me about the
+    Cavalier" or "is a Husky OK in a flat?" never choose anything. A short form such as "Cavalier" or
+    "German Shepherd" matches when it is unambiguous among the offered breeds.
+    """
+    if not offered:
+        return None
+    for sentence in _SENTENCE_RE.findall(message.casefold().replace("\u2019", "'")):
+        if _QUESTION_START.search(sentence) or not _CHOICE_CUE.search(sentence):
+            continue
+        text = " " + normalise(sentence) + " "
+        found = [breed for breed in offered if _mentions(text, breed, offered)]
+        if len(found) == 1:
+            return found[0]
+    return None
+
+
+def _mentions(text: str, breed: str, offered: list[str]) -> bool:
+    """Whether the normalised sentence names `breed`: full name, without a trailing "dog", or its first
+    word when no other offered breed starts with that word."""
+    name = normalise(breed)
+    short = name.removesuffix(" dog")
+    if f" {name} " in text or f" {short} " in text:
+        return True
+    first = name.split()[0]
+    shares_first = [other for other in offered if other != breed and normalise(other).split()[0] == first]
+    return len(first) >= 5 and not shares_first and f" {first} " in text
 
 
 _EXTRACTORS = {"home": _home, "hours_alone": _hours_alone, "daily_walks_min": _walks,
