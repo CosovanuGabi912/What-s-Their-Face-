@@ -1,0 +1,2959 @@
+{
+ "experiment": 4,
+ "variant": "vit_b_16",
+ "top1_accuracy": 0.7591,
+ "top3_accuracy": 0.8864,
+ "not_sure_rate": 0.4227,
+ "ms_per_photo": 15.5,
+ "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+ "golden_sha256": "68c235219449322c070749c6726e1c743fa09f950c5603cfae83002a743cf8bd",
+ "calibration": {
+  "temperature": 0.7988,
+  "confidence_threshold": 0.92,
+  "top2_threshold": 0.4
+ },
+ "combined": {
+  "num_images": 220,
+  "top1_accuracy": 0.7591,
+  "top3_accuracy": 0.8864,
+  "not_sure_rate": 0.4227,
+  "retry_rate": 0.0818,
+  "confident_accuracy": 0.9213,
+  "wrong_flagged_rate": 0.8113
+ },
+ "golden_part_a": {
+  "num_images": 100,
+  "top1_accuracy": 0.86,
+  "top3_accuracy": 0.95,
+  "not_sure_rate": 0.31,
+  "retry_rate": 0.04,
+  "confident_accuracy": 0.9565,
+  "wrong_flagged_rate": 0.7857
+ },
+ "external": {
+  "num_images": 120,
+  "top1_accuracy": 0.675,
+  "top3_accuracy": 0.8333,
+  "not_sure_rate": 0.5167,
+  "retry_rate": 0.1167,
+  "confident_accuracy": 0.8793,
+  "wrong_flagged_rate": 0.8205
+ },
+ "leakage_check": {
+  "external": {
+   "num_images": 120,
+   "top1_accuracy": 0.675,
+   "top3_accuracy": 0.8333,
+   "not_sure_rate": 0.5167,
+   "retry_rate": 0.1167,
+   "confident_accuracy": 0.8793,
+   "wrong_flagged_rate": 0.8205
+  },
+  "stanford_test_same_breeds": {
+   "num_images": 465,
+   "top1_accuracy": 0.8,
+   "top3_accuracy": 0.9656,
+   "not_sure_rate": 0.3914,
+   "retry_rate": 0.0215,
+   "confident_accuracy": 0.9046,
+   "wrong_flagged_rate": 0.7097
+  },
+  "stanford_test_all_breeds": {
+   "num_images": 8580,
+   "top1_accuracy": 0.8825,
+   "top3_accuracy": 0.9724,
+   "not_sure_rate": 0.2524,
+   "retry_rate": 0.0287,
+   "confident_accuracy": 0.9588,
+   "wrong_flagged_rate": 0.7381
+  },
+  "per_breed_top1": {
+   "Alaskan Malamute": {
+    "external": 0.65,
+    "stanford_test": 0.7564
+   },
+   "Beagle": {
+    "external": 0.7,
+    "stanford_test": 0.8316
+   },
+   "Border Collie": {
+    "external": 0.55,
+    "stanford_test": 0.74
+   },
+   "Golden Retriever": {
+    "external": 0.7,
+    "stanford_test": 0.94
+   },
+   "Pug": {
+    "external": 0.9,
+    "stanford_test": 0.95
+   },
+   "Siberian Husky": {
+    "external": 0.55,
+    "stanford_test": 0.5978
+   }
+  }
+ },
+ "per_item": [
+  {
+   "id": "A_001",
+   "expected_breed": "Japanese Chin",
+   "top3": [
+    "Japanese Chin",
+    "Papillon",
+    "Tibetan Terrier"
+   ],
+   "confidence": 0.9821,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_002",
+   "expected_breed": "Japanese Chin",
+   "top3": [
+    "Japanese Chin",
+    "Papillon",
+    "Sealyham Terrier"
+   ],
+   "confidence": 0.9763,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_003",
+   "expected_breed": "Papillon",
+   "top3": [
+    "Papillon",
+    "Yorkshire Terrier",
+    "Chihuahua"
+   ],
+   "confidence": 0.955,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_004",
+   "expected_breed": "Papillon",
+   "top3": [
+    "Papillon",
+    "Miniature Pinscher",
+    "Yorkshire Terrier"
+   ],
+   "confidence": 0.9835,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_005",
+   "expected_breed": "Rhodesian Ridgeback",
+   "top3": [
+    "Redbone Coonhound",
+    "Rhodesian Ridgeback",
+    "Belgian Malinois"
+   ],
+   "confidence": 0.8613,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_006",
+   "expected_breed": "Rhodesian Ridgeback",
+   "top3": [
+    "Redbone Coonhound",
+    "Rhodesian Ridgeback",
+    "Boxer"
+   ],
+   "confidence": 0.7812,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_007",
+   "expected_breed": "Afghan Hound",
+   "top3": [
+    "Afghan Hound",
+    "Briard",
+    "Borzoi"
+   ],
+   "confidence": 0.9747,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_008",
+   "expected_breed": "Afghan Hound",
+   "top3": [
+    "Afghan Hound",
+    "Saluki",
+    "Briard"
+   ],
+   "confidence": 0.9799,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_009",
+   "expected_breed": "Basset Hound",
+   "top3": [
+    "Basset Hound",
+    "Bloodhound",
+    "Soft Coated Wheaten Terrier"
+   ],
+   "confidence": 0.9869,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_010",
+   "expected_breed": "Basset Hound",
+   "top3": [
+    "Basset Hound",
+    "Bloodhound",
+    "Cardigan Welsh Corgi"
+   ],
+   "confidence": 0.9593,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_011",
+   "expected_breed": "Treeing Walker Coonhound",
+   "top3": [
+    "English Foxhound",
+    "Treeing Walker Coonhound",
+    "Manchester Terrier (Toy)"
+   ],
+   "confidence": 0.4869,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_012",
+   "expected_breed": "Treeing Walker Coonhound",
+   "top3": [
+    "Treeing Walker Coonhound",
+    "English Foxhound",
+    "Beagle"
+   ],
+   "confidence": 0.9878,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_013",
+   "expected_breed": "English Foxhound",
+   "top3": [
+    "English Foxhound",
+    "Treeing Walker Coonhound",
+    "Beagle"
+   ],
+   "confidence": 0.706,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_014",
+   "expected_breed": "English Foxhound",
+   "top3": [
+    "Treeing Walker Coonhound",
+    "Beagle",
+    "English Foxhound"
+   ],
+   "confidence": 0.9524,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_015",
+   "expected_breed": "Whippet",
+   "top3": [
+    "Whippet",
+    "Dandie Dinmont Terrier",
+    "German Shepherd Dog"
+   ],
+   "confidence": 0.8928,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_016",
+   "expected_breed": "Whippet",
+   "top3": [
+    "Saluki",
+    "Irish Wolfhound",
+    "Scottish Deerhound"
+   ],
+   "confidence": 0.1939,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "A_017",
+   "expected_breed": "Ibizan Hound",
+   "top3": [
+    "Ibizan Hound",
+    "Basenji",
+    "Italian Greyhound"
+   ],
+   "confidence": 0.978,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_018",
+   "expected_breed": "Ibizan Hound",
+   "top3": [
+    "Ibizan Hound",
+    "American Staffordshire Terrier",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.6112,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_019",
+   "expected_breed": "Scottish Deerhound",
+   "top3": [
+    "Scottish Deerhound",
+    "Borzoi",
+    "Irish Wolfhound"
+   ],
+   "confidence": 0.984,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_020",
+   "expected_breed": "Scottish Deerhound",
+   "top3": [
+    "Scottish Deerhound",
+    "Irish Wolfhound",
+    "Affenpinscher"
+   ],
+   "confidence": 0.9727,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_021",
+   "expected_breed": "Bedlington Terrier",
+   "top3": [
+    "Bedlington Terrier",
+    "Eskimo Dog",
+    "German Shorthaired Pointer"
+   ],
+   "confidence": 0.9732,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_022",
+   "expected_breed": "Bedlington Terrier",
+   "top3": [
+    "Bedlington Terrier",
+    "Irish Water Spaniel",
+    "Bluetick Coonhound"
+   ],
+   "confidence": 0.976,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_023",
+   "expected_breed": "Kerry Blue Terrier",
+   "top3": [
+    "Kerry Blue Terrier",
+    "Bouvier des Flandres",
+    "Sealyham Terrier"
+   ],
+   "confidence": 0.9875,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_024",
+   "expected_breed": "Kerry Blue Terrier",
+   "top3": [
+    "Kerry Blue Terrier",
+    "Bouvier des Flandres",
+    "Sealyham Terrier"
+   ],
+   "confidence": 0.9851,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_025",
+   "expected_breed": "Wire Fox Terrier",
+   "top3": [
+    "Wire Fox Terrier",
+    "Manchester Terrier (Toy)",
+    "Tibetan Terrier"
+   ],
+   "confidence": 0.9559,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_026",
+   "expected_breed": "Wire Fox Terrier",
+   "top3": [
+    "Wire Fox Terrier",
+    "Lakeland Terrier",
+    "Otterhound"
+   ],
+   "confidence": 0.5702,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_027",
+   "expected_breed": "Lakeland Terrier",
+   "top3": [
+    "Lakeland Terrier",
+    "Wire Fox Terrier",
+    "Otterhound"
+   ],
+   "confidence": 0.9731,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_028",
+   "expected_breed": "Lakeland Terrier",
+   "top3": [
+    "Lakeland Terrier",
+    "Wire Fox Terrier",
+    "Otterhound"
+   ],
+   "confidence": 0.971,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_029",
+   "expected_breed": "Cairn Terrier",
+   "top3": [
+    "Cairn Terrier",
+    "Norwich Terrier",
+    "Golden Retriever"
+   ],
+   "confidence": 0.9848,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_030",
+   "expected_breed": "Cairn Terrier",
+   "top3": [
+    "Cairn Terrier",
+    "Dandie Dinmont Terrier",
+    "Collie"
+   ],
+   "confidence": 0.9785,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_031",
+   "expected_breed": "Standard Schnauzer",
+   "top3": [
+    "Giant Schnauzer",
+    "Standard Schnauzer",
+    "Kerry Blue Terrier"
+   ],
+   "confidence": 0.8792,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_032",
+   "expected_breed": "Standard Schnauzer",
+   "top3": [
+    "Standard Schnauzer",
+    "Miniature Schnauzer",
+    "Giant Schnauzer"
+   ],
+   "confidence": 0.6981,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_033",
+   "expected_breed": "Tibetan Terrier",
+   "top3": [
+    "Tibetan Terrier",
+    "Otterhound",
+    "Tibetan Mastiff"
+   ],
+   "confidence": 0.9681,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_034",
+   "expected_breed": "Tibetan Terrier",
+   "top3": [
+    "Tibetan Terrier",
+    "Tibetan Mastiff",
+    "Old English Sheepdog"
+   ],
+   "confidence": 0.9792,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_035",
+   "expected_breed": "Silky Terrier",
+   "top3": [
+    "Silky Terrier",
+    "Yorkshire Terrier",
+    "Greater Swiss Mountain Dog"
+   ],
+   "confidence": 0.9793,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_036",
+   "expected_breed": "Silky Terrier",
+   "top3": [
+    "Silky Terrier",
+    "Greater Swiss Mountain Dog",
+    "Briard"
+   ],
+   "confidence": 0.9756,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_037",
+   "expected_breed": "West Highland White Terrier",
+   "top3": [
+    "West Highland White Terrier",
+    "Scottish Terrier",
+    "Golden Retriever"
+   ],
+   "confidence": 0.3314,
+   "decision": "retry",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_038",
+   "expected_breed": "West Highland White Terrier",
+   "top3": [
+    "West Highland White Terrier",
+    "Norfolk Terrier",
+    "Curly-Coated Retriever"
+   ],
+   "confidence": 0.9674,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_039",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Irish Setter",
+    "Cocker Spaniel"
+   ],
+   "confidence": 0.9832,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_040",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Labrador Retriever",
+    "Brittany"
+   ],
+   "confidence": 0.9637,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_041",
+   "expected_breed": "Chesapeake Bay Retriever",
+   "top3": [
+    "Chesapeake Bay Retriever",
+    "Vizsla",
+    "Labrador Retriever"
+   ],
+   "confidence": 0.9494,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_042",
+   "expected_breed": "Chesapeake Bay Retriever",
+   "top3": [
+    "Chesapeake Bay Retriever",
+    "Golden Retriever",
+    "Labrador Retriever"
+   ],
+   "confidence": 0.7833,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_043",
+   "expected_breed": "German Shorthaired Pointer",
+   "top3": [
+    "German Shorthaired Pointer",
+    "Weimaraner",
+    "Bluetick Coonhound"
+   ],
+   "confidence": 0.9796,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_044",
+   "expected_breed": "German Shorthaired Pointer",
+   "top3": [
+    "German Shorthaired Pointer",
+    "Kerry Blue Terrier",
+    "Bluetick Coonhound"
+   ],
+   "confidence": 0.9642,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_045",
+   "expected_breed": "Vizsla",
+   "top3": [
+    "Vizsla",
+    "Bloodhound",
+    "Black and Tan Coonhound"
+   ],
+   "confidence": 0.9553,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_046",
+   "expected_breed": "Vizsla",
+   "top3": [
+    "Vizsla",
+    "Labrador Retriever",
+    "Brittany"
+   ],
+   "confidence": 0.9799,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_047",
+   "expected_breed": "Irish Setter",
+   "top3": [
+    "Irish Setter",
+    "Gordon Setter",
+    "Vizsla"
+   ],
+   "confidence": 0.9698,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_048",
+   "expected_breed": "Irish Setter",
+   "top3": [
+    "Irish Setter",
+    "Redbone Coonhound",
+    "Golden Retriever"
+   ],
+   "confidence": 0.9315,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_049",
+   "expected_breed": "Gordon Setter",
+   "top3": [
+    "Gordon Setter",
+    "Bernese Mountain Dog",
+    "Cocker Spaniel"
+   ],
+   "confidence": 0.9894,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_050",
+   "expected_breed": "Gordon Setter",
+   "top3": [
+    "Tibetan Mastiff",
+    "Leonberger",
+    "Australian Kelpie"
+   ],
+   "confidence": 0.1795,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "A_051",
+   "expected_breed": "Welsh Springer Spaniel",
+   "top3": [
+    "Cocker Spaniel",
+    "Brittany",
+    "Greater Swiss Mountain Dog"
+   ],
+   "confidence": 0.7086,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "A_052",
+   "expected_breed": "Welsh Springer Spaniel",
+   "top3": [
+    "Welsh Springer Spaniel",
+    "Basset Hound",
+    "Norfolk Terrier"
+   ],
+   "confidence": 0.9644,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_053",
+   "expected_breed": "Cocker Spaniel",
+   "top3": [
+    "Cocker Spaniel",
+    "Afghan Hound",
+    "Clumber Spaniel"
+   ],
+   "confidence": 0.9568,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_054",
+   "expected_breed": "Cocker Spaniel",
+   "top3": [
+    "Cocker Spaniel",
+    "Poodle (Miniature)",
+    "Irish Water Spaniel"
+   ],
+   "confidence": 0.9712,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_055",
+   "expected_breed": "Irish Water Spaniel",
+   "top3": [
+    "Irish Water Spaniel",
+    "Shetland Sheepdog",
+    "Pembroke Welsh Corgi"
+   ],
+   "confidence": 0.983,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_056",
+   "expected_breed": "Irish Water Spaniel",
+   "top3": [
+    "Irish Water Spaniel",
+    "Curly-Coated Retriever",
+    "Bouvier des Flandres"
+   ],
+   "confidence": 0.9755,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_057",
+   "expected_breed": "Schipperke",
+   "top3": [
+    "Schipperke",
+    "Norwegian Elkhound",
+    "Australian Kelpie"
+   ],
+   "confidence": 0.9784,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_058",
+   "expected_breed": "Schipperke",
+   "top3": [
+    "Schipperke",
+    "Belgian Sheepdog",
+    "Australian Kelpie"
+   ],
+   "confidence": 0.9625,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_059",
+   "expected_breed": "Australian Kelpie",
+   "top3": [
+    "Australian Kelpie",
+    "Schipperke",
+    "Dingo"
+   ],
+   "confidence": 0.9832,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_060",
+   "expected_breed": "Australian Kelpie",
+   "top3": [
+    "Dingo",
+    "Australian Kelpie",
+    "Ibizan Hound"
+   ],
+   "confidence": 0.9666,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_061",
+   "expected_breed": "Shetland Sheepdog",
+   "top3": [
+    "Shetland Sheepdog",
+    "Schipperke",
+    "Collie"
+   ],
+   "confidence": 0.9854,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_062",
+   "expected_breed": "Shetland Sheepdog",
+   "top3": [
+    "Shetland Sheepdog",
+    "Collie",
+    "Schipperke"
+   ],
+   "confidence": 0.7036,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_063",
+   "expected_breed": "Collie",
+   "top3": [
+    "Collie",
+    "Shetland Sheepdog",
+    "Schipperke"
+   ],
+   "confidence": 0.7785,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_064",
+   "expected_breed": "Collie",
+   "top3": [
+    "Shetland Sheepdog",
+    "Pomeranian",
+    "Pembroke Welsh Corgi"
+   ],
+   "confidence": 0.5854,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "A_065",
+   "expected_breed": "German Shepherd Dog",
+   "top3": [
+    "German Shepherd Dog",
+    "Belgian Malinois",
+    "Irish Terrier"
+   ],
+   "confidence": 0.9763,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_066",
+   "expected_breed": "German Shepherd Dog",
+   "top3": [
+    "German Shepherd Dog",
+    "Belgian Malinois",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9715,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_067",
+   "expected_breed": "Doberman Pinscher",
+   "top3": [
+    "Rottweiler",
+    "Doberman Pinscher",
+    "Miniature Pinscher"
+   ],
+   "confidence": 0.4881,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_068",
+   "expected_breed": "Doberman Pinscher",
+   "top3": [
+    "Doberman Pinscher",
+    "Black and Tan Coonhound",
+    "Vizsla"
+   ],
+   "confidence": 0.9865,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_069",
+   "expected_breed": "Greater Swiss Mountain Dog",
+   "top3": [
+    "Greater Swiss Mountain Dog",
+    "Entlebucher Mountain Dog",
+    "Great Dane"
+   ],
+   "confidence": 0.9773,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_070",
+   "expected_breed": "Greater Swiss Mountain Dog",
+   "top3": [
+    "Greater Swiss Mountain Dog",
+    "Appenzeller Sennenhund",
+    "Black and Tan Coonhound"
+   ],
+   "confidence": 0.7661,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_071",
+   "expected_breed": "Bernese Mountain Dog",
+   "top3": [
+    "Bernese Mountain Dog",
+    "Entlebucher Mountain Dog",
+    "Appenzeller Sennenhund"
+   ],
+   "confidence": 0.986,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_072",
+   "expected_breed": "Bernese Mountain Dog",
+   "top3": [
+    "Bernese Mountain Dog",
+    "Appenzeller Sennenhund",
+    "Shetland Sheepdog"
+   ],
+   "confidence": 0.9888,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_073",
+   "expected_breed": "Appenzeller Sennenhund",
+   "top3": [
+    "Appenzeller Sennenhund",
+    "Basenji",
+    "Staffordshire Bull Terrier"
+   ],
+   "confidence": 0.9644,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_074",
+   "expected_breed": "Appenzeller Sennenhund",
+   "top3": [
+    "Appenzeller Sennenhund",
+    "Greater Swiss Mountain Dog",
+    "Entlebucher Mountain Dog"
+   ],
+   "confidence": 0.6145,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_075",
+   "expected_breed": "Eskimo Dog",
+   "top3": [
+    "Eskimo Dog",
+    "Norwegian Elkhound",
+    "Siberian Husky"
+   ],
+   "confidence": 0.9838,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_076",
+   "expected_breed": "Eskimo Dog",
+   "top3": [
+    "Eskimo Dog",
+    "Siberian Husky",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.7163,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_077",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.8739,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_078",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Tibetan Mastiff"
+   ],
+   "confidence": 0.9746,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_079",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Alaskan Malamute"
+   ],
+   "confidence": 0.8827,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_080",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "Siberian Husky",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9212,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_081",
+   "expected_breed": "Leonberger",
+   "top3": [
+    "Leonberger",
+    "Tibetan Mastiff",
+    "Saint Bernard"
+   ],
+   "confidence": 0.9853,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_082",
+   "expected_breed": "Leonberger",
+   "top3": [
+    "Leonberger",
+    "Saint Bernard",
+    "Lhasa Apso"
+   ],
+   "confidence": 0.9878,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_083",
+   "expected_breed": "Samoyed",
+   "top3": [
+    "Samoyed",
+    "Great Pyrenees",
+    "Keeshond"
+   ],
+   "confidence": 0.98,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_084",
+   "expected_breed": "Samoyed",
+   "top3": [
+    "Samoyed",
+    "Great Pyrenees",
+    "Keeshond"
+   ],
+   "confidence": 0.9838,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_085",
+   "expected_breed": "Chow Chow",
+   "top3": [
+    "Chow Chow",
+    "Tibetan Mastiff",
+    "Pomeranian"
+   ],
+   "confidence": 0.9867,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_086",
+   "expected_breed": "Chow Chow",
+   "top3": [
+    "Chow Chow",
+    "Tibetan Mastiff",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.8162,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_087",
+   "expected_breed": "Poodle (Toy)",
+   "top3": [
+    "Poodle (Toy)",
+    "Poodle (Miniature)",
+    "Maltese"
+   ],
+   "confidence": 0.5216,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_088",
+   "expected_breed": "Poodle (Toy)",
+   "top3": [
+    "Bedlington Terrier",
+    "Poodle (Toy)",
+    "Poodle (Miniature)"
+   ],
+   "confidence": 0.6651,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "A_089",
+   "expected_breed": "Poodle (Miniature)",
+   "top3": [
+    "Poodle (Miniature)",
+    "Poodle (Toy)",
+    "Poodle (Standard)"
+   ],
+   "confidence": 0.7218,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_090",
+   "expected_breed": "Poodle (Miniature)",
+   "top3": [
+    "Poodle (Miniature)",
+    "Maltese",
+    "Lhasa Apso"
+   ],
+   "confidence": 0.8112,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_091",
+   "expected_breed": "Poodle (Standard)",
+   "top3": [
+    "Poodle (Standard)",
+    "Belgian Sheepdog",
+    "Afghan Hound"
+   ],
+   "confidence": 0.8766,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_092",
+   "expected_breed": "Poodle (Standard)",
+   "top3": [
+    "Poodle (Standard)",
+    "Poodle (Miniature)",
+    "Basset Hound"
+   ],
+   "confidence": 0.9778,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_093",
+   "expected_breed": "Xoloitzcuintli",
+   "top3": [
+    "Xoloitzcuintli",
+    "Staffordshire Bull Terrier",
+    "American Staffordshire Terrier"
+   ],
+   "confidence": 0.9679,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_094",
+   "expected_breed": "Xoloitzcuintli",
+   "top3": [
+    "Xoloitzcuintli",
+    "Miniature Schnauzer",
+    "Irish Terrier"
+   ],
+   "confidence": 0.9573,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_095",
+   "expected_breed": "Dingo",
+   "top3": [
+    "Dingo",
+    "Golden Retriever",
+    "Pembroke Welsh Corgi"
+   ],
+   "confidence": 0.9734,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_096",
+   "expected_breed": "Dingo",
+   "top3": [
+    "Schipperke",
+    "Rhodesian Ridgeback",
+    "Basenji"
+   ],
+   "confidence": 0.2047,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "A_097",
+   "expected_breed": "Dhole",
+   "top3": [
+    "Dhole",
+    "Dingo",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.8477,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_098",
+   "expected_breed": "Dhole",
+   "top3": [
+    "Dhole",
+    "Chow Chow",
+    "Belgian Malinois"
+   ],
+   "confidence": 0.9814,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_099",
+   "expected_breed": "African Wild Dog",
+   "top3": [
+    "African Wild Dog",
+    "Dhole",
+    "Belgian Malinois"
+   ],
+   "confidence": 0.9828,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "A_100",
+   "expected_breed": "African Wild Dog",
+   "top3": [
+    "African Wild Dog",
+    "Whippet",
+    "Belgian Malinois"
+   ],
+   "confidence": 0.9831,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_01.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Alaskan Malamute"
+   ],
+   "confidence": 0.6464,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_02.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.6896,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_03.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "Siberian Husky",
+    "Alaskan Malamute"
+   ],
+   "confidence": 0.8583,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_04.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Giant Schnauzer",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.8655,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_05.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Alaskan Malamute",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.7097,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_06.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "Alaskan Malamute",
+    "Tibetan Mastiff"
+   ],
+   "confidence": 0.7095,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "siberian-husky/siberian-husky_07.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "Norwegian Elkhound",
+    "Siberian Husky"
+   ],
+   "confidence": 0.9874,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_08.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "Siberian Husky",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9892,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_09.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "Siberian Husky",
+    "Dingo"
+   ],
+   "confidence": 0.9445,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_10.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Alaskan Malamute",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.8923,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_11.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9805,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_12.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Alaskan Malamute"
+   ],
+   "confidence": 0.4497,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_13.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Border Collie",
+    "Newfoundland"
+   ],
+   "confidence": 0.1562,
+   "decision": "retry",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_14.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Great Pyrenees"
+   ],
+   "confidence": 0.8643,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_15.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Eskimo Dog",
+    "French Bulldog",
+    "Alaskan Malamute"
+   ],
+   "confidence": 0.3001,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "siberian-husky/siberian-husky_16.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Kuvasz",
+    "Eskimo Dog",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.1718,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "siberian-husky/siberian-husky_17.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.9208,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_18.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Norwegian Elkhound",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.7842,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_19.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Alaskan Malamute",
+    "Shetland Sheepdog"
+   ],
+   "confidence": 0.9171,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "siberian-husky/siberian-husky_20.jpg",
+   "expected_breed": "Siberian Husky",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9439,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_01.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.9661,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_02.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Siberian Husky",
+    "Eskimo Dog",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.5793,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_03.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Tibetan Mastiff"
+   ],
+   "confidence": 0.8902,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_04.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Eskimo Dog",
+    "Golden Retriever",
+    "Collie"
+   ],
+   "confidence": 0.0655,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_05.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Labrador Retriever",
+    "Belgian Malinois"
+   ],
+   "confidence": 0.9634,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_06.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Eskimo Dog",
+    "Alaskan Malamute",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.4557,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_07.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Siberian Husky",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.9326,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_08.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Siberian Husky",
+    "Pembroke Welsh Corgi",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.4857,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_09.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.7832,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_10.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Norwegian Elkhound",
+    "Siberian Husky",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.4008,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_11.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Eskimo Dog",
+    "Siberian Husky",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.7839,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_12.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Siberian Husky",
+    "Eskimo Dog"
+   ],
+   "confidence": 0.7888,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_13.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.9385,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_14.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9654,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_15.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Pembroke Welsh Corgi"
+   ],
+   "confidence": 0.9689,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_16.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Siberian Husky"
+   ],
+   "confidence": 0.9605,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_17.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Greater Swiss Mountain Dog"
+   ],
+   "confidence": 0.9642,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_18.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "Eskimo Dog",
+    "Norwegian Elkhound"
+   ],
+   "confidence": 0.9626,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_19.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Alaskan Malamute",
+    "German Shepherd Dog",
+    "Dandie Dinmont Terrier"
+   ],
+   "confidence": 0.7619,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "alaskan-malamute/alaskan-malamute_20.jpg",
+   "expected_breed": "Alaskan Malamute",
+   "top3": [
+    "Australian Kelpie",
+    "Eskimo Dog",
+    "Dingo"
+   ],
+   "confidence": 0.278,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "golden-retriever/golden-retriever_01.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Tibetan Mastiff",
+    "Great Dane",
+    "Basset Hound"
+   ],
+   "confidence": 0.137,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "golden-retriever/golden-retriever_02.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Kuvasz",
+    "Golden Retriever",
+    "Curly-Coated Retriever"
+   ],
+   "confidence": 0.9773,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_03.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Cocker Spaniel",
+    "Labrador Retriever"
+   ],
+   "confidence": 0.9197,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_04.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "English Setter",
+    "Saluki"
+   ],
+   "confidence": 0.8828,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_05.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Australian Kelpie",
+    "Labrador Retriever"
+   ],
+   "confidence": 0.4603,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_06.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Leonberger",
+    "Collie"
+   ],
+   "confidence": 0.273,
+   "decision": "retry",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_07.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Cocker Spaniel",
+    "Pembroke Welsh Corgi"
+   ],
+   "confidence": 0.9759,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_08.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Cocker Spaniel",
+    "Poodle (Toy)"
+   ],
+   "confidence": 0.982,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_09.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Kuvasz",
+    "Golden Retriever",
+    "Pekingese"
+   ],
+   "confidence": 0.1911,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_10.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Kuvasz",
+    "Great Pyrenees"
+   ],
+   "confidence": 0.8183,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_11.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Chow Chow",
+    "Chesapeake Bay Retriever"
+   ],
+   "confidence": 0.6106,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_12.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Cocker Spaniel",
+    "Flat-Coated Retriever"
+   ],
+   "confidence": 0.9743,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_13.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Basenji",
+    "Beagle",
+    "Redbone Coonhound"
+   ],
+   "confidence": 0.7079,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "golden-retriever/golden-retriever_14.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Flat-Coated Retriever",
+    "Greater Swiss Mountain Dog"
+   ],
+   "confidence": 0.9704,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_15.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "German Shepherd Dog",
+    "Bloodhound",
+    "Bullmastiff"
+   ],
+   "confidence": 0.5293,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "golden-retriever/golden-retriever_16.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Labrador Retriever",
+    "Pekingese"
+   ],
+   "confidence": 0.849,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_17.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Beagle",
+    "Brittany",
+    "Cocker Spaniel"
+   ],
+   "confidence": 0.4308,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "golden-retriever/golden-retriever_18.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Labrador Retriever",
+    "Flat-Coated Retriever"
+   ],
+   "confidence": 0.978,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_19.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Irish Setter",
+    "Flat-Coated Retriever"
+   ],
+   "confidence": 0.7778,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "golden-retriever/golden-retriever_20.jpg",
+   "expected_breed": "Golden Retriever",
+   "top3": [
+    "Golden Retriever",
+    "Clumber Spaniel",
+    "Pekingese"
+   ],
+   "confidence": 0.9864,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_01.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Basset Hound",
+    "Bluetick Coonhound"
+   ],
+   "confidence": 0.9751,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_02.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "English Foxhound",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.9587,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_03.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Shetland Sheepdog",
+    "Golden Retriever",
+    "Basset Hound"
+   ],
+   "confidence": 0.1147,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "beagle/beagle_04.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "English Foxhound",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.9763,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_05.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "English Foxhound",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.6887,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_06.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Basset Hound",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.9296,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_07.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "English Foxhound",
+    "Basset Hound"
+   ],
+   "confidence": 0.9655,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_08.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "English Foxhound",
+    "Otterhound",
+    "Saint Bernard"
+   ],
+   "confidence": 0.7476,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "beagle/beagle_09.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Redbone Coonhound",
+    "Basset Hound",
+    "Beagle"
+   ],
+   "confidence": 0.194,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_10.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "English Foxhound",
+    "Saint Bernard"
+   ],
+   "confidence": 0.9274,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_11.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "English Foxhound",
+    "Beagle",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.7546,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_12.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Entlebucher Mountain Dog",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.974,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_13.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Labrador Retriever",
+    "English Foxhound"
+   ],
+   "confidence": 0.978,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_14.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Weimaraner",
+    "Labrador Retriever"
+   ],
+   "confidence": 0.9611,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_15.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Treeing Walker Coonhound",
+    "English Foxhound"
+   ],
+   "confidence": 0.9776,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_16.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "English Foxhound",
+    "Treeing Walker Coonhound"
+   ],
+   "confidence": 0.9705,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_17.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Labrador Retriever",
+    "English Foxhound"
+   ],
+   "confidence": 0.7463,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_18.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Beagle",
+    "Chihuahua",
+    "American Staffordshire Terrier"
+   ],
+   "confidence": 0.8024,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_19.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "English Foxhound",
+    "Beagle",
+    "Basset Hound"
+   ],
+   "confidence": 0.7721,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "beagle/beagle_20.jpg",
+   "expected_breed": "Beagle",
+   "top3": [
+    "Cardigan Welsh Corgi",
+    "Chesapeake Bay Retriever",
+    "Basset Hound"
+   ],
+   "confidence": 0.269,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "pug/pug_01.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "French Bulldog"
+   ],
+   "confidence": 0.9754,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_02.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Cairn Terrier"
+   ],
+   "confidence": 0.462,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_03.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9772,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_04.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9177,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_05.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9926,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_06.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Boston Terrier",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9795,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_07.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Whippet",
+    "Great Pyrenees",
+    "Keeshond"
+   ],
+   "confidence": 0.4533,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "pug/pug_08.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "French Bulldog",
+    "Cocker Spaniel"
+   ],
+   "confidence": 0.9695,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_09.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Chihuahua",
+    "Appenzeller Sennenhund"
+   ],
+   "confidence": 0.9737,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_10.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9679,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_11.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9814,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_12.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Silky Terrier",
+    "Bullmastiff"
+   ],
+   "confidence": 0.9621,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_13.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9779,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_14.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9786,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_15.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Bullmastiff",
+    "Silky Terrier"
+   ],
+   "confidence": 0.9806,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_16.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "English Foxhound",
+    "French Bulldog",
+    "Pug"
+   ],
+   "confidence": 0.6479,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_17.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Silky Terrier",
+    "Bullmastiff"
+   ],
+   "confidence": 0.9802,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_18.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Silky Terrier",
+    "Bullmastiff"
+   ],
+   "confidence": 0.9727,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_19.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Norwegian Elkhound",
+    "Basenji"
+   ],
+   "confidence": 0.9227,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "pug/pug_20.jpg",
+   "expected_breed": "Pug",
+   "top3": [
+    "Pug",
+    "Silky Terrier",
+    "Bullmastiff"
+   ],
+   "confidence": 0.965,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_01.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Appenzeller Sennenhund",
+    "Collie"
+   ],
+   "confidence": 0.4544,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_02.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "Boston Terrier"
+   ],
+   "confidence": 0.9373,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_03.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "Boston Terrier"
+   ],
+   "confidence": 0.9841,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_04.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "English Setter"
+   ],
+   "confidence": 0.9663,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_05.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "Great Pyrenees"
+   ],
+   "confidence": 0.9924,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_06.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "Appenzeller Sennenhund"
+   ],
+   "confidence": 0.0965,
+   "decision": "retry",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_07.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Collie",
+    "Border Collie",
+    "Siberian Husky"
+   ],
+   "confidence": 0.3731,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_08.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Appenzeller Sennenhund",
+    "Boston Terrier",
+    "Chesapeake Bay Retriever"
+   ],
+   "confidence": 0.24,
+   "decision": "retry",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "border-collie/border-collie_09.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "English Foxhound"
+   ],
+   "confidence": 0.7567,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_10.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Australian Kelpie",
+    "Border Collie",
+    "Whippet"
+   ],
+   "confidence": 0.5807,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_11.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Golden Retriever",
+    "Leonberger",
+    "Shetland Sheepdog"
+   ],
+   "confidence": 0.8314,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "border-collie/border-collie_12.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "Cardigan Welsh Corgi"
+   ],
+   "confidence": 0.9721,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_13.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Shetland Sheepdog",
+    "Schipperke",
+    "Border Collie"
+   ],
+   "confidence": 0.9553,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_14.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Brittany",
+    "Collie",
+    "Border Collie"
+   ],
+   "confidence": 0.9594,
+   "decision": "confident",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_15.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Collie",
+    "Border Collie",
+    "Cardigan Welsh Corgi"
+   ],
+   "confidence": 0.6915,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_16.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Greater Swiss Mountain Dog",
+    "Appenzeller Sennenhund",
+    "Bernese Mountain Dog"
+   ],
+   "confidence": 0.9155,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": false
+  },
+  {
+   "id": "border-collie/border-collie_17.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Belgian Sheepdog",
+    "Collie"
+   ],
+   "confidence": 0.9423,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_18.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Shetland Sheepdog",
+    "Collie",
+    "Border Collie"
+   ],
+   "confidence": 0.7244,
+   "decision": "top2",
+   "top1_correct": false,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_19.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Collie",
+    "Cardigan Welsh Corgi"
+   ],
+   "confidence": 0.911,
+   "decision": "top2",
+   "top1_correct": true,
+   "top3_correct": true
+  },
+  {
+   "id": "border-collie/border-collie_20.jpg",
+   "expected_breed": "Border Collie",
+   "top3": [
+    "Border Collie",
+    "Belgian Sheepdog",
+    "Collie"
+   ],
+   "confidence": 0.9418,
+   "decision": "confident",
+   "top1_correct": true,
+   "top3_correct": true
+  }
+ ]
+}
