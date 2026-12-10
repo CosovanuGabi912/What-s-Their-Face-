@@ -22,7 +22,12 @@ flowchart TD
     J --> K{User likes them?}
     K -- no, wants other styles --> J
     K -- yes --> L([5 names, each with a reason])
+    E -. no source answers the question,<br/>or a citation check fails twice .-> N([Says it does not know,<br/>never guesses])
+    J -. no description from the photo .-> P[Asks the user for species,<br/>colour and size] --> J
+    H -. no breed meets all the needs .-> Q[Says so and asks which<br/>need could be relaxed] --> G
 ```
+
+Dotted arrows are the failure paths; the agent loop below shows every one of them and what the user sees.
 
 **Later extensions (not in the MVP):** cats and other species, danger warnings for wild animals, where to adopt, remembering which animals the user finds cute.
 
@@ -55,6 +60,7 @@ To add new data, we put the new files in the `data` folder and run one script. T
 
 - **Adding a new dog breed:** we add its description and its scores. The assistant can then answer questions about it and recommend it, without any change to the code.
 - **Adding another adoption website's data:** we rename its columns to match ours (name, breed, colour, size, age, description) and run the same script.
+- Every check, and what happens when one fails, is in the ingestion diagram of the RAG design section.
 
 ## Golden dataset
 
@@ -92,6 +98,39 @@ We test every step of the journey on the same fixed questions, so we can fairly 
 - Cleaning: remove duplicate documents, listings with placeholder names ("No Name", "Puppy 1") and listings for a whole litter.
 - New data: add the new files to the data folder and re-run the ingestion script.
 - Every chunk has a stable ID, so Chroma upsert updates existing chunks and adds new ones without creating duplicates.
+
+### Ingestion pipeline
+
+New or updated data goes through one script, `scripts/ingest.py`. It reads only `data/raw/`, so the same raw files always give the same chunks and the same chunk IDs.
+
+```mermaid
+flowchart TD
+    A[Download scripts fill data/raw/<br/>Wikipedia, TheDogAPI, PetFinder] --> B{Validate: every raw file has<br/>the SHA-256 in ingestion_manifest.json?}
+    B -- no --> X1([Stop, nothing written.<br/>The message names the file that differs])
+    B -- yes --> C{Embedding model in LM Studio<br/>answers a test text?}
+    C -- no --> X2([Stop, nothing written.<br/>Start LM Studio and load the model])
+    C -- yes --> D[Preprocess knowledge: split articles into sections,<br/>map headings to the 10 sections, drop References,<br/>drop Wikipedia sections under 15 words, drop duplicate text]
+    C -- yes --> E[Preprocess listings: drop placeholder names,<br/>litters, colours outside the 7 we use, duplicate IDs<br/>and the 50 held-out golden listings; cap text at 300 words]
+    D --> F[Chunk: one chunk per breed section,<br/>sections over 250 words split with 20 words of overlap,<br/>text starts with 'Breed - Section', ID kb:breed:section:n]
+    E --> G[Chunk: one listing is one chunk, ID pf:PetID,<br/>name, colour, size and breed in metadata]
+    F --> H{Same ID already stored with<br/>the same text and metadata?}
+    G --> H
+    H -- yes --> I[Skip: not embedded again]
+    H -- no: new or changed --> J[Embed with the search_document: prefix<br/>nomic-embed-text-v1.5 Q4_K_M in LM Studio]
+    J --> K[Index: upsert by ID into Chroma,<br/>cosine distance]
+    I --> L[Delete chunks the raw data no longer produces]
+    K --> L
+    L --> M{validate_ingestion.py: chunk counts, raw files and<br/>re-embedded vectors match the manifest, every Stanford<br/>breed has chunks, no held-out listing indexed?}
+    M -- MISMATCH --> X3([Fails and names the data zip to get])
+    M -- OK --> N[(knowledge and listings collections ready)]
+    N --> O{MCP server start: chunk counts<br/>still match the manifest?}
+    O -- no --> X4([Warning that names the data zip; the server still runs])
+```
+
+- **Validated:** before anything is written, the raw files are checked against the SHA-256 values in `data/ingestion_manifest.json` and the embedding model must answer. After ingestion, `scripts/validate_ingestion.py` compares the collections with the manifest, including whether re-embedding stored chunks gives the same vectors (cosine at least 0.999, so a different quantisation is caught).
+- **Preprocessed:** headings are mapped to the 10 knowledge sections, empty or duplicate text is dropped, and listings that cannot give a usable name are left out. The 50 listings of golden Part E are never indexed, and are deleted if an older collection has them.
+- **Chunked, embedded, indexed:** as described in the next sections. Because IDs are stable, a second run adds and embeds nothing, a changed section is re-embedded, and a section that disappeared from the raw data is deleted.
+- **Shared, not rebuilt:** the PetFinder and TheDogAPI data may not be published, so Part A shares the built collections as a zip. The manifest in git says which zip is current.
 
 ### Chunking
 
@@ -254,21 +293,48 @@ How the answers map to the AKC data:
 
 ```mermaid
 flowchart TD
-    A([New user message]) --> B[Add message + state to prompt]
-    B --> V{Vet or danger<br/>pattern found?}
-    V -- yes --> W([Reply: see a vet, no tools])
-    V -- no --> C[SLM: answer or call a tool?]
+    A([New user message]) --> V{Code checks first:<br/>vet or danger? other animal<br/>or adoption?}
+    V -- vet or danger --> W([User sees: contact your vet.<br/>No tools, the SLM never sees it])
+    V -- out of scope --> OS([User sees: only dog breeds,<br/>recommendations and names])
+    V -- no --> B[Add message + state to prompt]
+    B --> C[SLM: answer or call a tool?]
+    C -- LM Studio unreachable --> U([User sees: start LM Studio<br/>and send the message again])
     C -- tool call --> D{Within limits?<br/>max 5 tools per turn,<br/>max 2 searches per question}
-    D -- yes --> E[Run tool through MCP]
-    E --> F[Update state, add result to prompt]
-    F --> C
     D -- no --> H[SLM must answer with<br/>what it has or say I don't know]
-    C -- answer --> G{Guards pass?<br/>cited IDs were retrieved,<br/>no safety claim without source}
+    D -- yes --> E[Run tool through MCP]
+    E --> R{Tool result}
+    R -- error: bad arguments,<br/>missing data --> T{First error<br/>this turn?}
+    T -- yes --> C
+    T -- no --> AP([User sees: something went wrong,<br/>please rephrase. Logged])
+    R -- breed not confident<br/>or a wild animal --> LC([User sees: the two likely breeds<br/>or asks for a clearer photo])
+    R -- no breed meets all needs --> RX[SLM tells the user and asks<br/>which need could be relaxed]
+    R -- photo could not be described --> PD[Ask the user for species,<br/>colour and size #47]
+    R -- ok --> F[Update state, add result to prompt]
+    F --> C
+    C -- answer --> G{Guards pass?<br/>cited IDs were retrieved this turn,<br/>no safety claim without a source}
     H --> G
-    G -- yes --> I([Send answer])
-    G -- no --> J[Retry once with the error,<br/>else say I don't know]
-    J --> I
+    G -- yes --> I([User sees the answer<br/>with its citations])
+    G -- no --> J[Retry once with the errors]
+    J --> G2{Guards pass now?}
+    G2 -- yes --> I
+    G2 -- no --> DK([User sees: I don't know,<br/>no reliable source])
 ```
+
+#### When evidence is missing or conflicting, or a check fails
+
+| What happens | What the agent does | What the user sees |
+|---|---|---|
+| The question is about the user's pet being ill or eating something toxic | Code catches it before the SLM; no tools | "This sounds like it could be a health emergency... Please contact your vet or an emergency animal clinic right away." |
+| Another animal, adoption, a wild animal in the photo | Fixed reply, no guessing | "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names." |
+| No chunk answers the question (missing evidence) | Searches once more with a rewritten query, at most 2 searches | "I don't know", and that the breed profiles do not cover it. Never a guessed number, price or place |
+| An answer cites a chunk that was not retrieved, or calls something safe without a source | One retry with the errors | The corrected answer, or "Sorry, I don't know. I couldn't find a reliable source for that." |
+| Retrieved chunks disagree (e.g. Wikipedia and TheDogAPI give different weights) | Answers only from the chunks and cites each one; the system prompt rule to give both values with both citations is added at the code freeze (#23) | Both values, each with its source |
+| The breed classifier is not sure | Fixed reply from the confidence thresholds, no breed named as fact | "I'm not sure: it could be a X or a Y. Could you send a clearer photo?" or a request for a clearer photo |
+| The vision model cannot describe the photo | `describe_pet` returns species null; the agent asks instead of guessing (#47) | A question about the pet's species, colour and size |
+| No breed meets all the questionnaire needs | `recommend_breeds` returns none with a reason | Which needs clash, and a question about which one could be relaxed |
+| Two invalid tool calls, or a tool error twice | Error sent back once, then stop and log | "Sorry, something went wrong on my side. Could you rephrase that or try again?" |
+| LM Studio is not running | The chat app catches the error | "I cannot reach LM Studio. Please start LM Studio, load the agent model and turn on its local server..." |
+| The local data is older than the manifest | MCP server logs a MISMATCH warning at start | Answers still work; the warning names the data zip to get |
 
 - The limits stop the SLM from looping on the same tool and keep response time predictable.
 - If the SLM writes an invalid tool call (wrong JSON or a missing argument), the error is sent back to it once; a second failure ends the turn with a short apology and is logged.
