@@ -41,7 +41,7 @@ from openai import AsyncOpenAI
 import config
 from agent.guards import (OUT_OF_SCOPE_REPLY, VET_REPLY, citation_check, mentions_dogs, out_of_scope_check,
                           safety_claim_check, unbacked_safety_claims, unretrieved_ids, vet_check)
-from agent.state import QUESTIONNAIRE_FIELDS, ConversationState, extract_answers
+from agent.state import QUESTIONNAIRE_FIELDS, ConversationState, extract_answers, extract_chosen_breed
 from shared.mcp_client import project_env, server_params
 from shared.schemas import ToolCallLog
 
@@ -174,9 +174,23 @@ class AgentLoop:
         self.image_ids: set[str] = set()           # photos the user actually sent in this conversation
         self.trace: list[ToolCallLog] = []         # every tool call of the conversation
         self.turn = 0
+        self.turn_results: list[tuple[str, dict[str, Any]]] = []   # (tool, result) of the current turn, for the UI
         self.session_id = session_id or uuid.uuid4().hex
         self.last_reply_kind: str | None = None
         self._prompt_template = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8")
+
+    def reset(self) -> None:
+        """Start a new conversation on the same MCP connection ("Start over" in the UI).
+        State, history, photos and trace are cleared; the tool-call log continues in a new file."""
+        self.state = ConversationState()
+        self.messages = []
+        self._turn_start = 0
+        self.image_ids = set()
+        self.trace = []
+        self.turn = 0
+        self.turn_results = []
+        self.session_id = uuid.uuid4().hex
+        self.last_reply_kind = None
 
     # --- MCP connection ---------------------------------------------------------------------
     async def connect(self) -> None:
@@ -215,6 +229,7 @@ class AgentLoop:
     async def run_turn(self, user_message: str, image_id: str | None = None) -> str:
         """Single conversation turn. Returns the agent's reply."""
         self.turn += 1
+        self.turn_results = []
         content = user_message if image_id is None else f"{user_message}\n[image_id: {image_id}]"
         if image_id is not None:
             self.image_ids.add(image_id)
@@ -234,6 +249,9 @@ class AgentLoop:
         answers = extract_answers(user_message)       # "I live in a flat" -> the home question is skipped
         if answers:
             self.state.questionnaire.update(answers)
+        chosen = extract_chosen_breed(user_message, self.state.offered_breeds())
+        if chosen:                                    # "I'll take the Cavalier" -> names and facts use it
+            self.state.chosen_breed = chosen
 
         await self.connect()
         budget = TurnBudget()
@@ -336,6 +354,7 @@ class AgentLoop:
 
         data = result.structuredContent or {}
         self._update_state(name, args, data)
+        self.turn_results.append((name, data))
         ids = _result_ids(name, data)
         if name == "search_knowledge":
             budget.retrieved_ids.update(ids)
@@ -386,9 +405,10 @@ class AgentLoop:
             self.state.pet_description = data["description"]
         elif name == "recommend_breeds":
             self.state.questionnaire = dict(args)        # the arguments are the questionnaire answers
+            self.state.recommended_breeds = [item["breed"] for item in data.get("top3", [])]
         elif name == "suggest_names" and args.get("exclude_names"):
             self.state.rejected_names = _merge(self.state.rejected_names, args["exclude_names"])
-        # chosen_breed comes from the user, not from a tool: set it from the UI / a later issue.
+        # chosen_breed is set in run_turn from the user's words (extract_chosen_breed), not by a tool.
 
 
 def low_confidence_reply(data: dict[str, Any]) -> tuple[str, str] | None:

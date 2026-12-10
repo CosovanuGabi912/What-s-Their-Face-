@@ -5,9 +5,11 @@ from __future__ import annotations
 import base64
 import io
 import json
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
+import anyio
 import httpx
 import openai
 import pytest
@@ -223,5 +225,35 @@ def test_missing_photo_raises(monkeypatch):
 def test_server_uses_the_real_tool_and_passes_the_contract(monkeypatch):
     monkeypatch.setattr(config, "STUB_TOOLS", set())
     use(monkeypatch)
-    result = server.describe_pet("test_husky.jpg")
+    result = anyio.run(server.describe_pet, "test_husky.jpg")
     assert isinstance(result, DescribePetOutput) and result.main_colour == "white"
+
+
+def test_a_slow_vision_model_does_not_block_the_server(monkeypatch):
+    """Review on #41: the vision request runs in a worker thread, so other requests are still served."""
+    monkeypatch.setattr(config, "STUB_TOOLS", set())
+    fake = use(monkeypatch)
+    answer = fake.chat.completions.create
+
+    def slow(**request):
+        time.sleep(0.5)
+        return answer(**request)
+    fake.chat.completions.create = slow
+    ticks = []
+
+    async def other_requests():
+        for _ in range(100):
+            await anyio.sleep(0.01)
+            ticks.append(1)
+
+    async def both():
+        async with anyio.create_task_group() as group:
+            group.start_soon(other_requests)
+            result = await server.describe_pet("test_husky.jpg")
+            served_meanwhile = len(ticks)   # counted when describe_pet returns, not after the group ends
+            group.cancel_scope.cancel()
+        return result, served_meanwhile
+
+    result, served_meanwhile = anyio.run(both)
+    assert result.main_colour == "white"
+    assert served_meanwhile >= 10   # a call on the event loop would let none through during the 0.5 s
