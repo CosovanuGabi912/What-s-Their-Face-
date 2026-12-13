@@ -58,7 +58,7 @@ NAMES_SHOWN = 5
 
 # Experiment 5: LM Studio identifiers of the vision models
 VISION_MODELS = {"qwen25_vl_3b": config.VISION_MODEL_ID,
-                 "smolvlm": os.getenv("SMOLVLM_MODEL", "smolvlm-500m-instruct")}
+                 "smolvlm": os.getenv("SMOLVLM_MODEL", "smolvlm2-2.2b-instruct")}
 HEURISTIC = "classifier_heuristic"
 DESCRIPTION_VARIANTS = (*VISION_MODELS, HEURISTIC)
 SYSTEM_VERSIONS = {"qwen25_vl_3b": "v_qwen25vl", "smolvlm": "v_smolvlm", HEURISTIC: "v_heuristic"}

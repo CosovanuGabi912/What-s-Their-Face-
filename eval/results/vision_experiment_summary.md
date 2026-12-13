@@ -62,16 +62,18 @@ What this shows:
 
 ## Experiment 5: pet descriptions
 
-Variants: Qwen2.5-VL-3B (Q4_K_M), SmolVLM-500M (Q8_0), and classifier + colour heuristic (`identify_breed` + `utils/colour_heuristic.py` + AKC weight, no vision model). Each describes the 50 golden Part E photos; `suggest_names` turns the description into 5 names, saved in `eval/name_outputs_<variant>.jsonl` for the blind rating of #22. The rating column is empty until #22.
+Variants: Qwen2.5-VL-3B (Q4_K_M), SmolVLM2-2.2B (Q4_K_M), and classifier + colour heuristic (`identify_breed` + `utils/colour_heuristic.py` + AKC weight, no vision model). Each describes the 50 golden Part E photos; `suggest_names` turns the description into 5 names, saved in `eval/name_outputs_<variant>.jsonl` for the blind rating of #22. The rating column is empty until #22.
 
 | Variant | Average name rating (#22) | Median seconds | Average seconds | Fallback | Says dog | Items with names | Different names | Real name in top 5 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | qwen25_vl_3b | - | 0.73 | 0.80 | 0.0% | 98.0% | 100.0% | 128 | 2.0% |
-| smolvlm | - | 0.52 | 0.51 | 100.0% | 0.0% | 0.0% | 0 | 0.0% |
+| smolvlm | - | 1.65 | 2.08 | 0.0% | 100.0% | 100.0% | 113 | 2.0% |
 | classifier_heuristic | - | 0.06 | 0.06 | 0.0% | 100.0% | 100.0% | 54 | 0.0% |
 
-- **Qwen2.5-VL-3B** always gave valid JSON and is the only one that describes the dog in words. 0.7 s per photo on an RTX 5050 Laptop GPU. It called 1 of the 50 dogs a cat.
-- **SmolVLM-500M is not usable with this prompt:** it copies the template text ("one sentence max 20 words") or answers with a few words, so 50 of 50 replies became the fallback and no names could be suggested. `parse_description` now rejects that copied text, so a weak model cannot pass it off as a description. The larger SmolVLM-Instruct (2.2B) was not tested.
+- **Qwen2.5-VL-3B** always gave valid JSON and gave the most varied descriptions (50 different ones for 50 photos). 0.7 s per photo on an RTX 5050 Laptop GPU. It called 1 of the 50 dogs a cat.
+- **SmolVLM2-2.2B** also gave a usable answer for all 50 photos and called every one a dog. Its descriptions are shorter and repeat more (45 different ones for 50 photos, e.g. "a small tan dog"), and it suggested 113 different names against Qwen's 128.
+- **The times of SmolVLM2 cannot be compared with the other two:** it ran on an Apple M2 laptop with 8 GB of memory, the others on the RTX 5050 Laptop GPU. Run all three on the same machine before drawing a conclusion about speed.
+- **The smaller SmolVLM-500M (Q8_0) is not usable with this prompt.** It was tried first: it copies the template text ("one sentence max 20 words") or answers with a few words, so 50 of 50 replies became the fallback and no names could be suggested. `parse_description` now rejects that copied text, so a weak model cannot pass it off as a description.
 - **The heuristic** is 10 times faster and never fails, but it only knows the breed and one colour; its 54 different names for 50 dogs come from very similar descriptions. It stays the fallback plan (milestone2: "use the colour heuristic instead of the VLM").
 - The classifier heuristic names the breed only when `identify_breed` is confident.
 
