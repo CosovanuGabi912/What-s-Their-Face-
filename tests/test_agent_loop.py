@@ -12,10 +12,11 @@ from mcp.types import Tool
 
 from agent import loop as loop_module
 from agent.guards import OUT_OF_SCOPE_REPLY, VET_REPLY, vet_check
-from agent.loop import (DONT_KNOW_REPLY, RETRY_PHOTO_REPLY, AgentLoop, reply_kind, strip_think,
-                        to_openai_tool)
+from agent.loop import (ASK_PET_DETAILS_REPLY, DONT_KNOW_REPLY, RETRY_PHOTO_REPLY, STILL_UNKNOWN_PET_MESSAGE,
+                        AgentLoop, reply_kind, strip_think, to_openai_tool)
 from agent.state import extract_answers
-from shared.schemas import ToolCallLog
+from mcp_server.tools import breed_id, stubs
+from shared.schemas import DescribePetOutput, ToolCallLog
 from shared.schemas import TOOL_SCHEMAS
 from tests.agent_fakes import FakeLLM, make_agent, reply, tool_call, tool_messages
 
@@ -245,6 +246,116 @@ async def test_confident_identification_lets_the_slm_answer():
     agent, _ = make_agent(llm)
     assert await agent.run_turn("Breed?", image_id="dog.jpg") == "A German Shepherd Dog."
     assert agent.last_reply_kind == "answer"
+
+
+# --- describe_pet fallback (issue #47): code asks the user, the SLM never guesses the species ---------
+@pytest.fixture
+def describe_pet_fails(monkeypatch):
+    monkeypatch.setattr(stubs, "describe_pet", lambda image_id: breed_id.FALLBACK_DESCRIPTION)
+
+
+@pytest.mark.asyncio
+async def test_describe_pet_fallback_is_not_stored_in_the_state(describe_pet_fails):
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})]), reply("Hello again."))
+    agent, _ = make_agent(llm)
+    agent.state.pet_description = "A large brown dog."   # from an earlier photo
+
+    await agent.run_turn("Suggest a name", image_id="pet.jpg")
+    assert agent.state.pet_description is None
+    await agent.run_turn("Hi")
+    assert "pet_description" not in llm.requests[-1]["messages"][0]["content"]
+
+
+@pytest.mark.asyncio
+async def test_describe_pet_fallback_asks_the_user_and_drops_a_guessed_suggest_names(describe_pet_fails):
+    guess = {"species": "dog", "colour": None, "description": "a dog"}
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"}),
+                               tool_call("suggest_names", guess, "c2")]),
+                  default=lambda: pytest.fail("the SLM must not be called after the describe_pet fallback"))
+    agent, session = make_agent(llm)
+
+    assert await agent.run_turn("Suggest a name", image_id="pet.jpg") == ASK_PET_DETAILS_REPLY
+    assert agent.last_reply_kind == reply_kind(ASK_PET_DETAILS_REPLY) == "low_confidence"
+    assert [name for name, _ in session.calls] == ["describe_pet"]
+
+
+@pytest.mark.asyncio
+async def test_the_answer_after_the_fallback_reaches_the_slm_even_for_a_cat(describe_pet_fails):
+    args = {"species": "cat", "colour": "gray", "description": "A small grey cat"}
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})]),
+                  reply(calls=[tool_call("suggest_names", args)]), reply("Luna, Misty, Smokey."))
+    agent, session = make_agent(llm)
+    await agent.run_turn("Suggest a name", image_id="pet.jpg")
+
+    assert await agent.run_turn("She is a small grey cat") == "Luna, Misty, Smokey."
+    assert session.calls[-1] == ("suggest_names", args)
+    assert await agent.run_turn("How long do cats sleep?") == OUT_OF_SCOPE_REPLY   # names given: guard is back
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("first,second", [("It's a cat", "A small grey cat"), ("grey and small", "a cat")])
+async def test_the_answer_after_the_fallback_can_take_two_messages(describe_pet_fails, first, second):
+    args = {"species": "cat", "colour": "gray", "description": "A small grey cat"}
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})]), reply("And the rest?"),
+                  reply(calls=[tool_call("suggest_names", args)]), reply("Luna, Misty, Smokey."))
+    agent, session = make_agent(llm)
+    await agent.run_turn("Suggest a name", image_id="pet.jpg")
+
+    assert await agent.run_turn(first) == "And the rest?"
+    assert await agent.run_turn(second) == "Luna, Misty, Smokey."
+    assert session.calls[-1] == ("suggest_names", args)
+
+
+@pytest.mark.asyncio
+async def test_the_answer_can_be_sent_again_after_an_slm_error(describe_pet_fails, monkeypatch):
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})]), reply("Luna."))
+    agent, _ = make_agent(llm)
+    await agent.run_turn("Suggest a name", image_id="pet.jpg")
+
+    async def down(**kwargs):
+        raise ConnectionError("LM Studio is down")
+    with monkeypatch.context() as patch:
+        patch.setattr(llm.chat.completions, "create", down)
+        with pytest.raises(ConnectionError):
+            await agent.run_turn("A small grey cat")
+    assert await agent.run_turn("A small grey cat") == "Luna."
+
+
+@pytest.mark.asyncio
+async def test_another_tool_ends_the_wait_for_the_pet_details(describe_pet_fails):
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})]),
+                  reply(calls=[tool_call("recommend_breeds", {
+                      "home": "flat", "hours_alone": 4, "daily_walks_min": 30, "kids_at_home": False,
+                      "has_allergies": False, "experience": "none"})]), reply("Three breeds."))
+    agent, _ = make_agent(llm)
+    await agent.run_turn("Suggest a name", image_id="pet.jpg")
+    await agent.run_turn("Never mind, what would suit me?")
+    assert await agent.run_turn("How long do cats sleep?") == OUT_OF_SCOPE_REPLY
+
+
+@pytest.mark.asyncio
+async def test_describing_the_same_photo_again_does_not_repeat_the_question(describe_pet_fails):
+    again = reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})])
+    llm = FakeLLM(again, again, reply("Luna, Misty, Smokey."), again)
+    agent, _ = make_agent(llm)
+    await agent.run_turn("Suggest a name", image_id="pet.jpg")
+
+    assert await agent.run_turn("A small grey cat") == "Luna, Misty, Smokey."
+    assert tool_messages(llm)[0]["content"] == STILL_UNKNOWN_PET_MESSAGE
+    assert agent.state.pet_description is None and agent.state.asked_pet_details
+
+    llm.script[0] = reply(calls=[tool_call("describe_pet", {"image_id": "other.jpg"})])   # a new photo: ask
+    assert await agent.run_turn("And this one?", image_id="other.jpg") == ASK_PET_DETAILS_REPLY
+
+
+@pytest.mark.asyncio
+async def test_unknown_colour_and_size_are_not_the_fallback(monkeypatch):
+    described = DescribePetOutput(species="cat", main_colour=None, size=None, description="A spotted cat.")
+    monkeypatch.setattr(stubs, "describe_pet", lambda image_id: described)
+    llm = FakeLLM(reply(calls=[tool_call("describe_pet", {"image_id": "pet.jpg"})]), reply("A spotted cat."))
+    agent, _ = make_agent(llm)
+    assert await agent.run_turn("Describe it", image_id="pet.jpg") == "A spotted cat."
+    assert agent.state.pet_description == "A spotted cat."
 
 
 @pytest.mark.asyncio

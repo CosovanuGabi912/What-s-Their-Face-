@@ -41,3 +41,9 @@ def test_wild_canids_have_no_akc_data_and_no_fuzzy_matches(name):
     assert result.status == "no_akc_data"
     assert result.closest_matches == [] and result.traits is None
     assert name in result.message
+
+
+def test_a_weight_of_zero_in_the_csv_is_unknown():
+    traits = get_breed_traits("Cane Corso").traits   # min_weight and max_weight are 0.0 (issue #47)
+    assert traits.weight_kg_min is None and traits.weight_kg_max is None
+    assert traits.height_cm_min == pytest.approx(59.69)
