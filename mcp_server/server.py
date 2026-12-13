@@ -123,11 +123,13 @@ def recommend_breeds(
 
 
 @mcp.tool()
-def describe_pet(image_id: ImageId) -> DescribePetOutput:
+async def describe_pet(image_id: ImageId) -> DescribePetOutput:
     """Describe the pet in an uploaded photo: species, main colour, size and one short sentence.
     Use before suggest_names.
     Example: describe_pet(image_id="abc123.jpg")"""
-    return _validated(DescribePetOutput, _impl(breed_id, "describe_pet")(image_id))
+    impl = _impl(breed_id, "describe_pet")
+    # In a worker thread: the vision request (up to VISION_TIMEOUT_SECONDS) would otherwise block the event loop
+    return _validated(DescribePetOutput, await anyio.to_thread.run_sync(impl, image_id))
 
 
 @mcp.tool()
