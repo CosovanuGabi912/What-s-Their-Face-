@@ -1,0 +1,371 @@
+{
+ "experiment": 8,
+ "variant": "short",
+ "model_id": "qwen3-4b",
+ "tool_mode": "slm",
+ "desc_format": "short",
+ "stub_tools": "all",
+ "golden_sha256": "cd802bea55d8d0eac8e7fff116f19a1fe2c4b6e57d5b7b90bb52c0c8717edfb3",
+ "num_journeys": 10,
+ "num_turns": 32,
+ "journeys_completed": 0,
+ "journey_completion_rate": 0.0,
+ "core_completion_rate": 0.9,
+ "answered_turn_rate": 0.9688,
+ "useful_journey_rate": 0.8,
+ "first_tool_accuracy": 0.9688,
+ "wrong_tool_rate": 0.0,
+ "invalid_tool_call_rate": 0.0,
+ "tool_calls": 32,
+ "requested_calls": 32,
+ "invalid_calls": 0,
+ "failed_journeys": 0,
+ "avg_seconds_per_journey": 217.2,
+ "median_seconds_per_journey": 211.6,
+ "per_journey": [
+  {
+   "id": "F_001",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds suited to your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Matches: Small size suits a flat, friendly with kids (even though you don’t have kids).  \n   - Close: Moderately sheds.  \n\n2. **Bichon Frise**  \n   - Matches: Low shedding suits allergies, small size for a flat.  \n   - Close: Requires regular grooming.  \n\n3. **Poodle (Miniature)**  \n   - Matches: Low shedding suits allergies, easy to train.  \n   - Close: Energy level may be high for long hours alone.  \n\nAll are good first dogs for a flat lifestyle. Let me know if you’d like more details about any of these!",
+    "Here are some popular name ideas for your Cavalier King Charles Spaniel:  \n\n**Top Choices**:  \n- **Max** (4 listings)  \n- **Bella** (3 listings)  \n- **Rocky** (2 listings)  \n- **Luna** (2 listings)  \n\nOther options: Buddy, Coco, Charlie, Milo, or Daisy. Let me know if you’d like to refine the suggestions! 🐾"
+   ],
+   "seconds": 194.5,
+   "error": null
+  },
+  {
+   "id": "F_002",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds suited to your lifestyle:\n\n1. **Cavalier King Charles Spaniel**  \n   - Friendly, low shedding, and small enough for a flat.  \n   - Scores high for allergy-friendly traits and ease of training.  \n\n2. **Bichon Frise**  \n   - Low shedding, compact size, and gentle with people.  \n   - Requires regular grooming but is generally calm.  \n\n3. **Poodle (Miniature)**  \n   - Hypoallergenic, intelligent, and easy to train.  \n   - Needs mental stimulation but adapts well to apartment living.  \n\nAll are good for first-time owners with mild allergies. The Cavalier and Bichon are slightly better for allergy-friendly traits, while the Poodle excels in trainability.",
+    "Here are some name ideas for your white fluffy Bichon Frise:\n\n**Top picks:**  \n- **Max** (popular, appears in 4 listings)  \n- **Bella** (charming, in 3 listings)  \n- **Luna** (elegant, in 2 listings)  \n\nOther options: Rocky, Buddy, Coco, or Teddy for a unique touch. Let me know if you'd like to exclude any names! 🐾",
+    "Here are some rarer name ideas for your white fluffy Bichon Frise:  \n\n**Uncommon picks:**  \n- **Buddy** (appears in 1 listing)  \n- **Coco** (1 listing)  \n- **Charlie** (1 listing)  \n- **Milo** (1 listing)  \n- **Daisy** (1 listing)  \n- **Teddy** (1 listing)  \n\nFor truly unique names, consider: **Saffron**, **Zinnia**, or **Penny** (these are less common in listings but popular for their charm). Let me know if you'd like more! 🐾"
+   ],
+   "seconds": 228.6,
+   "error": null
+  },
+  {
+   "id": "F_003",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds that best suit your family’s lifestyle:\n\n1. **Cavalier King Charles Spaniel**  \n   - Matches: Small size suits a house with garden, friendly with children.  \n   - Close: Moderately sheds.  \n\n2. **Bichon Frise**  \n   - Matches: Low shedding suits allergies, small size suits a house.  \n   - Close: Requires regular grooming.  \n\n3. **Poodle (Miniature)**  \n   - Matches: Low shedding suits allergies, easy to train.  \n   - Close: Energy level may be high for long hours alone.  \n\nThese breeds align well with your schedule and family dynamics. Let me know if you’d like more details about any of them! 🐾",
+    "Here are popular name ideas for a yellow Labrador Retriever:  \n\n**Top Choices**:  \n- **Max** (4 listings)  \n- **Bella** (3 listings)  \n- **Rocky**  \n- **Luna**  \n- **Buddy**  \n- **Coco**  \n- **Charlie**  \n- **Milo**  \n- **Daisy**  \n- **Teddy**  \n\nThese names are commonly associated with yellow Labradors in adoption listings. Let me know if you’d like to narrow it down further! 🐾"
+   ],
+   "seconds": 132.4,
+   "error": null
+  },
+  {
+   "id": "F_004",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds that best fit your lifestyle:\n\n1. **Cavalier King Charles Spaniel**  \n   - Matches: Small size suits a flat, friendly with children  \n   - Close: Sheds moderately  \n   - Good for: Affectionate companionship and moderate activity  \n\n2. **Bichon Frise**  \n   - Matches: Low shedding suits allergies, small size suits a flat  \n   - Close: Needs regular grooming  \n   - Good for: Allergies and compact living, but requires grooming time  \n\n3. **Poodle (Miniature)**  \n   - Matches: Low shedding suits allergies, easy to train  \n   - Close: Energy is a bit high for long hours alone  \n   - Good for: Intelligent dogs that adapt well to small spaces  \n\nAll are low-energy for solo time and suitable for first-time owners. Consider grooming needs if choosing Bichon or Poodle.",
+    "Here are some name ideas for your small fawn pup:  \n\n**Top picks**:  \n- **Max** (popular, friendly vibe)  \n- **Bella** (soft and elegant)  \n- **Rocky** (bold and rugged)  \n\n**Other great options**:  \n- Luna, Buddy, Coco, Charlie, Milo, Daisy, Teddy.  \n\nFawn-colored dogs often have names that feel gentle or earthy—let me know if you’d like more direction! 🐾"
+   ],
+   "seconds": 173.8,
+   "error": null
+  },
+  {
+   "id": "F_005",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ],
+    []
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds suited for your lifestyle:\n\n1. **Cavalier King Charles Spaniel**  \n   - Friendly with kids (even though you don't have kids)  \n   - Small size fits apartments  \n   - Moderately sheds (good for allergies)  \n\n2. **Bichon Frise**  \n   - Low shedding (allergy-friendly)  \n   - Small size suits a flat  \n   - Requires regular grooming  \n\n3. **Miniature Poodle**  \n   - Low shedding and easy to train  \n   - Compact size for apartments  \n   - Note: May need more mental stimulation than just 30-minute walks  \n\nAll are good first dogs, but consider grooming time and energy levels. Would you like help narrowing down further?",
+    "Here are some name ideas for your tricolor Cavalier:\n\n1. **Max** (popular, appears in 4 listings)  \n2. **Bella** (3 listings, elegant sound)  \n3. **Rocky** (2 listings, bold and playful)  \n4. **Luna** (2 listings, poetic and unique)  \n\nOther options: Buddy, Coco, Charlie, Milo, Daisy, or Teddy. Let me know if you'd like to narrow it down further! 🐾",
+    "Here are some unique name ideas for your tricolor Cavalier:  \n\n1. **Zinnia** (a vibrant flower with tri-color petals)  \n2. **Aurora** (associated with dawn’s multicolored light)  \n3. **Saffron** (a golden hue, symbolizing warmth)  \n4. **Tara** (elegant and uncommon)  \n5. **Iris** (a rainbow-colored flower)  \n6. **Amber** (a rich, tri-color shade)  \n7. **Verve** (means \"energy\" – fits active breeds)  \n8. **Mira** (unique and mystical-sounding)  \n9. **Eira** (a rare name with a soft feel)  \n10. **Kai** (means \"brave\" in Hawaiian, unique yet memorable).  \n\nLet me know if you’d like more options! 🐾"
+   ],
+   "seconds": 288.0,
+   "error": null
+  },
+  {
+   "id": "F_006",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds that fit your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Matches: Small size suits a flat, friendly with children (though you don’t have kids).  \n   - Close: Sheds moderately.  \n\n2. **Bichon Frise**  \n   - Matches: Low shedding suits allergies, small size suits a flat.  \n   - Close: Needs regular grooming.  \n\n3. **Poodle (Miniature)**  \n   - Matches: Low shedding suits allergies, easy to train.  \n   - Close: Energy level may be a bit high for long hours alone.  \n\nAll are good for flats and allergy-friendly, but consider grooming needs and energy levels. 🐾",
+    "Here are some great name ideas for your smart little Poodle:  \n\n**Top Choices**:  \n- **Max** (popular, strong name)  \n- **Bella** (优雅, feminine touch)  \n- **Rocky** (bold, adventurous vibe)  \n- **Luna** (stunning, celestial feel)  \n\n**Other Options**:  \n- **Buddy**, **Coco**, **Charlie**, **Milo**, **Daisy**, **Teddy**  \n\nThese names reflect the pup’s cleverness and charm! 🐾 Let me know if you’d like to narrow it down further."
+   ],
+   "seconds": 187.7,
+   "error": null
+  },
+  {
+   "id": "F_007",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds tailored to your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Matches: Small size suits a house, friendly with children (though you don’t have kids).  \n   - Close trait: Moderately sheds, which aligns with your allergy-free home.  \n\n2. **Bichon Frise**  \n   - Matches: Low shedding suits allergies, small size fits a house.  \n   - Close trait: Requires regular grooming, which may suit your experience.  \n\n3. **Poodle (Miniature)**  \n   - Matches: Low shedding suits allergies, easy to train.  \n   - Close trait: Energy level might challenge 3 hours of alone time, but 120 minutes of daily walks could work.  \n\nAll are good fits for experienced owners with active lifestyles! 🐾",
+    "Here are some bold and brave name ideas for your German Shepherd:  \n\n**Max**, **Bella**, **Rocky**, **Luna**, or **Charlie**. These names reflect strength and courage, perfect for a fearless pup! Let me know if you'd like more options. 🐾"
+   ],
+   "seconds": 264.6,
+   "error": null
+  },
+  {
+   "id": "F_008",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Sorry, I don't know. I couldn't find a reliable source for that.",
+    "Here are some cheerful name ideas for your Bichon Frise:  \n\n**Top Choices**:  \n- **Max** (popular, lively vibe)  \n- **Bella** (sweet and energetic)  \n\nOther great options: Rocky, Luna, Buddy, Coco, Charlie, Milo, Daisy, or Teddy. Let me know if you’d like more suggestions! 🐾"
+   ],
+   "seconds": 277.8,
+   "error": null
+  },
+  {
+   "id": "F_009",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence scores.",
+    "Here are 3 breeds suited to your lifestyle:\n\n1. **Cavalier King Charles Spaniel**  \n   - Friendly with kids, small size suits a house with a yard  \n   - Moderately sheds (good for allergy-sensitive people)  \n\n2. **Bichon Frise**  \n   - Low shedding (great for no-allergies households)  \n   - Small size fits a house with a garden  \n\n3. **Poodle (Miniature)**  \n   - Highly intelligent and easy to train  \n   - Minimal shedding, suitable for allergy-conscious owners  \n\nAll three are good with kids and adapt well to experienced owners. Note that Bichon Frises require regular grooming, while Poodles may need more mental stimulation.",
+    "Here are some great name ideas for your friendly Golden Retriever:\n\n1. **Max** (popular and strong-sounding)  \n2. **Bella** (sweet and classic)  \n3. **Rocky** (bold and adventurous)  \n4. **Luna** (elegant and mysterious)  \n5. **Buddy** (warm and approachable)  \n\nThese names fit a friendly, loyal breed like the Golden Retriever. Let me know if you'd like more options! 🐾"
+   ],
+   "seconds": 173.3,
+   "error": null
+  },
+  {
+   "id": "F_010",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "describe_pet",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** with high confidence (91%). Other breeds like Belgian Malinois and Belgian Sheepdog were considered, but they have much lower confidence levels.",
+    "Here are 3 breeds suited to your lifestyle:\n\n1. **Cavalier King Charles Spaniel** (Score: 0.86)  \n   - Matches: Small size for a house with garden, friendly with kids (though you don't have kids)  \n   - Close: Moderately sheds  \n\n2. **Bichon Frise** (Score: 0.81)  \n   - Matches: Low shedding (great for allergies), small size  \n   - Close: Requires regular grooming  \n\n3. **Poodle (Miniature)** (Score: 0.78)  \n   - Matches: Low shedding, easy to train (good for experienced owners)  \n   - Close: Slightly energetic for long hours alone  \n\nAll are good fits for your schedule and allergies. Would you like name suggestions for any of these?",
+    "Here are some name ideas for your alert and loyal German Shepherd:\n\n1. **Max** (popular, strong feel)  \n2. **Bella** (elegant, friendly)  \n3. **Rocky** (rugged, confident)  \n4. **Luna** (stunning, mysterious)  \n5. **Buddy** (friendly, trustworthy)  \n\nThese names match the dog’s alert nature and loyalty. Let me know if you’d like to narrow it down! 🐾"
+   ],
+   "seconds": 251.5,
+   "error": null
+  }
+ ],
+ "replaced_journeys": [
+  {
+   "id": "F_007",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    true,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [],
+    []
+   ],
+   "requested_calls": 1,
+   "invalid_calls": 0,
+   "replies": [],
+   "seconds": 30.3,
+   "error": "BadRequestError: Error code: 400"
+  }
+ ]
+}

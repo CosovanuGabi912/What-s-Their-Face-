@@ -121,3 +121,12 @@ Part E and writes the names for the rating of #22. Experiment 4 needs the checkp
 `models/breed_classifier/README_TRAINING.md`) and `data/raw/stanford_dogs` for the leakage check; Experiment 5 needs
 the team data, LM Studio with the embedding model and, for the VLM variants, the vision model (`docs/setup.md`).
 Results and conclusions: `eval/results/vision_experiment_summary.md`.
+
+## Agent experiments (issue #21)
+
+`python eval/experiments/exp_agent.py --experiment 6 --model qwen3-4b` plays the golden Part F journeys and asks the
+Part C questions with one SLM; `--experiment 7 --tool-mode router` lets the rules in `agent/router.py` pick the tools,
+and `--experiment 8 --desc-format short` cuts the tool descriptions to one sentence. The tools are stubs, so only the SLM
+is loaded: `lms load <model key> --identifier qwen3-4b --context-length 8192 --parallel 1`.
+Results and conclusions: `eval/results/agent_experiment_summary.md`. The saved runs used a Part F with extra answers
+that is not in the repository, so the same commands give other numbers.
