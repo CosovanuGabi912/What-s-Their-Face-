@@ -82,6 +82,7 @@ def test_candidate_pool_only_has_dog_breeds_with_the_filter_fields():
     assert not names & {"Dingo", "Dhole", "African Wild Dog", "Eskimo Dog"}
     assert all(None not in (t.energy, t.shedding, t.weight_kg_max) for t in pool)
     assert "Bedlington Terrier" not in names        # no AKC shedding score -> cannot be checked
+    assert "Cane Corso" not in names                # weight 0.0 in the CSV, i.e. unknown (issue #47)
 
 
 def test_candidate_pool_drops_breeds_without_knowledge_chunks(monkeypatch):

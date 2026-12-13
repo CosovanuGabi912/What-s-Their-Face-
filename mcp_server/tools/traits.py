@@ -73,6 +73,12 @@ def _float(value) -> float | None:
     return None if math.isnan(number) else number
 
 
+def _measure(value) -> float | None:
+    """A height or weight. The CSV stores an unknown one as 0.0 (Cane Corso's weight), so 0 -> None."""
+    number = _float(value)
+    return number if number and number > 0 else None
+
+
 def _score(value) -> int | None:
     """AKC 0.2-1.0 -> 1-5. Empty cell -> None."""
     number = _float(value)
@@ -87,7 +93,7 @@ def _traits(display: str, akc_name: str) -> BreedTraits | None:
     return BreedTraits(
         breed=display,
         **{field: _score(row.get(col)) for field, col in _SCORE_COLUMNS.items()},
-        **{field: _float(row.get(col)) for field, col in _RANGE_COLUMNS.items()},
+        **{field: _measure(row.get(col)) for field, col in _RANGE_COLUMNS.items()},
     )
 
 

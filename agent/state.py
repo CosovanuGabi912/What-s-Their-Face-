@@ -25,6 +25,8 @@ class ConversationState:
     questionnaire: dict = field(default_factory=dict)
     chosen_breed: str | None = None
     pet_description: str | None = None
+    asked_pet_details: bool = False   # waiting for the species, colour and size (describe_pet fallback)
+    undescribed_photo: str | None = None   # image_id of the photo the user was asked about
     rejected_names: list[str] = field(default_factory=list)
     talked_about_dogs: bool = False   # an earlier user message named a dog or breed (out_of_scope_check)
     recommended_breeds: list[str] = field(default_factory=list)   # top 3 of the last recommend_breeds call

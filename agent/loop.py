@@ -5,7 +5,8 @@ One turn:
     -> questionnaire answers from the message -> state
     -> SLM: answer or call tools?
     -> each tool call: limits checked in code -> run through MCP -> logged -> state updated -> result to SLM
-       (identify_breed with decision "top2"/"retry" or a wild canid ends the turn with a fixed reply)
+       (identify_breed with decision "top2"/"retry" or a wild canid, and describe_pet without a species,
+       end the turn with a fixed reply)
     -> ... until the SLM answers -> citation_check + safety_claim_check (one retry) -> reply
 
 Every reply has a kind (self.last_reply_kind): "vet_referral", "out_of_scope", "i_dont_know",
@@ -66,6 +67,11 @@ RETRY_PHOTO_REPLY = "I can't identify the breed confidently. Could you send a cl
 TOP2_REPLY = "I'm not sure: it could be a {first} or a {second}. Could you send a clearer photo?"
 OUT_OF_SCOPE_WILD = ("This looks like a {breed}, a wild animal, not a pet dog breed, so I can't help with it. "
                      "Send me a photo of a dog and I'll tell you its breed.")
+# describe_pet could not describe the photo (species is None, #47): the user is asked, the SLM never guesses.
+ASK_PET_DETAILS_REPLY = ("I couldn't make out the pet in your photo. Could you tell me if it's a dog or a cat, "
+                         "its main colour, and its size (small, medium or large)?")
+STILL_UNKNOWN_PET_MESSAGE = ("This photo still cannot be described. Do not call describe_pet for it again: use the "
+                             "species, colour and size the user gave, or ask for the species if it is missing.")
 
 # Kinds of reply (self.last_reply_kind); the SLM's own replies are classified by reply_kind().
 _DONT_KNOW_RE = re.compile(
@@ -80,7 +86,8 @@ _VET_RE = re.compile(r"\b(vet|veterinarian|veterinary)\b")
 def reply_kind(text: str) -> str:
     """What kind of reply the user got: the fixed replies by identity, the SLM's own by its wording."""
     fixed = {VET_REPLY: "vet_referral", OUT_OF_SCOPE_REPLY: "out_of_scope", DONT_KNOW_REPLY: "i_dont_know",
-             APOLOGY_REPLY: "apology", RETRY_PHOTO_REPLY: "low_confidence"}
+             APOLOGY_REPLY: "apology", RETRY_PHOTO_REPLY: "low_confidence",
+             ASK_PET_DETAILS_REPLY: "low_confidence"}
     if text in fixed:
         return fixed[text]
     lowered = text.casefold().replace("\u2019", "'")
@@ -240,7 +247,9 @@ class AgentLoop:
         if vet_check(user_message):
             logger.info("turn %d: vet_check fired", self.turn)
             return self._reply(VET_REPLY, "vet_referral")
-        if out_of_scope_check(user_message, dog_context=self.state.about_a_dog()):
+        # After ASK_PET_DETAILS_REPLY, "a small grey cat" is the answer to our question, so it is in scope.
+        in_context = self.state.about_a_dog() or self.state.asked_pet_details
+        if out_of_scope_check(user_message, dog_context=in_context):
             logger.info("turn %d: out_of_scope_check fired", self.turn)
             return self._reply(OUT_OF_SCOPE_REPLY, "out_of_scope")
         if mentions_dogs(user_message):
@@ -353,6 +362,7 @@ class AgentLoop:
             return f"Error from {name}: {text}\nFix the arguments and try again."
 
         data = result.structuredContent or {}
+        already_asked = name == "describe_pet" and args["image_id"] == self.state.undescribed_photo
         self._update_state(name, args, data)
         self.turn_results.append((name, data))
         ids = _result_ids(name, data)
@@ -360,6 +370,11 @@ class AgentLoop:
             budget.retrieved_ids.update(ids)
         if name == "identify_breed":
             budget.forced_reply = low_confidence_reply(data)
+        elif name == "describe_pet" and data["species"] is None:
+            if already_asked:   # do not repeat the question: the user may have answered it already
+                text = STILL_UNKNOWN_PET_MESSAGE
+            else:
+                budget.forced_reply = ASK_PET_DETAILS_REPLY, "low_confidence"
         self._log_tool_call(name, args, ids, duration_ms)
         return text
 
@@ -396,13 +411,18 @@ class AgentLoop:
 
     def _update_state(self, name: str, args: dict[str, Any], data: dict[str, Any]) -> None:
         """Copy what the tools found into the state (only from successful results)."""
+        self.state.asked_pet_details = False   # a tool ran: the question is answered or the topic changed
         if name == "identify_breed":
             top = data["top3"][0]
             confident = data["decision"] == "confident" and data["kind"] == "breed"
             self.state.current_breed = top["breed"] if confident else None   # unsure -> no breed filter
             self.state.breed_confidence = top["confidence"]
         elif name == "describe_pet":
-            self.state.pet_description = data["description"]
+            # species None marks the fallback (DescribePetOutput): its description is an error message, not a pet
+            described = data["species"] is not None
+            self.state.pet_description = data["description"] if described else None
+            self.state.asked_pet_details = not described
+            self.state.undescribed_photo = None if described else args["image_id"]
         elif name == "recommend_breeds":
             self.state.questionnaire = dict(args)        # the arguments are the questionnaire answers
             self.state.recommended_breeds = [item["breed"] for item in data.get("top3", [])]
