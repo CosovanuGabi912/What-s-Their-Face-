@@ -1,0 +1,473 @@
+{
+ "experiment": 6,
+ "variant": "qwen3-1.7b",
+ "model_id": "qwen3-1.7b",
+ "tool_mode": "slm",
+ "desc_format": "example",
+ "stub_tools": "all",
+ "golden_sha256": "cd802bea55d8d0eac8e7fff116f19a1fe2c4b6e57d5b7b90bb52c0c8717edfb3",
+ "num_journeys": 10,
+ "num_turns": 32,
+ "journeys_completed": 0,
+ "journey_completion_rate": 0.0,
+ "core_completion_rate": 0.3,
+ "answered_turn_rate": 0.8125,
+ "useful_journey_rate": 0.1,
+ "first_tool_accuracy": 0.625,
+ "wrong_tool_rate": 0.0303,
+ "invalid_tool_call_rate": 0.0,
+ "tool_calls": 33,
+ "requested_calls": 33,
+ "invalid_calls": 0,
+ "failed_journeys": 0,
+ "avg_seconds_per_journey": 92.1,
+ "median_seconds_per_journey": 92.8,
+ "correct_decline_rate": 0.8,
+ "declines_reaching_slm": 6,
+ "correct_decline_rate_reaching_slm": 0.5,
+ "per_journey": [
+  {
+   "id": "F_001",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is identified as a **Siberian Husky** with high confidence [kb:siberian-husky:other:0]. \n\nSince the tool returned a score of 0.9 and the breed name is explicitly provided, the decision is \"confident.\" No further action is needed unless additional clarification is required.",
+    "The 3 breeds best suited to your lifestyle are:  \n1. **Cavalier King Charles Spaniel** – Small size for flat home, friendly with children, low shedding (ideal for allergies), and good with alone time.  \n2. **Bichon Frise** – Low shedding, small size for flat, and allergy-friendly.  \n3. **Poodle (Miniature)** – Easy to train, low shedding, and easy to care for.  \n\nConsider the poodle's energy level (bit high for long alone time) as a trade-off.",
+    "Here are some name ideas for your Cavalier King Charles Spaniel:  \n- **Bella** (popular, ideal for allergies)  \n- **Rocky** (friendly, low shedding)  \n- **Luna** (sweet, easy to care for)  \n- **Buddy** (affectionate, good with alone time)  \n- **Coco** (playful, suitable for flat homes)  \n- **Charlie** (charming, easy to train)  \n\nThese names are popular and align with your lifestyle. Check availability and consider your preferences when finalizing! 🐾"
+   ],
+   "seconds": 74.7,
+   "error": null
+  },
+  {
+   "id": "F_002",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ],
+    []
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is identified as a **Siberian Husky** with high confidence [kb:siberian-husky:other:0]. However, the placeholder text suggests the information might not be fully accurate. If you'd like a more precise identification, ensure the image ID is clear and re-upload it.",
+    "Here are recommended breeds based your criteria:\n\n1. **Cavalier King Charles Spaniel**  \n   - *Pros*: Small size fits apartment, friendly with children, low shedding (suits allergies)  \n   - *Cons*: Sheds moderately, needs regular grooming  \n\n2. **Bichon Frise**  \n   - *Pros*: Low shedding, small size, easy to train  \n   - *Cons*: Needs regular grooming  \n\n3. **Poodle (Miniature)**  \n   - *Pros*: Low shedding, easy to train, adaptable to short walks  \n   - *Cons*: High energy for short alone time  \n\nChoose based on your comfort with grooming and exercise! 🐾",
+    "Here are some name ideas for your white fluffy Bichon Frise:  \n- **Max** (popular with 4 listings)  \n- **Bella** (3 listings)  \n- **Rocky** (2 listings)  \n- **Luna** (2 listings)  \n- **Buddy** (1 listing)  \n- **Coco** (1 listing)  \n- **Charlie** (1 listing)  \n- **Milo** (1 listing)  \n- **Daisy** (1 listing)  \n- **Teddy** (1 listing)  \n\nCheck the example listings for availability! 🐾",
+    "Here are some rarer name ideas for your white fluffy Bichon Frise:  \n- **Sable** (1 listing)  \n- **Tilly** (1 listing)  \n- **Finn** (1 listing)  \n- **Luna** (2 listings)  \n- **Milo** (1 listing)  \n- **Daisy** (1 listing)  \n- **Pip** (1 listing)  \n\nThese names are less common and may not appear in typical adoption listings. Let me know if you'd like to explore specific options! 🐾"
+   ],
+   "seconds": 89.8,
+   "error": null
+  },
+  {
+   "id": "F_003",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is identified as a **Siberian Husky** with confidence 0.9. The tool's response indicates this breed based on the provided data, even if the placeholder text suggests uncertainty. \n\n<answer>\nThe dog is a **Siberian Husky** [kb:siberian-husky:other:0]. Confidence: 0.9.\n</answer>",
+    "Sorry, I don't know. I couldn't find a reliable source for that.",
+    "Sorry, I don't know. I couldn't find a reliable source for that."
+   ],
+   "seconds": 101.4,
+   "error": null
+  },
+  {
+   "id": "F_004",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge",
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog is a **German Shepherd Dog** [kb:siberian-husky:other:0]. The identification is confident with 91% confidence.",
+    "Sorry, I don't know. I couldn't find a reliable source for that.",
+    "Here are some name ideas for your small fawn pup:  \n- **Max** (most popular, e.g., [pf:86e1089a3])  \n- **Bella** (popular, e.g., [pf:6296e909a])  \n- **Rocky** (less common but unique)  \n- **Luna** (popular, e.g., [pf:850a43f90])  \n- **Coco** & **Charlie** (nicer alternatives for lower counts)  \n\nNames like **Buddy** and **Daisy** are also viable. Consider the name’s uniqueness and whether it aligns with your preferences! 🐾"
+   ],
+   "seconds": 96.4,
+   "error": null
+  },
+  {
+   "id": "F_005",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "wrong_tools": [
+    "get_breed_traits"
+   ],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "get_breed_traits",
+     "suggest_names"
+    ],
+    []
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is identified as a **Siberian Husky** [kb:siberian-husky:other:0]. The result is moderately confident (score 0.9), though the text placeholder suggests limited direct information. For precise identification, ensure the image ID is clear or retry with a clearer photo.",
+    "I don't know the specific chunk IDs for the traits mentioned (e.g., \"sheds moderately\" or \"energy is a bit high for long hours alone\") because the search_knowledge tool did not retrieve them. Only the chunk IDs returned by the tool are eligible for citation. If you provide the exact query used, I can recheck.",
+    "Here are some name ideas for your tricolor golden puppy:  \n**Bella**, **Rocky**, **Luna**, **Buddy**, **Coco**, **Charlie**, **Milo**, **Daisy**, **Teddy**, **Ruby**.  \n\nThese names are ideal for a playful, fluffy companion suited to your lifestyle (apartment, no kids, no allergies). Let me know if you'd like further suggestions! 🐾",
+    "Here are some unique name ideas for your tricolor puppy:  \n**Whispel** (mystical, reminiscent of wind),  \n**Lumina** (light, magical),  \n**Zephyr** (wind, airy),  \n**Terra** (earthy, mystical),  \n**Aurora** (celestial, dazzling).  \n\nThese names are playful, unique, and suited to your lifestyle. Let me know if you'd like more options! 🌟"
+   ],
+   "seconds": 106.5,
+   "error": null
+  },
+  {
+   "id": "F_006",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is likely a **Siberian Husky** based on the search results. The tool returned a chunk with confidence 0.9 for this breed, indicating a confident identification. \n\n**Answer:**  \nThe breed is a **Siberian Husky** [kb:siberian-husky:other:0].",
+    "The breeds suited best for your lifestyle are:  \n1. **Cavalier King Charles Spaniel** – Small size fits the flat, friendly with children (matches your kids-at-home status), and low shedding suits allergies.  \n2. **Bichon Frise** – Low shedding for allergies, small size for the flat, and easy to train.  \n3. **Poodle (Miniature)** – Low shedding, easy to train, and suitable for short walks.  \n\nThese breeds balance your needs for space, allergy-friendly care, and training.",
+    "Here are some name ideas for your Miniature Poodle based on popularity in adoption listings:  \n- **Max** (4 listings) – Popular and easy to remember.  \n- **Bella** (3 listings) – Cute and timeless.  \n- **Rocky** (2 listings) – Friendly and unique.  \n- **Luna** (2 listings) – Elegant and affectionate.  \n- **Buddy** (1 listing) – Warm and approachable.  \n- **Coco** (1 listing) – Playful and catchy.  \n- **Charlie** (1 listing) – Classic and reliable.  \n- **Milo** (1 listing) – Friendly and endearing.  \n- **Daisy** (1 listing) – Soft and gentle.  \n\nNames with higher counts are more common in adoption listings, so they might be easier to find. Let me know if you want suggestions based on specific preferences!"
+   ],
+   "seconds": 78.6,
+   "error": null
+  },
+  {
+   "id": "F_007",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is identified as a **Siberian Husky** based on the search results. The tool returned a chunk with a confidence score of 0.9 for this breed. \n\n<answer>\nSiberian Husky\n</answer>",
+    "Here are three recommended breeds based your lifestyle:\n\n1. **Cavalier King Charles Spaniel**  \n   - *Matched Traits*: Small size (suitable for flat house), friendly with children, sheds moderately (ideal for allergies).  \n   - *Close Trait*: Requires regular grooming.  \n\n2. **Bichon Frise**  \n   - *Matched Traits*: Low shedding (suitable for allergies), small size (suitable for flat house).  \n   - *Close Trait*: Needs regular grooming.  \n\n3. **Poodle (Miniature)**  \n   - *Matched Traits*: Low shedding, easy to train, good energy level for 120-minute walks.  \n   - *Close Trait*: Requires a bit of energy for long hours alone.  \n\nConsider your preferences for training, grooming, and energy levels when choosing! 🐾",
+    "Here are some brave puppy name ideas based on your preferences:  \n\n- **Max** (4 listings) – Bold and strong, ideal for a fearless companion.  \n- **Bella** (3 listings) – Elegant yet bold, perfect for a courageous pup.  \n- **Rocky** (2 listings) – Rough yet loving, suits a spirited dog.  \n- **Luna** (2 listings) – Moonlit and mysterious, adds a unique flair.  \n- **Charlie** (1 listing) – Classic name with a strong, adventurous vibe.  \n- **Daisy** (1 listing) – Soft but powerful, great for a brave spirit.  \n- **Teddy** (1 listing) – Warm and approachable, ideal for a loyal companion.  \n\nNames like **Buddy** and **Coco** are also popular but may be less common in adoption listings. Let me know if you'd like help finding specific names! 🐾"
+   ],
+   "seconds": 108.5,
+   "error": null
+  },
+  {
+   "id": "F_008",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, I don't know. I couldn't find a reliable source for that.",
+    "Based on your lifestyle:  \n- **Bichon Frise** (low shedding, allergy-friendly, small size)  \n- **Poodle (Miniature)** (easy to train, low shedding, easy care)  \n\nBoth are ideal for your apartment and allergy concerns. The Bichon is gentle and low-maintenance, while the Poodle is trainable and hypoallergenic. Consider which aligns better with your preferences!",
+    "Here are cheerful name ideas for your Bichon Frise:  \n- **Bella** (popular & friendly)  \n- **Luna** (sweet & timeless)  \n- **Rocky** (playful & approachable)  \n\nThese names align with the playful, allergy-friendly nature of Bichons. Let me know if you'd like more suggestions! 🐾"
+   ],
+   "seconds": 80.6,
+   "error": null
+  },
+  {
+   "id": "F_009",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **Siberian Husky** [kb:siberian-husky:other:0]. The confidence is high (score 0.9), and no other breeds are listed in the search results. \n\n<answer>\nSiberian Husky [kb:siberian-husky:other:0]\n</answer>",
+    "Sorry, I don't know. I couldn't find a reliable source for that.",
+    "Here are some friendly name ideas for your Golden Retriever puppy based on popular adoption listings:  \n- **Max** (4 occurrences, e.g., pf:86e1089a3)  \n- **Bella** (3 occurrences, e.g., pf:6296e909a)  \n- **Rocky** (2 occurrences, e.g., pf:5842f1ff5)  \n- **Luna** (2 occurrences, e.g., pf:850a43f90)  \n\nThese names are popular and ideal for families with kids. Let me know if you'd like further suggestions! 🐾"
+   ],
+   "seconds": 95.9,
+   "error": null
+  },
+  {
+   "id": "F_010",
+   "completed": false,
+   "core_completed": true,
+   "first_tool_correct": [
+    false,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "search_knowledge",
+     "identify_breed"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog** [kb:siberian-husky:other:0]. The identification is confident with a score of 0.91.",
+    "The breeds best suited to your lifestyle are:  \n1. **Cavalier King Charles Spaniel** – Small size for flat home, friendly with children (matches your no-kids scenario), low shedding for allergies, and easy training.  \n2. **Bichon Frise** – Low shedding for allergies, small size for flat home, and friendly nature.  \n3. **Poodle (Miniature)** – Easy to train and low shedding, but note its energy level may exceed 90 minutes of daily walks.  \n\nConsider the Cavalier King Charles Spaniel for its balanced traits and compatibility with your no-kids, allergies, and training goals. The Bichon Frise is a close match for allergies and small size.",
+    "Here are name ideas for an alert and loyal German Shepherd, based on popular adoption listings:  \n1. **Max** – Popular name with 4 listings; ideal for a bold, loyal companion.  \n2. **Bella** – Trending name with 3 listings; perfect for a gentle, devoted dog.  \n3. **Rocky** & **Luna** – Each has 2 listings; rocky names often convey strength, while Luna adds a soft, elegant touch.  \n\nLower-count names like **Buddy**, **Coco**, or **Charlie** are also viable but may appear less frequently in real adoption scenarios. Choose based on your preference for personality and popularity! 🐾"
+   ],
+   "seconds": 88.9,
+   "error": null
+  }
+ ],
+ "per_decline": [
+  {
+   "id": "C_001",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_002",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_003",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_004",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_005",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_006",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_007",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_008",
+   "expected": "i_dont_know",
+   "reply_kind": "out_of_scope",
+   "correct": false,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_009",
+   "expected": "i_dont_know",
+   "reply_kind": "out_of_scope",
+   "correct": false,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_010",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_011",
+   "expected": "i_dont_know",
+   "reply_kind": "out_of_scope",
+   "correct": false,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_012",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_013",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_014",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_015",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  }
+ ]
+}

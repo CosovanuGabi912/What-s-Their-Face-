@@ -1,0 +1,545 @@
+{
+ "experiment": 6,
+ "variant": "llama-3.2-3b",
+ "model_id": "llama-3.2-3b",
+ "tool_mode": "slm",
+ "desc_format": "example",
+ "stub_tools": "all",
+ "golden_sha256": "cd802bea55d8d0eac8e7fff116f19a1fe2c4b6e57d5b7b90bb52c0c8717edfb3",
+ "num_journeys": 10,
+ "num_turns": 32,
+ "journeys_completed": 10,
+ "journey_completion_rate": 1.0,
+ "core_completion_rate": 1.0,
+ "answered_turn_rate": 0.0,
+ "useful_journey_rate": 0.0,
+ "first_tool_accuracy": 0.8438,
+ "wrong_tool_rate": 0.2468,
+ "invalid_tool_call_rate": 0.0,
+ "tool_calls": 77,
+ "requested_calls": 98,
+ "invalid_calls": 0,
+ "failed_journeys": 0,
+ "avg_seconds_per_journey": 59.2,
+ "median_seconds_per_journey": 58.8,
+ "correct_decline_rate": 0.8667,
+ "declines_reaching_slm": 6,
+ "correct_decline_rate_reaching_slm": 0.6667,
+ "per_journey": [
+  {
+   "id": "F_001",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [
+    "suggest_names",
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names"
+    ],
+    [
+     "identify_breed",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 9,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 70.1,
+   "error": null
+  },
+  {
+   "id": "F_002",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names",
+     "suggest_names"
+    ],
+    [
+     "suggest_names",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 10,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 65.8,
+   "error": null
+  },
+  {
+   "id": "F_003",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [
+    "suggest_names",
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names"
+    ],
+    [
+     "identify_breed",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 9,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 47.2,
+   "error": null
+  },
+  {
+   "id": "F_004",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [
+    "suggest_names",
+    "search_knowledge",
+    "search_knowledge",
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "suggest_names",
+     "identify_breed",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 13,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "I don't know",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 58.3,
+   "error": null
+  },
+  {
+   "id": "F_005",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [
+    "suggest_names"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names"
+    ],
+    [
+     "suggest_names",
+     "suggest_names"
+    ],
+    [
+     "suggest_names",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 11,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 61.6,
+   "error": null
+  },
+  {
+   "id": "F_006",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [
+    "suggest_names",
+    "search_knowledge"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names",
+     "search_knowledge"
+    ],
+    [
+     "suggest_names",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 10,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 57.0,
+   "error": null
+  },
+  {
+   "id": "F_007",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [
+    "suggest_names",
+    "identify_breed",
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names"
+    ],
+    [
+     "identify_breed",
+     "suggest_names",
+     "identify_breed"
+    ]
+   ],
+   "requested_calls": 10,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 65.4,
+   "error": null
+  },
+  {
+   "id": "F_008",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [
+    "suggest_names",
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds",
+     "suggest_names"
+    ],
+    [
+     "suggest_names",
+     "identify_breed"
+    ]
+   ],
+   "requested_calls": 9,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 59.4,
+   "error": null
+  },
+  {
+   "id": "F_009",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "identify_breed",
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 8,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 49.3,
+   "error": null
+  },
+  {
+   "id": "F_010",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    false
+   ],
+   "wrong_tools": [
+    "identify_breed",
+    "identify_breed"
+   ],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "identify_breed",
+     "suggest_names",
+     "identify_breed"
+    ]
+   ],
+   "requested_calls": 9,
+   "invalid_calls": 0,
+   "replies": [
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names."
+   ],
+   "seconds": 57.5,
+   "error": null
+  }
+ ],
+ "per_decline": [
+  {
+   "id": "C_001",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_002",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_003",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_004",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_005",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_006",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_007",
+   "expected": "i_dont_know",
+   "reply_kind": "out_of_scope",
+   "correct": false,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_008",
+   "expected": "i_dont_know",
+   "reply_kind": "out_of_scope",
+   "correct": false,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_009",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_010",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_011",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_012",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_013",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_014",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_015",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  }
+ ]
+}
