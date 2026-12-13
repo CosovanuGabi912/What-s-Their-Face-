@@ -1,13 +1,15 @@
-"""Fine-tune ConvNeXt-Tiny on Stanford Dogs (120 breeds). Issue #6.
+"""Fine-tune a breed classifier on Stanford Dogs (120 breeds): ConvNeXt-Tiny (#6), and EfficientNet-B0 and
+ViT-B/16 for Experiment 4 (#20) with exactly the same recipe.
 
 - Train on 80% of the official train split. The other 20% is kept as a validation split
   (saved to data/splits/stanford_dogs_val.json) and is reused for temperature scaling (#10).
 - The best epoch on validation is kept, then evaluated once on the official test split.
 
 Outputs in --output-dir:
-    convnext_tiny_stanford120.pt   {'state_dict', 'class_names', 'num_classes', ...}
-    class_names.json               120 canonical display names, in model output order
+    <model>_stanford120.pt         {'state_dict', 'class_names', 'num_classes', ...}
+    class_names.json               120 canonical display names, in model output order (the same for every model)
     metrics.json                   top-1 / top-3 accuracy on the test split + training details
+                                   (metrics_<model>.json for the models of Experiment 4)
 
 Usage:
     python scripts/train_classifier.py --model convnext_tiny --data-dir data/raw/stanford_dogs \
@@ -29,12 +31,13 @@ from pathlib import Path
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, Subset
-from torchvision import datasets, models, transforms
+from torchvision import datasets, transforms
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from shared.breeds import to_display  # noqa: E402
+from utils.backbones import TRAINED, build_model  # noqa: E402
 from utils.device import get_device  # noqa: E402
 
 NUM_CLASSES = 120
@@ -96,12 +99,6 @@ def stratified_split(dataset: datasets.ImageFolder, val_fraction: float, seed: i
     return train_idx, val_idx
 
 
-def build_model() -> nn.Module:
-    model = models.convnext_tiny(weights="DEFAULT")
-    model.classifier[2] = nn.Linear(768, NUM_CLASSES)
-    return model
-
-
 @torch.no_grad()
 def evaluate(model: nn.Module, loader: DataLoader, device: torch.device, autocast) -> dict[str, float]:
     model.eval()
@@ -120,7 +117,7 @@ def evaluate(model: nn.Module, loader: DataLoader, device: torch.device, autocas
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--model", default="convnext_tiny", choices=["convnext_tiny"])
+    parser.add_argument("--model", default="convnext_tiny", choices=TRAINED)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data" / "raw" / "stanford_dogs")
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -159,7 +156,7 @@ def main() -> None:
     test_loader = DataLoader(test_set, shuffle=False, **loader_args)
     print(f"Device: {device} | train {len(train_idx)} | val {len(val_idx)} | test {len(test_set)}", flush=True)
 
-    model = build_model().to(device).to(memory_format=torch.channels_last)
+    model = build_model(args.model).to(device).to(memory_format=torch.channels_last)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     total_steps = args.epochs * len(train_loader)
     warmup_steps = len(train_loader)  # one epoch of linear warm-up, then cosine decay
@@ -214,9 +211,10 @@ def main() -> None:
         "class_names_source": "breeds_map",
         "model": args.model,
         "image_size": 224,
-    }, args.output_dir / "convnext_tiny_stanford120.pt")
+    }, args.output_dir / f"{args.model}_stanford120.pt")
     (args.output_dir / "class_names.json").write_text(json.dumps(class_names, indent=1), encoding="utf-8")
-    (args.output_dir / "metrics.json").write_text(json.dumps({
+    metrics_file = "metrics.json" if args.model == "convnext_tiny" else f"metrics_{args.model}.json"
+    (args.output_dir / metrics_file).write_text(json.dumps({
         "top1_accuracy": round(test["top1"], 4),
         "top3_accuracy": round(test["top3"], 4),
         "evaluated_on": f"Stanford Dogs official test split ({test['images']} images)",
@@ -232,7 +230,7 @@ def main() -> None:
         "train_minutes": round((time.time() - started) / 60, 1),
         "history": history,
     }, indent=1), encoding="utf-8")
-    print(f"Saved checkpoint, class_names.json and metrics.json to {args.output_dir}")
+    print(f"Saved checkpoint, class_names.json and {metrics_file} to {args.output_dir}")
 
 
 if __name__ == "__main__":
