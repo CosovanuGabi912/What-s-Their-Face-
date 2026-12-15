@@ -6,7 +6,7 @@ knows the breed correctly (from the photo or the chat) and passes it as `breed`?
 expected chunk ID ("kb:<breed-slug>:<section>:<idx>"), so this is an upper bound that assumes a perfect
 breed. It does not touch eval/run_eval.py and does not use the section filter.
 
-Output: eval/results_B_week8_breed.json (same shape as results_B.json, plus the breed used per item).
+Output: eval/results_B_week8_breed.json (same shape as results_B_week8.json, plus the breed used per item).
 
 Usage:
     python scripts/eval_search_breed_filter.py
