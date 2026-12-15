@@ -34,6 +34,8 @@ def _path(env_var: str, default: Path) -> Path:
 DATA_DIR             = ROOT / "data"
 CHROMA_KNOWLEDGE_DIR = _path("WTF_CHROMA_KNOWLEDGE_DIR", DATA_DIR / "chroma_knowledge")
 CHROMA_LISTINGS_DIR  = _path("WTF_CHROMA_LISTINGS_DIR", DATA_DIR / "chroma_listings")
+# Collections built only for experiments (#19): not team data, so not in the manifest or the data zip
+CHROMA_EXPERIMENTS_DIR = _path("WTF_CHROMA_EXPERIMENTS_DIR", DATA_DIR / "chroma_experiments")
 # Overridable so eval/run_eval.py can point tools at eval/images/ and pass image_id="A_001.jpg"
 IMAGE_UPLOAD_DIR     = _path("WTF_IMAGE_UPLOAD_DIR", DATA_DIR / "uploads")
 AKC_TABLE_PATH       = DATA_DIR / "akc_breeds.csv"

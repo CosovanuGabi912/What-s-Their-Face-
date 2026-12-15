@@ -79,6 +79,15 @@ collection, and deleted from one built earlier. If you built or unzipped your da
 Part A only: after changing raw data on purpose, `python scripts/ingest.py --all --update-manifest` rewrites the manifest;
 commit it and share a new `data_<commit>.zip`.
 
+## RAG experiments (issue #19)
+
+`python eval/experiments/exp_rag.py --experiment 2 --variant bm25` runs one variant and writes
+`eval/results/exp_2_bm25.json`. Experiment 1: `section_chunks`, `windows_90w`. Experiment 2: `nomic`, `bge`, `bm25`.
+It needs the team data and, for the nomic variants, LM Studio with the embedding model. The `bge` variant downloads
+`bge-small-en-v1.5` from Hugging Face and builds its own collection in `data/chroma_experiments/` on the first run
+(several minutes on a CPU). That folder is not part of the data zip or the manifest. The hit rules are described at
+the top of the script.
+
 ## Shared contracts (issue #3)
 
 - `config.py`: every path (absolute, from the repo root), model IDs, confidence thresholds, agent limits.
