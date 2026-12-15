@@ -1,0 +1,9 @@
+{
+ "temperature": 0.7988,
+ "fitted_on": "validation split (2400 images, stanford_dogs_val.json)",
+ "nll_before": 0.5804,
+ "nll_after": 0.5136,
+ "ece_before": 0.0807,
+ "ece_after": 0.033,
+ "top1_accuracy": 0.8754
+}

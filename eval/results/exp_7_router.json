@@ -1,0 +1,351 @@
+{
+ "experiment": 7,
+ "variant": "router",
+ "model_id": "qwen3-4b",
+ "tool_mode": "router",
+ "desc_format": "example",
+ "stub_tools": "all",
+ "golden_sha256": "cd802bea55d8d0eac8e7fff116f19a1fe2c4b6e57d5b7b90bb52c0c8717edfb3",
+ "num_journeys": 10,
+ "num_turns": 32,
+ "journeys_completed": 7,
+ "journey_completion_rate": 0.7,
+ "core_completion_rate": 0.7,
+ "answered_turn_rate": 0.9375,
+ "useful_journey_rate": 0.6,
+ "first_tool_accuracy": 0.9062,
+ "wrong_tool_rate": 0.0,
+ "invalid_tool_call_rate": 0.0,
+ "tool_calls": 39,
+ "requested_calls": 39,
+ "invalid_calls": 0,
+ "failed_journeys": 0,
+ "avg_seconds_per_journey": 107.5,
+ "median_seconds_per_journey": 87.3,
+ "per_journey": [
+  {
+   "id": "F_001",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the photo is a **German Shepherd Dog**. Here’s a quick overview: they’re loyal, alert, and require regular exercise, often needing 1–2 hours of activity daily [kb:german-shepherd-dog:exercise:0]. Would you like more details about this breed?",
+    "Here are 3 breeds well-suited to your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Small size fits a flat, friendly with kids (though you don’t have kids).  \n   - Moderately sheds, good for allergies.  \n   - Requires 1–2 hours of activity daily [kb: cavalier-king-charles-spaniel:exercise:0].  \n\n2. **Bichon Frise**  \n   - Low shedding, ideal for allergies.  \n   - Small size suits a flat.  \n   - Needs regular grooming but is gentle and affectionate.  \n\n3. **Poodle (Miniature)**  \n   - Low shedding, easy to train, and intelligent.  \n   - Active but may need mental stimulation.  \n\nAll are good first dogs, but consider grooming time and exercise needs. Would you like more details about any of these?",
+    "Here are some name ideas for your Cavalier King Charles Spaniel:  \n\n**Top Choices**:  \n- **Max** (popular and strong-sounding)  \n- **Bella** (sweet and classic)  \n- **Rocky** (bold and adventurous)  \n- **Luna** (elegant and mystical)  \n\nOther options: Coco, Charlie, Milo, or Daisy. Let me know if you’d like to exclude any names! 🐾"
+   ],
+   "seconds": 97.2,
+   "error": null
+  },
+  {
+   "id": "F_002",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 5,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s a quick summary from the breed profile:  \n- **Loyal and alert**, requiring early socialisation.  \n- Needs **1–2 hours of daily exercise**.  \n- A well-known breed, often used for protection and working roles.  \n\nWould you like details about training, grooming, or suitability for your lifestyle?",
+    "Here are 3 breeds tailored to your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Small size suits a flat apartment.  \n   - Friendly and calm, great for first-time owners.  \n   - Moderately sheds, mild allergy-friendly.  \n\n2. **Bichon Frise**  \n   - Low shedding, ideal for allergies.  \n   - Compact size fits small spaces.  \n   - Requires regular grooming but is generally easy to care for.  \n\n3. **Poodle (Miniature)**  \n   - Low shedding and intelligent, trainable.  \n   - Active but manageable for 40-minute walks.  \n   - Note: Energy levels may require mental stimulation.  \n\nAll are good allergy candidates and suited for apartments. Which resonates most with your lifestyle?",
+    "Here are some name ideas for your white fluffy Bichon Frise:  \n\n**Top picks**:  \n- **Max** (popular and strong-sounding)  \n- **Bella** (cute and timeless)  \n- **Rocky** (bold and playful)  \n- **Luna** (soft and elegant)  \n\nOther options: Buddy, Coco, Charlie, Milo, Daisy, or Teddy.  \n\nLet me know if you’d like to exclude any names! 🐾",
+    "Here are some less common name ideas for your Bichon Frise:  \n\n**Unusual picks**:  \n- **Zinnia** (delicate and unique)  \n- **Saffron** (distinctive and vibrant)  \n- **Penny** (quirky and memorable)  \n- **Raven** (elegant and mysterious)  \n- **Milo** (already listed, but a good option)  \n\nIf you’d like, I can suggest more niche names! 🐾"
+   ],
+   "seconds": 130.8,
+   "error": null
+  },
+  {
+   "id": "F_003",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s a quick summary from the breed profile:  \n- **Loyal and alert**, requiring early socialisation.  \n- Needs **1–2 hours of daily exercise**.  \n- A well-known breed, often used for protection and working roles.  \n\nWould you like details about training, grooming, or suitability for your lifestyle?",
+    "Here are 3 breeds that fit your family’s needs:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Friendly with kids, small size suits a house with a garden.  \n   - Moderately sheds, good for allergy-free homes.  \n\n2. **Bichon Frise**  \n   - Low shedding, ideal for no-allergies.  \n   - Small size and gentle nature make them great with children.  \n\n3. **Poodle (Miniature)**  \n   - Easy to train and low shedding.  \n   - Smart and active, though energy levels may match your 4-hour daily routine.  \n\nWould you like more details about any of these?",
+    "Here are some popular name ideas for a yellow Labrador:  \n\n**Top Choices**:  \n- **Max** (4 listings)  \n- **Bella** (3 listings)  \n- **Rocky** (2 listings)  \n- **Luna** (2 listings)  \n\nOther options: Buddy, Coco, Charlie, Milo, Daisy, or Teddy.  \n\nYellow Labradors are often charming and friendly—these names fit their lively, loyal nature! Let me know if you want to exclude any. 🐾"
+   ],
+   "seconds": 78.0,
+   "error": null
+  },
+  {
+   "id": "F_004",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s a quick summary from the breed profile:  \n- **Loyal and alert**, requiring early socialisation.  \n- Needs **1–2 hours of daily exercise**.  \n- A well-known breed, often used for protection and working roles.  \n\nWould you like details about training, grooming, or suitability for your lifestyle?",
+    "Based on your lifestyle, here are three top breeds that suit you best:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Small size fits a flat.  \n   - Friendly and calm (though not ideal for kids).  \n   - Moderately sheds.  \n\n2. **Bichon Frise**  \n   - Low shedding (great for allergies).  \n   - Small size suits a flat.  \n   - Requires regular grooming.  \n\n3. **Poodle (Miniature)**  \n   - Low shedding and easy to train.  \n   - Smart and active, but energy levels may match your 45-minute walks.  \n\nAll are good first dogs, but consider grooming time and exercise needs. Would you like more details about any of these?",
+    "Here are some name ideas for your fawn-colored French Bulldog:  \n\n**Top picks**:  \n- **Max** (popular and strong-sounding)  \n- **Bella** (soft and elegant)  \n- **Luna** (stunning and poetic)  \n- **Daisy** (cute and classic)  \n\nOther options: **Rocky**, **Coco**, **Charlie**, or **Milo**.  \n\nFrench Bulldogs often have names that are friendly, playful, or slightly unique. Let me know if you’d like more suggestions! 🐾"
+   ],
+   "seconds": 96.7,
+   "error": null
+  },
+  {
+   "id": "F_005",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 5,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s what you might know about this breed:  \n- **Loyal and alert**, requiring early socialisation [kb:german-shepherd-dog:temperament:0].  \n- Needs **1–2 hours of daily exercise** for optimal health [kb:german-shepherd-dog:exercise:0].  \n- Known for intelligence and versatility, making them great working dogs.  \n\nWould you like details on training, grooming, or suitability for your lifestyle?",
+    "Here are 3 breeds tailored to your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Friendly and affectionate, great for a calm home.  \n   - Matches \"small size suits a flat\" and \"friendly with children\".  \n\n2. **Bichon Frise**  \n   - Low shedding, small size suits an apartment.  \n   - Easy to train and socialize, ideal for first-time owners.  \n\n3. **Poodle (Miniature)**  \n   - Intelligent and active, but may need more stimulation than 30 minutes.  \n   - Low shedding, making them great for allergy-prone people.  \n\n**Considerations**: The Cavalier is highly social and may thrive in a home with other pets, while the Bichon and Poodle are both low-maintenance for an apartment. Let me know if you’d like details on training or grooming!",
+    "Here are popular name suggestions for a tricolor Cavalier King Charles Spaniel:  \n\n**Top Choices**:  \n- **Max** (4 listings)  \n- **Bella** (3 listings)  \n- **Rocky** (2 listings)  \n- **Luna** (2 listings)  \n\n**Other Options**:  \n- Buddy, Coco, Charlie, Milo, Daisy, Teddy.  \n\nThese names are common among similar pets, but you can exclude any you dislike by sharing a list! 🐾",
+    "Here are some **less common but unique** name suggestions for your Cavalier King Charles Spaniel:  \n\n**Unusual Options**:  \n- **Buddy** (1 listing)  \n- **Coco** (1 listing)  \n- **Charlie** (1 listing)  \n- **Milo** (1 listing)  \n- **Daisy** (1 listing)  \n- **Teddy** (1 listing)  \n\nIf you’d like, I can suggest creative names like **Zephyr**, **Saffron**, or **Penny** (not in the database but commonly used). Let me know if you want help brainstorming! 🐾"
+   ],
+   "seconds": 240.0,
+   "error": null
+  },
+  {
+   "id": "F_006",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s a quick summary from the breed profile:  \n- **Loyal and alert**, requiring early socialisation.  \n- Needs **1–2 hours of daily exercise**.  \n- A well-known breed, often used for protection and working roles.  \n\nWould you like details about training, grooming, or suitability for your lifestyle?",
+    "Here are 3 breeds well-suited to your lifestyle:  \n\n1. **Cavalier King Charles Spaniel**  \n   - Small size fits a studio flat.  \n   - Friendly and calm, great for first-time owners.  \n   - Moderately active (60-minute walks match your schedule).  \n\n2. **Bichon Frise**  \n   - Low shedding = allergy-friendly.  \n   - Compact size suits small spaces.  \n   - Requires regular grooming but is generally easy to care for.  \n\n3. **Poodle (Miniature)**  \n   - Low shedding and intelligent, easy to train.  \n   - Active but manageable in a flat.  \n   - Grooming needs are higher than average.  \n\nWould you like details on training, exercise, or health for any of these?",
+    "Here are some smart and cute name ideas for your Miniature Poodle:  \n\n**Top Picks**:  \n- **Max** (4)  \n- **Bella** (3)  \n- **Rocky** (2)  \n- **Luna** (2)  \n\nOther great options: Buddy, Coco, Charlie, Milo, Daisy, or Teddy. Let me know if you’d like more unique suggestions! 🐾"
+   ],
+   "seconds": 74.4,
+   "error": null
+  },
+  {
+   "id": "F_007",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    true,
+    false,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** [kb:german-shepherd-dog:overview:0]. They are loyal, alert, and require regular exercise (1–2 hours daily) and early socialisation [kb:german-shepherd-dog:temperament:0]. Let me know if you'd like more details!",
+    "Sorry, that's outside what I can help with: I only cover dog breeds, breed recommendations and pet names.",
+    "Here are some bold and brave name ideas for your German Shepherd:  \n- **Max** (4) – Strong and confident, a classic choice.  \n- **Bella** (3) – Bold and stylish, perfect for a fearless pup.  \n- **Rocky** (2) – Rugged and resilient, matching a sturdy breed.  \n- **Luna** (2) – Brave and lunar-themed, adds a touch of mystery.  \n\nLet me know if you’d like to exclude any names! 🐾"
+   ],
+   "seconds": 66.2,
+   "error": null
+  },
+  {
+   "id": "F_008",
+   "completed": true,
+   "core_completed": true,
+   "first_tool_correct": [
+    true,
+    true,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [
+     "recommend_breeds"
+    ],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 4,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s what you might know about this breed:  \n- **Loyal and alert**, requiring early socialisation [kb:german-shepherd-dog:temperament:0].  \n- Needs **1–2 hours of daily exercise** for optimal health [kb:german-shepherd-dog:exercise:0].  \n- Known for intelligence and versatility, making them great working dogs.  \n\nWould you like details on training, grooming, or suitability for your lifestyle?",
+    "Sorry, I don't know. I couldn't find a reliable source for that.",
+    "Here are some cheerful name ideas for your Bichon Frise:  \n**Max**, **Bella**, **Rocky**, **Luna**, **Buddy**, **Coco**, **Charlie**, **Milo**, **Daisy**, and **Teddy**.  \n\nThese names reflect energy and positivity, perfect for a playful Bichon Frise! Let me know if you'd like more options. 🐾"
+   ],
+   "seconds": 152.4,
+   "error": null
+  },
+  {
+   "id": "F_009",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    true,
+    false,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s what you might know about this breed:  \n- **Loyal and alert**, requiring early socialisation [kb:german-shepherd-dog:temperament:0].  \n- Needs **1–2 hours of daily exercise** for optimal health [kb:german-shepherd-dog:exercise:0].  \n- Known for intelligence and versatility, making them great working dogs.  \n\nWould you like details on training, grooming, or suitability for your lifestyle?",
+    "**Recommended Breeds for Your Lifestyle:**  \n1. **Golden Retriever** – Excellent with children, loyal, and requires moderate exercise.  \n2. **Labrador Retriever** – Friendly, trainable, and thrives in active households.  \n3.-thanx** German Shepherd** – Intelligent, secure, and suited to a structured routine.  \n\nThese breeds align with your family-friendly environment, 5 hours alone, and 60-minute walks. Would you like details on any of these?",
+    "Here are some friendly Golden Retriever name ideas:  \n**Max**, **Bella**, **Rocky**, **Luna**, **Buddy**, **Coco**, **Charlie**, **Milo**, **Daisy**, or **Teddy**.  \n\nThese names are popular for their warmth and suitability for a loyal, family-friendly pup. Let me know if you'd like to narrow it down! 🐾"
+   ],
+   "seconds": 66.1,
+   "error": null
+  },
+  {
+   "id": "F_010",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    true,
+    false,
+    true
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [
+     "identify_breed",
+     "search_knowledge"
+    ],
+    [],
+    [
+     "suggest_names"
+    ]
+   ],
+   "requested_calls": 3,
+   "invalid_calls": 0,
+   "replies": [
+    "The dog in the image is a **German Shepherd Dog** with 91% confidence. Here’s what you might know about this breed:  \n- **Loyal and alert**, requiring early socialisation [kb:german-shepherd-dog:temperament:0].  \n- Needs **1–2 hours of daily exercise** for optimal health [kb:german-shepherd-dog:exercise:0].  \n- Known for intelligence and versatility, making them great working dogs.  \n\nWould you like details on training, grooming, or suitability for your lifestyle?",
+    "**Recommended Breeds for Your Lifestyle:**  \n1. **German Shepherd Dog** – Intelligent, loyal, and suited to active owners with training experience.  \n2. **Border Collie** – High-energy and trainable, ideal for daily walks and a garden.  \n3. **Australian Shepherd** – Agile and social, matching your suburban home and 90-minute walks.  \n\nThese breeds thrive in active households with experienced handlers. Would you like details on their training needs or compatibility with a garden?",
+    "Here are some name ideas for your alert and loyal German Shepherd:  \n\n**Top Choices:**  \n- **Max** (popular, strong name)  \n- **Bella** (优雅, fits a loyal companion)  \n- **Rocky** (bold, matches their active nature)  \n- **Luna** (stunning, suits their alertness)  \n\nOther options: Coco, Charlie, Milo, Daisy, or Teddy. Let me know if you’d like to exclude any! 🐾"
+   ],
+   "seconds": 73.6,
+   "error": null
+  }
+ ]
+}

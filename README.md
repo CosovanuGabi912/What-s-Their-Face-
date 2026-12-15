@@ -79,6 +79,15 @@ collection, and deleted from one built earlier. If you built or unzipped your da
 Part A only: after changing raw data on purpose, `python scripts/ingest.py --all --update-manifest` rewrites the manifest;
 commit it and share a new `data_<commit>.zip`.
 
+## RAG experiments (issue #19)
+
+`python eval/experiments/exp_rag.py --experiment 2 --variant bm25` runs one variant and writes
+`eval/results/exp_2_bm25.json`. Experiment 1: `section_chunks`, `windows_90w`. Experiment 2: `nomic`, `bge`, `bm25`.
+It needs the team data and, for the nomic variants, LM Studio with the embedding model. The `bge` variant downloads
+`bge-small-en-v1.5` from Hugging Face and builds its own collection in `data/chroma_experiments/` on the first run
+(several minutes on a CPU). That folder is not part of the data zip or the manifest. The hit rules are described at
+the top of the script.
+
 ## Shared contracts (issue #3)
 
 - `config.py`: every path (absolute, from the repo root), model IDs, confidence thresholds, agent limits.
@@ -112,3 +121,21 @@ chainlit run app/app.py          # opens http://localhost:8000
   schemas alone are about 2.2k tokens, and one turn with two searches adds about 2k more, plus Qwen3's thinking.
 - `agent/loop.py` keeps only the user messages and the final replies between turns. Tool calls and results stay
   in the turn that made them; what later turns need (breed, questionnaire, rejected names) is in the conversation state.
+
+## Vision experiments (issue #20)
+
+`python eval/experiments/exp_vision.py --experiment 4 --model convnext_tiny` scores one breed classifier on golden
+Part A and on the external photos; `--experiment 5 --model qwen25_vl_3b` scores one pet-description variant on golden
+Part E and writes the names for the rating of #22. Experiment 4 needs the checkpoints of the trained models (see
+`models/breed_classifier/README_TRAINING.md`) and `data/raw/stanford_dogs` for the leakage check; Experiment 5 needs
+the team data, LM Studio with the embedding model and, for the VLM variants, the vision model (`docs/setup.md`).
+Results and conclusions: `eval/results/vision_experiment_summary.md`.
+
+## Agent experiments (issue #21)
+
+`python eval/experiments/exp_agent.py --experiment 6 --model qwen3-4b` plays the golden Part F journeys and asks the
+Part C questions with one SLM; `--experiment 7 --tool-mode router` lets the rules in `agent/router.py` pick the tools,
+and `--experiment 8 --desc-format short` cuts the tool descriptions to one sentence. The tools are stubs, so only the SLM
+is loaded: `lms load <model key> --identifier qwen3-4b --context-length 8192 --parallel 1`.
+Results and conclusions: `eval/results/agent_experiment_summary.md`. The saved runs used a Part F with extra answers
+that is not in the repository, so the same commands give other numbers.

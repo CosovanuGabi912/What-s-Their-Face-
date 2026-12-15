@@ -1,11 +1,23 @@
 {
+  "experiment": 1,
+  "variant": "windows_90w",
+  "hit_at_1": 0.1667,
+  "hit_at_3": 0.3667,
+  "correct_facts": null,
+  "valid_citations": null,
+  "correct_idontknow": null,
+  "avg_slm_calls": null,
+  "avg_seconds": 0.0348,
+  "golden_sha256": "68c235219449322c070749c6726e1c743fa09f950c5603cfae83002a743cf8bd",
+  "golden_items_sha256": "f0419fb9ba21b1e881710444d564ffb4b482e999e43f8d22d040affe5a021f3a",
+  "golden_parts": [
+    "B"
+  ],
   "part": "B",
-  "golden_sha256": "40a3e8bd524cc38e34e1a00ebefdc8fc6df479ddbd3c3bac68a438f64afff64d",
-  "aggregates": {
-    "num_items": 60,
-    "hit@1": 0.0,
-    "hit@3": 0.0
-  },
+  "num_items": 60,
+  "top_k": 3,
+  "hit_rule": "gold_span",
+  "avg_retrieved_words": 266.6,
   "per_item": [
     {
       "id": "B_001",
@@ -14,13 +26,14 @@
         "kb:australian-shepherd:exercise:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:australian-shepherd:window:17",
+        "kb:australian-shepherd:window:15",
+        "kb:australian-cattle-dog:window:16"
       ],
+      "retrieved_words": 277,
+      "seconds": 0.0489,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_002",
@@ -29,13 +42,14 @@
         "kb:australian-cattle-dog:exercise:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:australian-cattle-dog:window:25",
+        "kb:australian-cattle-dog:window:27",
+        "kb:australian-cattle-dog:window:22"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0437,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_003",
@@ -44,13 +58,14 @@
         "kb:american-foxhound:exercise:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:american-foxhound:window:9",
+        "kb:american-foxhound:window:10",
+        "kb:american-foxhound:window:17"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 276,
+      "seconds": 0.0549,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_004",
@@ -59,13 +74,14 @@
         "kb:dalmatian:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:dalmatian:window:1",
+        "kb:dalmatian:window:29",
+        "kb:dalmatian:window:30"
       ],
+      "retrieved_words": 265,
+      "seconds": 0.0554,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_005",
@@ -74,13 +90,14 @@
         "kb:border-collie:exercise:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:border-collie:window:21",
+        "kb:border-collie:window:20",
+        "kb:border-collie:window:22"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0527,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_006",
@@ -89,13 +106,14 @@
         "kb:irish-setter:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:irish-setter:window:22",
+        "kb:irish-setter:window:1",
+        "kb:irish-setter:window:2"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.047,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_007",
@@ -104,13 +122,14 @@
         "kb:black-russian-terrier:grooming:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:black-russian-terrier:window:10",
+        "kb:black-russian-terrier:window:2",
+        "kb:black-russian-terrier:window:11"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 279,
+      "seconds": 0.0431,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_008",
@@ -119,13 +138,14 @@
         "kb:cesky-terrier:grooming:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:cesky-terrier:window:10",
+        "kb:cesky-terrier:window:11",
+        "kb:cesky-terrier:window:18"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0434,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_009",
@@ -134,13 +154,14 @@
         "kb:boykin-spaniel:grooming:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:boykin-spaniel:window:4",
+        "kb:boykin-spaniel:window:2",
+        "kb:boykin-spaniel:window:3"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0418,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_010",
@@ -149,13 +170,14 @@
         "kb:gordon-setter:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:gordon-setter:window:2",
+        "kb:gordon-setter:window:3",
+        "kb:gordon-setter:window:1"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0298,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_011",
@@ -164,13 +186,14 @@
         "kb:irish-water-spaniel:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:irish-water-spaniel:window:13",
+        "kb:irish-water-spaniel:window:12",
+        "kb:irish-water-spaniel:window:11"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0284,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_012",
@@ -179,13 +202,14 @@
         "kb:kerry-blue-terrier:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:kerry-blue-terrier:window:1",
+        "kb:kerry-blue-terrier:window:5",
+        "kb:kerry-blue-terrier:window:0"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0298,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_013",
@@ -194,13 +218,14 @@
         "kb:american-foxhound:training:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:american-foxhound:window:9",
+        "kb:american-foxhound:window:10",
+        "kb:american-foxhound:window:8"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 276,
+      "seconds": 0.0291,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_014",
@@ -209,13 +234,14 @@
         "kb:australian-cattle-dog:training:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:australian-cattle-dog:window:26",
+        "kb:australian-cattle-dog:window:27",
+        "kb:australian-cattle-dog:window:25"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0307,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_015",
@@ -224,13 +250,14 @@
         "kb:bloodhound:training:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:bloodhound:window:11",
+        "kb:bloodhound:window:12",
+        "kb:bloodhound:window:60"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0292,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_016",
@@ -239,13 +266,14 @@
         "kb:chesapeake-bay-retriever:training:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:chesapeake-bay-retriever:window:12",
+        "kb:chesapeake-bay-retriever:window:3",
+        "kb:chesapeake-bay-retriever:window:26"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.029,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_017",
@@ -254,13 +282,14 @@
         "kb:german-shepherd-dog:training:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:german-shepherd-dog:window:40",
+        "kb:german-shepherd-dog:window:41",
+        "kb:german-shepherd-dog:window:50"
       ],
+      "retrieved_words": 243,
+      "seconds": 0.028,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_018",
@@ -269,13 +298,14 @@
         "kb:doberman-pinscher:training:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:doberman-pinscher:window:15",
+        "kb:doberman-pinscher:window:29",
+        "kb:doberman-pinscher:window:22"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0296,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_019",
@@ -284,13 +314,14 @@
         "kb:bearded-collie:living-environment:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:bearded-collie:window:9",
+        "kb:collie:window:16",
+        "kb:bearded-collie:window:0"
       ],
+      "retrieved_words": 275,
+      "seconds": 0.0281,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_020",
@@ -299,13 +330,14 @@
         "kb:french-bulldog:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:french-bulldog:window:23",
+        "kb:french-bulldog:window:0",
+        "kb:bulldog:window:2"
       ],
+      "retrieved_words": 229,
+      "seconds": 0.0315,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_021",
@@ -314,13 +346,14 @@
         "kb:pug:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:pug:window:23",
+        "kb:pug:window:27",
+        "kb:pug:window:33"
       ],
+      "retrieved_words": 245,
+      "seconds": 0.0287,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_022",
@@ -329,13 +362,14 @@
         "kb:greyhound:living-environment:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:greyhound:window:4",
+        "kb:greyhound:window:5",
+        "kb:greyhound:window:3"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0283,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_023",
@@ -344,13 +378,14 @@
         "kb:chihuahua:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:chihuahua:window:0",
+        "kb:chihuahua:window:7",
+        "kb:chihuahua:window:5"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 273,
+      "seconds": 0.0286,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_024",
@@ -359,13 +394,14 @@
         "kb:african-wild-dog:feeding:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:african-wild-dog:window:55",
+        "kb:african-wild-dog:window:54",
+        "kb:african-wild-dog:window:50"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0296,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_025",
@@ -374,13 +410,14 @@
         "kb:dhole:feeding:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:dhole:window:51",
+        "kb:dhole:window:53",
+        "kb:dhole:window:54"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0279,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_026",
@@ -389,13 +426,14 @@
         "kb:dingo:feeding:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:dingo:window:46",
+        "kb:dingo:window:45",
+        "kb:dingo:window:43"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0272,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_027",
@@ -404,13 +442,14 @@
         "kb:boxer:feeding:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:boxer:window:40",
+        "kb:boxer:window:16",
+        "kb:boxer:window:38"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0278,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_028",
@@ -419,13 +458,14 @@
         "kb:german-shepherd-dog:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:german-shepherd-dog:window:35",
+        "kb:german-shepherd-dog:window:30",
+        "kb:german-shepherd-dog:window:31"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0276,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_029",
@@ -434,13 +474,14 @@
         "kb:siberian-husky:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:siberian-husky:window:35",
+        "kb:siberian-husky:window:34",
+        "kb:siberian-husky:window:6"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0275,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_030",
@@ -449,13 +490,14 @@
         "kb:golden-retriever:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:golden-retriever:window:21",
+        "kb:golden-retriever:window:22",
+        "kb:golden-retriever:window:23"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 276,
+      "seconds": 0.0307,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_031",
@@ -464,13 +506,14 @@
         "kb:boxer:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:boxer:window:33",
+        "kb:boxer:window:37",
+        "kb:boxer:window:35"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 273,
+      "seconds": 0.0266,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_032",
@@ -479,13 +522,14 @@
         "kb:dachshund:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:dachshund:window:32",
+        "kb:dachshund:window:29",
+        "kb:dachshund:window:28"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0291,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_033",
@@ -494,13 +538,14 @@
         "kb:doberman-pinscher:health:1"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:doberman-pinscher:window:26",
+        "kb:doberman-pinscher:window:5",
+        "kb:doberman-pinscher:window:4"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 276,
+      "seconds": 0.03,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_034",
@@ -509,13 +554,14 @@
         "kb:great-dane:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:great-dane:window:18",
+        "kb:great-dane:window:19",
+        "kb:great-dane:window:22"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 276,
+      "seconds": 0.0227,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_035",
@@ -524,13 +570,14 @@
         "kb:rottweiler:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:rottweiler:window:34",
+        "kb:rottweiler:window:35",
+        "kb:rottweiler:window:33"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0223,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_036",
@@ -539,13 +586,14 @@
         "kb:beagle:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:beagle:window:58",
+        "kb:beagle:window:61",
+        "kb:beagle:window:60"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0217,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_037",
@@ -554,13 +602,14 @@
         "kb:cavalier-king-charles-spaniel:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:cavalier-king-charles-spaniel:window:30",
+        "kb:cavalier-king-charles-spaniel:window:29",
+        "kb:cavalier-king-charles-spaniel:window:25"
       ],
+      "retrieved_words": 282,
+      "seconds": 0.0238,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_038",
@@ -569,13 +618,14 @@
         "kb:bernese-mountain-dog:health:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:bernese-mountain-dog:window:8",
+        "kb:bernese-mountain-dog:window:9",
+        "kb:bernese-mountain-dog:window:11"
       ],
+      "retrieved_words": 279,
+      "seconds": 0.0239,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_039",
@@ -584,13 +634,14 @@
         "kb:border-collie:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:collie:window:6",
+        "kb:border-collie:window:43",
+        "kb:collie:window:37"
       ],
+      "retrieved_words": 274,
+      "seconds": 0.0242,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_040",
@@ -599,13 +650,14 @@
         "kb:golden-retriever:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:golden-retriever:window:18",
+        "kb:golden-retriever:window:0",
+        "kb:golden-retriever:window:24"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0226,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_041",
@@ -614,13 +666,14 @@
         "kb:labrador-retriever:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:labrador-retriever:window:33",
+        "kb:labrador-retriever:window:32",
+        "kb:welsh-terrier:window:9"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0234,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_042",
@@ -629,13 +682,14 @@
         "kb:beagle:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:beagle:window:4",
+        "kb:beagle:window:53",
+        "kb:beagle:window:56"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0469,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_043",
@@ -644,13 +698,14 @@
         "kb:rottweiler:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:rottweiler:window:25",
+        "kb:rottweiler:window:26",
+        "kb:rottweiler:window:27"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0614,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_044",
@@ -659,13 +714,14 @@
         "kb:australian-shepherd:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:australian-shepherd:window:15",
+        "kb:australian-shepherd:window:8",
+        "kb:australian-shepherd:window:0"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0578,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_045",
@@ -674,13 +730,14 @@
         "kb:shiba-inu:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:shiba-inu:window:6",
+        "kb:shiba-inu:window:19",
+        "kb:shiba-inu:window:5"
       ],
+      "retrieved_words": 259,
+      "seconds": 0.0565,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_046",
@@ -689,13 +746,14 @@
         "kb:pembroke-welsh-corgi:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:pembroke-welsh-corgi:window:22",
+        "kb:pembroke-welsh-corgi:window:23",
+        "kb:pembroke-welsh-corgi:window:9"
       ],
+      "retrieved_words": 262,
+      "seconds": 0.0691,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_047",
@@ -704,13 +762,14 @@
         "kb:french-bulldog:overview:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:french-bulldog:window:21",
+        "kb:french-bulldog:window:22",
+        "kb:french-bulldog:window:0"
       ],
+      "retrieved_words": 276,
+      "seconds": 0.0717,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_048",
@@ -719,13 +778,14 @@
         "kb:boxer:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:boxer:window:13",
+        "kb:boxer:window:40",
+        "kb:boxer:window:14"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0503,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_049",
@@ -734,13 +794,14 @@
         "kb:shetland-sheepdog:temperament:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:shetland-sheepdog:window:20",
+        "kb:shetland-sheepdog:window:21",
+        "kb:shetland-sheepdog:window:1"
       ],
+      "retrieved_words": 253,
+      "seconds": 0.0511,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_050",
@@ -749,13 +810,14 @@
         "kb:siberian-husky:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:siberian-husky:window:43",
+        "kb:siberian-husky:window:0",
+        "kb:siberian-husky:window:1"
       ],
+      "retrieved_words": 233,
+      "seconds": 0.0353,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_051",
@@ -764,13 +826,14 @@
         "kb:german-shepherd-dog:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:german-shepherd-dog:window:50",
+        "kb:german-shepherd-dog:window:0",
+        "kb:german-shepherd-dog:window:9"
       ],
+      "retrieved_words": 243,
+      "seconds": 0.0292,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_052",
@@ -779,13 +842,14 @@
         "kb:rottweiler:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:rottweiler:window:19",
+        "kb:rottweiler:window:20",
+        "kb:rottweiler:window:38"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 218,
+      "seconds": 0.0293,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_053",
@@ -794,13 +858,14 @@
         "kb:doberman-pinscher:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:doberman-pinscher:window:8",
+        "kb:doberman-pinscher:window:0",
+        "kb:doberman-pinscher:window:30"
       ],
-      "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "retrieved_words": 244,
+      "seconds": 0.0296,
+      "hit@1": true,
+      "hit@3": true
     },
     {
       "id": "B_054",
@@ -809,13 +874,14 @@
         "kb:great-dane:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:great-dane:window:0",
+        "kb:great-dane:window:23",
+        "kb:great-dane:window:24"
       ],
+      "retrieved_words": 232,
+      "seconds": 0.0305,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_055",
@@ -824,13 +890,14 @@
         "kb:dachshund:history:1"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:dachshund:window:0",
+        "kb:dachshund:window:12",
+        "kb:dachshund:window:10"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0284,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": true
     },
     {
       "id": "B_056",
@@ -839,13 +906,14 @@
         "kb:beagle:history:1"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:beagle:window:0",
+        "kb:beagle:window:35",
+        "kb:beagle:window:38"
       ],
+      "retrieved_words": 273,
+      "seconds": 0.0258,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_057",
@@ -854,13 +922,14 @@
         "kb:shih-tzu:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:shih-tzu:window:8",
+        "kb:shih-tzu:window:7",
+        "kb:pekingese:window:22"
       ],
+      "retrieved_words": 232,
+      "seconds": 0.0288,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_058",
@@ -869,13 +938,14 @@
         "kb:akita:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:akita:window:0",
+        "kb:akita:window:41",
+        "kb:akita:window:13"
       ],
+      "retrieved_words": 216,
+      "seconds": 0.0279,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_059",
@@ -884,13 +954,14 @@
         "kb:saint-bernard:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:saint-bernard:window:0",
+        "kb:saint-bernard:window:3",
+        "kb:saint-bernard:window:34"
       ],
+      "retrieved_words": 230,
+      "seconds": 0.0279,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     },
     {
       "id": "B_060",
@@ -899,13 +970,24 @@
         "kb:dalmatian:history:0"
       ],
       "retrieved_chunk_ids": [
-        "kb:german-shepherd-dog:overview:0",
-        "kb:german-shepherd-dog:exercise:0",
-        "kb:german-shepherd-dog:temperament:0"
+        "kb:dalmatian:window:21",
+        "kb:dalmatian:window:22",
+        "kb:dalmatian:window:30"
       ],
+      "retrieved_words": 265,
+      "seconds": 0.0225,
       "hit@1": false,
-      "hit@3": false,
-      "pass": false
+      "hit@3": false
     }
-  ]
+  ],
+  "items_without_a_chunk_holding_the_span": [
+    "B_014",
+    "B_029",
+    "B_057"
+  ],
+  "settings": {
+    "collection": "knowledge_90w",
+    "retriever": "nomic-embed-text-v1.5 through LM Studio",
+    "query_prefix": "search_query: "
+  }
 }

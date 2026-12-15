@@ -1,0 +1,8 @@
+{
+ "confidence_threshold": 0.95,
+ "top2_threshold": 0.25,
+ "top2_rule": "top-1 >= top2_threshold (shared.schemas.breed_decision)",
+ "tuned_on": "validation split",
+ "method": "trial and error",
+ "reason": "0.95: 95% of confident answers are correct (the same target as for the trained models), but only 12% of answers are confident. 0.25: 3.3% of answers become retry, the same share as for EfficientNet-B0, and the true breed is one of the 2 shown 82% of the time."
+}

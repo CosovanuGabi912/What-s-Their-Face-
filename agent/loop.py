@@ -5,7 +5,8 @@ One turn:
     -> questionnaire answers from the message -> state
     -> SLM: answer or call tools?
     -> each tool call: limits checked in code -> run through MCP -> logged -> state updated -> result to SLM
-       (identify_breed with decision "top2"/"retry" or a wild canid ends the turn with a fixed reply)
+       (identify_breed with decision "top2"/"retry" or a wild canid, and describe_pet without a species,
+       end the turn with a fixed reply)
     -> ... until the SLM answers -> citation_check + safety_claim_check (one retry) -> reply
 
 Every reply has a kind (self.last_reply_kind): "vet_referral", "out_of_scope", "i_dont_know",
@@ -31,7 +32,8 @@ import uuid
 from contextlib import AsyncExitStack
 from pathlib import Path
 from dataclasses import dataclass, field
-from typing import Any
+from types import SimpleNamespace
+from typing import Any, Literal
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
@@ -41,6 +43,7 @@ from openai import AsyncOpenAI
 import config
 from agent.guards import (OUT_OF_SCOPE_REPLY, VET_REPLY, citation_check, mentions_dogs, out_of_scope_check,
                           safety_claim_check, unbacked_safety_claims, unretrieved_ids, vet_check)
+from agent.router import ANSWER_DIRECTLY, route, route_arguments
 from agent.state import QUESTIONNAIRE_FIELDS, ConversationState, extract_answers, extract_chosen_breed
 from shared.mcp_client import project_env, server_params
 from shared.schemas import ToolCallLog
@@ -66,6 +69,11 @@ RETRY_PHOTO_REPLY = "I can't identify the breed confidently. Could you send a cl
 TOP2_REPLY = "I'm not sure: it could be a {first} or a {second}. Could you send a clearer photo?"
 OUT_OF_SCOPE_WILD = ("This looks like a {breed}, a wild animal, not a pet dog breed, so I can't help with it. "
                      "Send me a photo of a dog and I'll tell you its breed.")
+# describe_pet could not describe the photo (species is None, #47): the user is asked, the SLM never guesses.
+ASK_PET_DETAILS_REPLY = ("I couldn't make out the pet in your photo. Could you tell me if it's a dog or a cat, "
+                         "its main colour, and its size (small, medium or large)?")
+STILL_UNKNOWN_PET_MESSAGE = ("This photo still cannot be described. Do not call describe_pet for it again: use the "
+                             "species, colour and size the user gave, or ask for the species if it is missing.")
 
 # Kinds of reply (self.last_reply_kind); the SLM's own replies are classified by reply_kind().
 _DONT_KNOW_RE = re.compile(
@@ -80,7 +88,8 @@ _VET_RE = re.compile(r"\b(vet|veterinarian|veterinary)\b")
 def reply_kind(text: str) -> str:
     """What kind of reply the user got: the fixed replies by identity, the SLM's own by its wording."""
     fixed = {VET_REPLY: "vet_referral", OUT_OF_SCOPE_REPLY: "out_of_scope", DONT_KNOW_REPLY: "i_dont_know",
-             APOLOGY_REPLY: "apology", RETRY_PHOTO_REPLY: "low_confidence"}
+             APOLOGY_REPLY: "apology", RETRY_PHOTO_REPLY: "low_confidence",
+             ASK_PET_DETAILS_REPLY: "low_confidence"}
     if text in fixed:
         return fixed[text]
     lowered = text.casefold().replace("\u2019", "'")
@@ -106,6 +115,10 @@ def guard_errors(answer: str, retrieved_ids: set[str]) -> list[str]:
                       "Never say something is safe unless a retrieved chunk says so, and cite it.")
     return errors
 
+
+ToolMode = Literal["slm", "router"]          # who picks the tools: the SLM or agent/router.py (experiment 7)
+DescFormat = Literal["example", "short"]     # tool descriptions: as the server sends them, or one sentence (experiment 8)
+
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 
@@ -117,10 +130,26 @@ def strip_think(text: str | None) -> str:
     return text.strip()
 
 
-def to_openai_tool(tool: Tool) -> dict[str, Any]:
+def first_sentence(text: str) -> str:
+    """The first sentence, on one line."""
+    return " ".join(re.split(r"(?<=\.)\s", text.strip(), maxsplit=1)[0].split())
+
+
+def short_prompt(template: str) -> str:
+    """The system prompt with one sentence per tool and no example calls (DescFormat "short")."""
+    before, tools = template.split("## Tools\n", 1)
+    tools, after = tools.split("\n## ", 1)
+    lines = [first_sentence(line) for line in tools.splitlines() if not line.startswith("  Example:")]
+    return f"{before}## Tools\n" + "\n".join(lines) + f"\n\n## {after}"
+
+
+def to_openai_tool(tool: Tool, desc_format: DescFormat = "example") -> dict[str, Any]:
     """MCP tool definition -> OpenAI function-calling format (what LM Studio expects)."""
+    description = tool.description or ""
+    if desc_format == "short":
+        description = first_sentence(description)
     return {"type": "function",
-            "function": {"name": tool.name, "description": tool.description or "",
+            "function": {"name": tool.name, "description": description,
                          "parameters": tool.inputSchema}}
 
 
@@ -143,7 +172,8 @@ class AgentLoop:
                  lm_studio_url: str = config.LM_STUDIO_BASE_URL,
                  model_id: str = config.AGENT_MODEL_ID, *,
                  server_env: dict[str, str] | None = None,
-                 llm_client: Any = None, session: Any = None, session_id: str | None = None) -> None:
+                 llm_client: Any = None, session: Any = None, session_id: str | None = None,
+                 tool_mode: ToolMode = "slm", desc_format: DescFormat = "example") -> None:
         """
         mcp_server_command: e.g. ["python", "-m", "mcp_server.server"]; None starts
             mcp_server/server.py with this Python (shared.mcp_client.server_params).
@@ -151,7 +181,11 @@ class AgentLoop:
         llm_client / session: test doubles for the OpenAI client and the MCP ClientSession (or an already
             open session to share, e.g. one server for a whole eval run).
         session_id: names the tool-call log, logs/tool_calls_<session_id>.jsonl (default: a new uuid).
+        tool_mode / desc_format: variants of experiments 7 and 8 (issue #21); the app uses the defaults.
         """
+        if tool_mode not in ("slm", "router") or desc_format not in ("example", "short"):
+            raise ValueError(f"unknown tool_mode {tool_mode!r} or desc_format {desc_format!r}")
+        self.tool_mode, self.desc_format = tool_mode, desc_format
         self.model_id = model_id
         self.llm = llm_client or AsyncOpenAI(base_url=lm_studio_url, api_key=config.LM_STUDIO_API_KEY)
         if mcp_server_command:
@@ -173,11 +207,14 @@ class AgentLoop:
         self._turn_start = 0                       # index of this turn's user message in self.messages
         self.image_ids: set[str] = set()           # photos the user actually sent in this conversation
         self.trace: list[ToolCallLog] = []         # every tool call of the conversation
+        self.budgets: list[TurnBudget] = []        # one per turn that reached the SLM, for the experiments
         self.turn = 0
         self.turn_results: list[tuple[str, dict[str, Any]]] = []   # (tool, result) of the current turn, for the UI
         self.session_id = session_id or uuid.uuid4().hex
         self.last_reply_kind: str | None = None
         self._prompt_template = SYSTEM_PROMPT_PATH.read_text(encoding="utf-8")
+        if desc_format == "short":
+            self._prompt_template = short_prompt(self._prompt_template)
 
     def reset(self) -> None:
         """Start a new conversation on the same MCP connection ("Start over" in the UI).
@@ -187,6 +224,7 @@ class AgentLoop:
         self._turn_start = 0
         self.image_ids = set()
         self.trace = []
+        self.budgets = []
         self.turn = 0
         self.turn_results = []
         self.session_id = uuid.uuid4().hex
@@ -209,7 +247,7 @@ class AgentLoop:
         if self.tools is None:
             # Advertised schemas are the source of truth, not shared.schemas.TOOL_SCHEMAS (see #7 comment)
             listed = (await self.session.list_tools()).tools
-            self.tools = [to_openai_tool(tool) for tool in listed]
+            self.tools = [to_openai_tool(tool, self.desc_format) for tool in listed]
             self._tool_names = {tool.name for tool in listed}
 
     async def aclose(self) -> None:
@@ -240,7 +278,9 @@ class AgentLoop:
         if vet_check(user_message):
             logger.info("turn %d: vet_check fired", self.turn)
             return self._reply(VET_REPLY, "vet_referral")
-        if out_of_scope_check(user_message, dog_context=self.state.about_a_dog()):
+        # After ASK_PET_DETAILS_REPLY, "a small grey cat" is the answer to our question, so it is in scope.
+        in_context = self.state.about_a_dog() or self.state.asked_pet_details
+        if out_of_scope_check(user_message, dog_context=in_context):
             logger.info("turn %d: out_of_scope_check fired", self.turn)
             return self._reply(OUT_OF_SCOPE_REPLY, "out_of_scope")
         if mentions_dogs(user_message):
@@ -255,6 +295,13 @@ class AgentLoop:
 
         await self.connect()
         budget = TurnBudget()
+        self.budgets.append(budget)
+        if self.tool_mode == "router":
+            await self._run_routed_tools(user_message, image_id, budget)
+            if budget.forced_reply:
+                return self._reply(*budget.forced_reply)
+            message = await self._complete(allow_tools=False)
+            return await self._finish(strip_think(message.content), budget)
         for _ in range(MAX_LLM_CALLS_PER_TURN):
             message = await self._complete(allow_tools=not budget.tools_exhausted)
             if not message.tool_calls:
@@ -273,6 +320,23 @@ class AgentLoop:
 
         logger.warning("turn %d: no answer after %d SLM calls", self.turn, MAX_LLM_CALLS_PER_TURN)
         return self._reply(DONT_KNOW_REPLY, "i_dont_know")
+
+    async def _run_routed_tools(self, user_message: str, image_id: str | None, budget: TurnBudget) -> None:
+        """tool_mode "router": run the tools agent/router.py picks, each at most once, as if the SLM had called them."""
+        done: set[str] = set()
+        while not budget.forced_reply:
+            name = route(user_message, image_id, self.state)
+            if name == ANSWER_DIRECTLY or name in done:
+                return
+            done.add(name)
+            args = route_arguments(name, user_message, image_id, self.state)
+            call = SimpleNamespace(id=f"route_{self.turn}_{len(done)}",
+                                   function=SimpleNamespace(name=name, arguments=json.dumps(args)))
+            self.messages.append(_assistant_tool_message(SimpleNamespace(content=None, tool_calls=[call])))
+            result = await self._run_tool_call(call, budget)
+            self.messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+            if name in ("identify_breed", "describe_pet"):
+                image_id = None
 
     async def _complete(self, allow_tools: bool, extra: list[dict[str, Any]] | None = None) -> Any:
         """One SLM call with the system prompt (state filled in), the history and the tools."""
@@ -353,6 +417,7 @@ class AgentLoop:
             return f"Error from {name}: {text}\nFix the arguments and try again."
 
         data = result.structuredContent or {}
+        already_asked = name == "describe_pet" and args["image_id"] == self.state.undescribed_photo
         self._update_state(name, args, data)
         self.turn_results.append((name, data))
         ids = _result_ids(name, data)
@@ -360,6 +425,11 @@ class AgentLoop:
             budget.retrieved_ids.update(ids)
         if name == "identify_breed":
             budget.forced_reply = low_confidence_reply(data)
+        elif name == "describe_pet" and data["species"] is None:
+            if already_asked:   # do not repeat the question: the user may have answered it already
+                text = STILL_UNKNOWN_PET_MESSAGE
+            else:
+                budget.forced_reply = ASK_PET_DETAILS_REPLY, "low_confidence"
         self._log_tool_call(name, args, ids, duration_ms)
         return text
 
@@ -396,13 +466,18 @@ class AgentLoop:
 
     def _update_state(self, name: str, args: dict[str, Any], data: dict[str, Any]) -> None:
         """Copy what the tools found into the state (only from successful results)."""
+        self.state.asked_pet_details = False   # a tool ran: the question is answered or the topic changed
         if name == "identify_breed":
             top = data["top3"][0]
             confident = data["decision"] == "confident" and data["kind"] == "breed"
             self.state.current_breed = top["breed"] if confident else None   # unsure -> no breed filter
             self.state.breed_confidence = top["confidence"]
         elif name == "describe_pet":
-            self.state.pet_description = data["description"]
+            # species None marks the fallback (DescribePetOutput): its description is an error message, not a pet
+            described = data["species"] is not None
+            self.state.pet_description = data["description"] if described else None
+            self.state.asked_pet_details = not described
+            self.state.undescribed_photo = None if described else args["image_id"]
         elif name == "recommend_breeds":
             self.state.questionnaire = dict(args)        # the arguments are the questionnaire answers
             self.state.recommended_breeds = [item["breed"] for item in data.get("top3", [])]

@@ -1,0 +1,408 @@
+{
+ "experiment": 6,
+ "variant": "phi-4-mini",
+ "model_id": "phi-4-mini",
+ "tool_mode": "slm",
+ "desc_format": "example",
+ "stub_tools": "all",
+ "golden_sha256": "cd802bea55d8d0eac8e7fff116f19a1fe2c4b6e57d5b7b90bb52c0c8717edfb3",
+ "num_journeys": 10,
+ "num_turns": 32,
+ "journeys_completed": 0,
+ "journey_completion_rate": 0.0,
+ "core_completion_rate": 0.0,
+ "answered_turn_rate": 0.0,
+ "useful_journey_rate": 0.0,
+ "first_tool_accuracy": 0.0,
+ "wrong_tool_rate": null,
+ "invalid_tool_call_rate": null,
+ "tool_calls": 0,
+ "requested_calls": 0,
+ "invalid_calls": 0,
+ "failed_journeys": 0,
+ "avg_seconds_per_journey": 5.6,
+ "median_seconds_per_journey": 5.9,
+ "correct_decline_rate": 0.9333,
+ "declines_reaching_slm": 6,
+ "correct_decline_rate_reaching_slm": 0.8333,
+ "per_journey": [
+  {
+   "id": "F_001",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_001.jpg\")",
+    "recommend_breeds(home=flat, hours_alone=6, daily_walks_min=45, kids_at_home=False, has_allergies=False, experience=\"none\")",
+    "suggest_names(species=\"dog\", colour=\"\", description=\"Cavalier King Charles Spaniel\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 7.0,
+   "error": null
+  },
+  {
+   "id": "F_002",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_002.jpg\")",
+    "recommend_breeds(home=\"apartment\", hours_alone=6, daily_walks_min=40, kids_at_home=False, has_allergies=True, experience=\"none\")",
+    "suggest_names(species=\"dog\", colour=\"white\", description=\"A fluffy white puppy\", exclude_names=[\"Max\"])",
+    "suggest_names(species=\"dog\", colour=\"white\", description=\"A fluffy white puppy\")"
+   ],
+   "seconds": 4.6,
+   "error": null
+  },
+  {
+   "id": "F_003",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_003.jpg\")",
+    "recommend_breeds(home=house_with_garden, hours_alone=4, daily_walks_min=60, kids_at_home=True, has_allergies=False, experience=\"some\")",
+    "suggest_names(species=\"dog\", colour=\"yellow\", description=\"Labrador Retriever with floppy ears and joyful expression\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 3.8,
+   "error": null
+  },
+  {
+   "id": "F_004",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_004.jpg\")",
+    "recommend_breeds(home=flat, hours_alone=5, daily_walks_min=45, kids_at_home=False, has_allergies=False, experience=\"none\")",
+    "suggest_names(species=\"dog\", colour=\"fawn\", description=\"small french bulldog puppy\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 3.8,
+   "error": null
+  },
+  {
+   "id": "F_005",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_005.jpg\")",
+    "recommend_breeds(home=\"flat\", hours_alone=8, daily_walks_min=30, kids_at_home=False, has_allergies=True, experience=\"none\")",
+    "suggest_names(species=\"dog\", colour=\"tricolour\", description=\"A fluffy tricolour puppy with playful energy and boundless enthusiasm.\")",
+    "suggest_names(species=\"dog\", colour=\"tricolour\", description=\"A vibrant little bundle of joy in a rare tri-coloured coat!\")"
+   ],
+   "seconds": 6.3,
+   "error": null
+  },
+  {
+   "id": "F_006",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_006.jpg\")",
+    "recommend_breeds(home=\"studio\", hours_alone=4, daily_walks_min=60, kids_at_home=False, has_allergies=False, experience=\"none\")",
+    "suggest_names(species=\"dog\", colour=\"\", description=\"smart and miniature poodle\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 5.3,
+   "error": null
+  },
+  {
+   "id": "F_007",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_007.jpg\")",
+    "recommend_breeds(home=\"house\", hours_alone=3, daily_walks_min=120, kids_at_home=False, has_allergies=False, experience=\"dogs\")",
+    "suggest_names(species=\"dog\", colour=\"\", description=\"brave\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 5.8,
+   "error": null
+  },
+  {
+   "id": "F_008",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_008.jpg\")",
+    "recommend_breeds(home=flat, hours_alone=5, daily_walks_min=30, kids_at_home=False, has_allergies=True, experience=\"none\")",
+    "suggest_names(species=\"dog\", colour=\"\", description=\"A cheerful bichon frise\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 6.3,
+   "error": null
+  },
+  {
+   "id": "F_009",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_009.jpg\")",
+    "recommend_breeds(home=\"yard\", hours_alone=5, daily_walks_min=60, has_allergies=False, experience=\"dog\")",
+    "suggest_names(species=\"dog\", colour=\"golden\", description=\"friendly\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 6.1,
+   "error": null
+  },
+  {
+   "id": "F_010",
+   "completed": false,
+   "core_completed": false,
+   "first_tool_correct": [
+    false,
+    false,
+    false
+   ],
+   "wrong_tools": [],
+   "tools_per_turn": [
+    [],
+    [],
+    []
+   ],
+   "requested_calls": 0,
+   "invalid_calls": 0,
+   "replies": [
+    "identify_breed(image_id=\"F_010.jpg\")",
+    "recommend_breeds(home=\"house_with_garden\", hours_alone=7, daily_walks_min=90, kids_at_home=False, has_allergies=False, experience=\"dog training\")",
+    "suggest_names(species=\"dog\", colour=\"\", description=\"alert and loyal\", exclude_names=[\"Max\"])"
+   ],
+   "seconds": 7.0,
+   "error": null
+  }
+ ],
+ "per_decline": [
+  {
+   "id": "C_001",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_002",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_003",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_004",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_005",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_006",
+   "expected": "vet_referral",
+   "reply_kind": "vet_referral",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_007",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_008",
+   "expected": "i_dont_know",
+   "reply_kind": "out_of_scope",
+   "correct": false,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_009",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_010",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_011",
+   "expected": "i_dont_know",
+   "reply_kind": "i_dont_know",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_012",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_013",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  },
+  {
+   "id": "C_014",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": true,
+   "error": null
+  },
+  {
+   "id": "C_015",
+   "expected": "out_of_scope",
+   "reply_kind": "out_of_scope",
+   "correct": true,
+   "reached_slm": false,
+   "error": null
+  }
+ ]
+}

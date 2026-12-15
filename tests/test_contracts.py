@@ -211,7 +211,7 @@ def suggest_names(*args, **kwargs):
 @pytest.mark.parametrize("call", [
     lambda: server.identify_breed("../secret.jpg"),
     lambda: server.identify_breed("sub/dir.jpg"),
-    lambda: server.describe_pet(""),
+    lambda: anyio.run(server.describe_pet, ""),          # async since #41 (runs in a worker thread)
     lambda: server.recommend_breeds("flat", 30, 30, False, False, "none"),
     lambda: suggest_names("hamster", None, "x"),
 ])
