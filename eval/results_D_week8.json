@@ -9,7 +9,7 @@
     "acceptable_in_top3_rate": 1.0
   },
   "candidate_pool": {
-    "breeds": 255,
+    "breeds": 254,
     "knowledge_coverage": "applied: 281 breeds with chunks",
     "data_manifest_commit": "484a4e2"
   },

@@ -82,3 +82,19 @@ Variants: Qwen2.5-VL-3B (Q4_K_M), SmolVLM2-2.2B (Q4_K_M), and classifier + colou
 - **The E photos are only Chihuahuas**, so the size and colour of the variants could not be checked against varied dogs.
 
 `python eval/experiments/exp_vision.py --experiment 5 --model <variant>` can be rerun when the photos are replaced.
+
+## Frozen for the code freeze (#23)
+
+The vision settings that the final golden run and the demo use. Part B changes none of them after Week 12; `config_frozen.json` copies them.
+
+| Setting | Value | Where it is set |
+| --- | --- | --- |
+| Breed classifier | `convnext_tiny` (Experiment 4) | `mcp_server/tools/breed_id.py` |
+| Checkpoint | `convnext_tiny_stanford120.pt`, SHA-256 `f41aada229c43e85baba7583efdd8badf4a6669f5eef013b236f11b6e61f6688` | `scripts/download_classifier.py` (GitHub Release `breed-classifier-v1`) |
+| Temperature | 0.7888 | `models/breed_classifier/temperature.json` |
+| Confident threshold | 0.82 | `models/breed_classifier/threshold.json` (`confidence_threshold`) |
+| Top-2 threshold | 0.40 | `models/breed_classifier/threshold.json` (`top2_threshold`) |
+| Pet description | Qwen2.5-VL-3B-Instruct Q4_K_M, loaded as `qwen2.5-vl-3b` (Experiment 5) | `config.VISION_MODEL_ID`, `docs/setup.md` |
+| When the VLM fails | `describe_pet` returns its fallback without a species, and the agent asks the user for species, colour and size (#47). The colour heuristic is only an Experiment 5 variant, not wired into the app | `mcp_server/tools/breed_id.py`, `agent/loop.py` |
+
+The VLM is kept on the measured numbers above (valid JSON for 50 of 50 photos, the most varied descriptions). If the blind rating of #22 puts SmolVLM2-2.2B clearly ahead, that is a decision for the team before the freeze, not after.
