@@ -68,6 +68,55 @@ Source: `eval/results_D_week8.json` (#30). No failures: 20 of 20 profiles have o
 
 - Found while building Part D: the AKC table stores 0.0 for an unknown maximum weight (Cane Corso, Australian Kelpie, Spinone Italiano), and `traits.py` read it as 0 kg, so Cane Corso, a 40-50 kg breed, passed the flat filter. **Fixed in #50** (a 0.0 height or weight is now unknown). Re-run on 15 December with the code of `main` at `827f7b3`: still 20 of 20, with the same top 3 for every profile. The candidate pool is now 254 breeds instead of 255 (Cane Corso is out), and `eval/results_D_week8.json` is updated to that.
 
-## Parts B, C, E (names) and F
+## Part B: knowledge search (Part A, data and RAG)
+
+Source: `eval/results_B_week8.json`, section chunks and nomic-embed-text-v1.5, top 3, no breed or section filter (`golden_sha256` 150ce9b1...): hit@1 53.3%, hit@3 83.3% over 60 questions. A miss means the gold chunk (the one the question was written from) is not in the top 3.
+
+10 of the 60 questions miss. The right breed is in the top 3 for all 10. Read by hand, the retrieved chunks still answer 9 of them; only B_001 is answered partly. Ordered from worst to mildest: first by whether the retrieved chunks answer the question, then by how far down the gold chunk is (its rank among all 2877 chunks). Chunk IDs are shown without the leading `kb:`.
+
+| # | Item | Question | Expected chunk (rank) | Retrieved (top 3, best first) | Answered? | Root cause |
+|---|---|---|---|---|---|---|
+| 1 | B_001 | How much exercise and mental stimulation does an Australian Shepherd need? | `australian-shepherd:exercise:0` (5) | `australian-cattle-dog:exercise:0`, `australian-shepherd:temperament:0`, `australian-shepherd:overview:2` | partly | Similar breed name: the Australian Cattle Dog's exercise chunk ranks first. The Shepherd's temperament chunk says "very active" but not how much; the gold chunk is mostly about dog sports |
+| 2 | B_015 | Why can Bloodhounds be challenging to train in basic obedience? | `bloodhound:training:0` (8) | `bloodhound:temperament:0`, `bloodhound:training:1`, `bloodhound:other:4` | yes | Neighbouring section: the temperament chunk says it (strong tracking instinct, wilful). The gold chunk is about training to trail and does not |
+| 3 | B_011 | Does the Irish Water Spaniel require regular coat trimming? | `irish-water-spaniel:overview:0` (6) | `irish-water-spaniel:living-environment:0`, `irish-water-spaniel:overview:1`, `irish-terrier:grooming:0` | yes | Neighbouring section: the living environment chunk says scissoring every 6-8 weeks. The gold chunk does not mention trimming |
+| 4 | B_039 | How is the energy level and intelligence of a Border Collie characterized? | `border-collie:overview:0` (6) | `border-collie:temperament:0`, `collie:temperament:0`, `border-collie:overview:2` | yes | Neighbouring section: the temperament chunk says "intelligent, energetic". The gold chunk mentions intelligence in one sentence of a long overview |
+| 5 | B_054 | What large wild animal was the Great Dane originally bred to hunt? | `great-dane:history:0` (6) | `great-dane:overview:0`, `great-dane:history:2`, `great-dane:overview:1` | yes | Same fact in a shorter chunk: the overview and the TheDogAPI history sentence both name boar |
+| 6 | B_058 | Where did the Akita dog breed originate in Japan? | `akita:history:0` (6) | `akita:overview:0`, `akita:history:8`, `akita:history:1` | yes | Same fact in a shorter chunk: "mountains of northern Japan" and "Akita prefecture" |
+| 7 | B_017 | What makes German Shepherds suitable for police and military service? | `german-shepherd-dog:training:0` (5) | `german-shepherd-dog:other:0`, `german-shepherd-dog:overview:0`, `german-shepherd-dog:temperament:0` | yes | Neighbouring section: the "Other" chunk is about police and military work; the gold chunk is three sentences under "Training" |
+| 8 | B_051 | Who was the founder of the German Shepherd Dog breed? | `german-shepherd-dog:history:0` (5) | `german-shepherd-dog:history:6`, `german-shepherd-dog:overview:0`, `german-shepherd-dog:history:1` | yes | Same fact in a shorter chunk. The long history is also split: `history:0` names von Stephanitz, the founding itself is in `history:1` |
+| 9 | B_056 | What quarry were Beagles traditionally developed to hunt in England? | `beagle:history:1` (5) | `beagle:history:5`, `beagle:other:5`, `beagle:overview:0` | yes | Same fact in a shorter chunk: the TheDogAPI history sentence and the overview say hare or rabbit |
+| 10 | B_022 | Are Greyhounds quiet and calm indoors? | `greyhound:living-environment:0` (4) | `greyhound:temperament:0`, `greyhound:overview:0`, `greyhound:temperament:1` | yes | Neighbouring section: the temperament chunks say "generally not barkers" and "calm". The gold chunk is about history and leashes |
+
+Root causes, counted: same fact in another, usually shorter, chunk 4 (B_051, B_054, B_056, B_058; B_051 is also split across chunks); right breed, neighbouring section 5 (B_011, B_015, B_017, B_022, B_039); similar breed name 1 (B_001).
+
+What this says about the score:
+- **hit@3 counts only the gold chunk.** A profile often states a fact more than once (Wikipedia overview, Wikipedia section, TheDogAPI sentences), so 83.3% is lower than the share of questions whose top 3 holds an answer.
+- For B_011, B_015 and B_022 the gold chunk itself does not answer the question, so the retrieval did better than the label.
+- The golden file is not changed: relabelling after seeing the results would make the number mean less.
+
+### Fixes
+
+- **Applied: none before the freeze.** Changing the chunking, the embedding or the golden labels now would invalidate Experiments 1 and 2 (#19) and this result.
+- **Already in the agent: the breed filter from the photo or chat.** When the model calls `search_knowledge` without a breed, `agent/loop.py` adds the breed the user chose from a recommendation, or the one confidently identified from the photo. The golden run does not use it. With the correct breed as filter (`eval/results_B_week8_breed.json`, best case) hit@3 is 85.0%: it fixes only B_001, because the other 9 misses are already inside the right breed.
+- **Recommended for the report (#24):** quote hit@3 together with "the right breed in the top 3 for all 10 misses, and 9 of the 10 still answerable" (the second is a manual reading, not a measured metric).
+- **Recommended as future work:** accept every chunk that states the answer as gold; keep the TheDogAPI sentences from repeating what the Wikipedia sections say; retrieve more than 3 chunks and re-rank them. None of these was measured.
+
+## Frozen RAG settings (#23)
+
+The data and retrieval settings that the final golden run and the demo use.
+
+| Setting | Value | Where it is set |
+| --- | --- | --- |
+| Chunking | Section chunks, one per breed and section, over 250 words split with a 20-word overlap (Experiment 1) | `scripts/ingest.py` (`SECTION_MAX_WORDS`, `SECTION_OVERLAP`) |
+| Embedding model | `nomic-embed-text-v1.5` Q4_K_M, loaded as `text-embedding-nomic-embed-text-v1.5`, prefixes `search_document: ` / `search_query: ` (Experiment 2) | `config.EMBED_MODEL_ID`, `config.EMBED_DOC_PREFIX`, `config.EMBED_QUERY_PREFIX`; quantisation in `data/ingestion_manifest.json` |
+| Top-k | 3 | `config.SEARCH_TOP_K` |
+| Knowledge collection | `knowledge` (2877 chunks, cosine distance) | `KNOWLEDGE_COLLECTION` in `mcp_server/tools/knowledge.py`, stored in `config.CHROMA_KNOWLEDGE_DIR` |
+| Data version | `data_484a4e2` | `source_commit` in `data/ingestion_manifest.json` |
+| RAG approach | Corrective: if the chunks do not answer, one rewritten search, then "I don't know" | `agent/prompts/system.md` |
+| Search limit | 2 per question | `config.MAX_SEARCHES_PER_QUESTION`, enforced in `agent/loop.py` |
+
+The comparison of corrective with basic and agentic RAG is Experiment 3 of #19 (Patri) and is still to come. Until its results are in, corrective is the approach used in the code.
+
+## Parts C, E (names) and F
 
 To be filled by their owners after the final golden run (`python eval/run_eval.py --part all --golden eval/golden.jsonl --output eval/results/final_golden_results.json`).
